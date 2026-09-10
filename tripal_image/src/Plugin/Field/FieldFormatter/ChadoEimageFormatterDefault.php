@@ -115,7 +115,7 @@ class ChadoEimageFormatterDefault extends ChadoFormatterBase {
         $thumbnail_url = $url_generator->generateAbsoluteString($thumbnail_uri);
         $basename = basename($image_url);
         $thumbnail_markup = '<img src="' . $thumbnail_url . '" alt="' . $basename . '">';
-        $href_url = $thumbnail_url;
+        $href_url = $image_url;
       }
       elseif ($values['eimage_data']) {
         // Remove returns if the browser has added on edit.
