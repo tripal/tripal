@@ -273,20 +273,17 @@ abstract class TripalImporterBase extends PluginBase implements TripalImporterIn
    */
   public function getFileTypes(bool $drupal_compatible = FALSE) {
     $file_types = $this->plugin_definition['file_types'] ?? [];
-    if ($file_types) {
-      $file_seekable = $this->plugin_definition['file_seekable'] ?? FALSE;
-      if (extension_loaded('zlib') && !$file_seekable) {
-        if ($drupal_compatible) {
-          $file_types[] = 'gz';
+    if ($file_types && extension_loaded('zlib')) {
+      if ($drupal_compatible) {
+        $file_types[] = 'gz';
+      }
+      else {
+        $updated_types = [];
+        foreach ($file_types as $file_type) {
+          $updated_types[] = $file_type;
+          $updated_types[] = $file_type . '.gz';
         }
-        else {
-          $updated_types = [];
-          foreach ($file_types as $file_type) {
-            $updated_types[] = $file_type;
-            $updated_types[] = $file_type . '.gz';
-          }
-          $file_types = $updated_types;
-        }
+        $file_types = $updated_types;
       }
     }
     return $file_types;
@@ -652,18 +649,19 @@ abstract class TripalImporterBase extends PluginBase implements TripalImporterIn
    * Creates a temporary uncompressed version of a compressed file.
    *
    * If the supplied file is not compressed, that file path is
-   * returned unmodified. The flag that indicates if the importer only
-   * supports uncompressed files is stored as the importer's 'file_seekable'
-   * definition value. This will be set when the importer uses fseek(),
-   * because fseek() cannot be used on compressed files.
+   * returned unmodified. The flag that indicates if the importer can directly
+   * read compressed files is stored as the importer's 'tripal_fopen'
+   * definition value. This will be set when the importer calls tripalFopen()
+   * and doen not internally use fseek(), because fseek() cannot be used on
+   * compressed files.
    *
    * @param string $compressed_file_path
    *   A file that may or may not be compressed.
    *
    * @return string
    *   If the file was compressed, a path to a temporary uncompressed
-   *   copy of that file. It the file was not compressed, the input
-   *   file that will be returned.
+   *   copy of that file. It the file was not compressed, or if the importer
+   *   supports reading compressed files, the input file will be returned.
    *
    * @throws \Exception
    *   Exception if temporary output file cannot be created.
@@ -672,7 +670,9 @@ abstract class TripalImporterBase extends PluginBase implements TripalImporterIn
     $uncompressed_file_path = $compressed_file_path;
 
     // This specifies if compressed files need to be uncompressed.
-    $need_to_uncompress = $this->plugin_definition['file_seekable'] ?? FALSE;
+    // The tripal_fopen flag TRUE indicates if the importer can directly read
+    // a compressed file and does not need a temporary uncompressed copy.
+    $need_to_uncompress = !($this->plugin_definition['tripal_fopen'] ?? FALSE);
 
     // Determine if file is compressed, and if so, uncompress.
     if ($need_to_uncompress && preg_match('/^(.*?)\.gz$/', $compressed_file_path)) {
