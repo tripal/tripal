@@ -7,7 +7,7 @@ on:
     branches:
       - '4.x'
   schedule:
-    - cron: '5 5 * * *'
+    - cron: '0 6 * * *'
 
 permissions: read-all
 
