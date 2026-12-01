@@ -279,11 +279,13 @@ class TripalFieldGroupTableFormatter extends FieldGroupFormatterBase implements 
     parent::preRender($element, $rendering_object);
 
     $element['#mode'] = $this->context;
-    // Allow modules to alter the rows, useful for removing empty rows.
     $children = Element::children($element, TRUE);
+    // Provide a hook to allow modules to alter the rows, useful
+    // for removing empty rows.
     $this->moduleHandler->alter('tripal_field_group_table_rows', $element, $children);
 
     if ($this->getSetting('hide_table_if_empty')) {
+      // Call API function from field_group module.
       field_group_remove_empty_display_groups($element, []);
       if ($element == []) {
         return;

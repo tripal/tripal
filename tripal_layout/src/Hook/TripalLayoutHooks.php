@@ -67,7 +67,7 @@ class TripalLayoutHooks {
       return;
     }
 
-    $render_api_properties = ['#theme', '#markup', '#prefix', '#suffix'];
+    $render_api_properties = ['#theme', '#markup', '#prefix', '#suffix', '#text', '#url'];
 
     foreach ($children as $index => $child) {
       // A row with a multi-value field is empty when the first element contains
