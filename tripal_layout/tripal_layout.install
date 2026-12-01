@@ -1,0 +1,53 @@
+<?php
+
+/**
+ * @file
+ * Contains functions used to install/uninstall tripal_layout.
+ */
+
+use Drupal\Core\Config\FileStorage;
+
+/**
+ * Migrate fields using Field Group Table.
+ */
+function tripal_layout_update_12000() {
+  // Replace all occurrences of field_group_table from the
+  // Field Group Table module with the formatter that has
+  // been migrated to this module, tripal_field_group_table.
+  $config_names = [
+    'tripal_layout.tripal_layout_default_view.general_view',
+    'tripal_layout.tripal_layout_default_view.genomic_view',
+  ];
+
+  $count = 0;
+  foreach ($config_names as $config_name) {
+    $config = \Drupal::configFactory()->getEditable($config_name);
+
+    $changed = FALSE;
+    $layouts = $config->get('layouts') ?? [];
+    foreach ($layouts as &$layout) {
+      if (!empty($layout['field_groups'] ?? [])) {
+        foreach ($layout['field_groups'] as &$group) {
+          if (($group['type'] ?? NULL) === 'field_group_table') {
+            $group['type'] = 'tripal_field_group_table';
+            $changed = TRUE;
+            $count++;
+          }
+        }
+      }
+    }
+
+    if ($changed) {
+      $config->set('layouts', $layouts)->save(TRUE);
+    }
+  }
+  \Drupal::messenger()->addMessage(t('Migrated @count field group table configurations.',
+    ['@count' => $count]));
+
+  // Uninstall the Field Group Table module.
+  if (\Drupal::moduleHandler()->moduleExists('field_group_table')) {
+    \Drupal::messenger()->addMessage('Uninstalling the Field Group Table module');
+    \Drupal::service('module_installer')->uninstall(['field_group_table']);
+  }
+
+}
