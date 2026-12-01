@@ -23,11 +23,11 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  *
  * @FieldGroupFormatter(
  *   id = "tripal_field_group_table",
- *   label = @Translation("Tripal Table"),
+ *   label = @Translation("Table"),
  *   description = @Translation("This tripal field group renders fields in a 2-column table with the label in the left column, and the value in the right column."),
  *   supported_contexts = {
  *     "form",
- *     "view",
+ *     "view"
  *   }
  * )
  */
@@ -267,8 +267,7 @@ class TripalFieldGroupTableFormatter extends FieldGroupFormatterBase implements 
    */
   public function settingsSummary() {
     $summary = parent::settingsSummary();
-//;;;
-    $summary[] = $this->t('CP01Display results as a 2 column table.');
+    $summary[] = $this->t('Display results as a 2 column table.');
 
     return $summary;
   }
@@ -360,7 +359,6 @@ class TripalFieldGroupTableFormatter extends FieldGroupFormatterBase implements 
    *   Table row definition on success or an empty array otherwise.
    */
   protected function buildRow(array $element, $field_name) {
-dpm("CP02 buildRow");//;;;
     $item = $this->getRowItem($element, $field_name);
     $build = [];
 
