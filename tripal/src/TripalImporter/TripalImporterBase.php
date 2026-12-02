@@ -675,7 +675,7 @@ abstract class TripalImporterBase extends PluginBase implements TripalImporterIn
     }
 
     // If we're done then indicate so.
-    if ($this->num_handled >= $this->total_items) {
+    if ($this->num_handled >= $this->total_items && $this->reported < 100) {
       $memory = number_format(memory_get_usage());
       $spercent = sprintf("%.2f", 100);
       $this->logger->notice(
