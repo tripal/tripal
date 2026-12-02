@@ -155,21 +155,6 @@ function tripal_requirements($phase) {
     ];
   }
 
-  // We are assimilating the Field Group Table formatter into
-  // Tripal, issue #2636.
-  if ($phase === 'update') {
-    // Only enforce this requirement on Drupal 12.0.0 and above.
-    $is_target_core = version_compare(\Drupal::VERSION, '12.0.0', '>=');
-    if ($is_target_core && \Drupal::moduleHandler()->moduleExists('field_group_table')) {
-      $checks['field_group_table'] = [
-        'title' => t('Field Group Table module detected'),
-        'value' => t('Field Group Table Module is enabled'),
-        'description' => t('You must uninstall the "Field Group Table" Module before updating Tripal on Drupal 12.'),
-        'severity' => REQUIREMENT_ERROR,
-      ];
-    }
-  }
-
   return $checks;
 }
 
