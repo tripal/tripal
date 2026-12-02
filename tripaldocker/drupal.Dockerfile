@@ -1,4 +1,4 @@
-ARG phpversion='8.3'
+ARG phpversion='8.5'
 FROM php:${phpversion}-apache-bookworm
 
 ## PHP Version above is defined in the global scope.
@@ -7,7 +7,7 @@ FROM php:${phpversion}-apache-bookworm
 ARG phpversion
 
 ## Now define the args only needed within the build scope.
-ARG drupalversion='11.3.x'
+ARG drupalversion='11.4.x'
 ARG postgresqlversion='18'
 ARG modules='devel devel_php field_group'
 ARG chadoschema='chado'
@@ -191,7 +191,6 @@ RUN composer create-project drupal/recommended-project:${drupalversion} --stabil
   && composer config --no-plugins allow-plugins.dealerdirect/phpcodesniffer-composer-installer true \
   && rm composer.lock \
   && packages="${requiredcomposerpackages} ${composerpackages}" \
-  && if $(dpkg --compare-versions "${drupalversion}" "lt" "11"); then echo "downgrading robo, see issue #2616"; composer require consolidation/robo:5.1.* ; fi \
   && composer require --dev $packages \
   && composer install
 
