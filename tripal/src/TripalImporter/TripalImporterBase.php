@@ -228,7 +228,7 @@ abstract class TripalImporterBase extends PluginBase implements TripalImporterIn
     $this->interval = 1;
     $this->num_handled = 0;
     $this->prev_update = 0;
-    $this->reported = 0;
+    $this->reported = -INF;
 
     // Initialize the Drupal messenger
     if ($messenger === NULL) {
@@ -641,21 +641,16 @@ abstract class TripalImporterBase extends PluginBase implements TripalImporterIn
     // First set the number of items handled.
     $this->num_handled = $total_handled;
 
-    if ($total_handled == 0) {
-      $memory = number_format(memory_get_usage());
-      $this->logger->notice(t("Percent complete: 0%. Memory: " . $memory . " bytes.") . "\r");
-      return;
-    }
-
     // Now see if we need to report to the user the percent done.  A message
     // will be printed on the command-line if the job is run there.
+    $ipercent = 0;
     if ($this->total_items) {
       $percent = ($this->num_handled / $this->total_items) * 100;
       $ipercent = (int) $percent;
     }
 
     // If we've reached our interval then print update info.
-    if ($ipercent > 0 and $ipercent != $this->reported and $ipercent % $this->interval == 0) {
+    if ($ipercent != $this->reported && $ipercent % $this->interval == 0) {
       $now = time();
       if ($now - $this->last_update_time >= $this->update_interval) {
         $memory = number_format(memory_get_usage());
