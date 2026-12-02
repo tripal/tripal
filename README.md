@@ -4,30 +4,28 @@
 
 ## Compatibility
 
-![Target Drupal Version 11.3.x](https://img.shields.io/badge/Target%20Drupal%20Version-11.3.x-informational)
+![Target Drupal Version 11.5.x](https://img.shields.io/badge/Target%20Drupal%20Version-11.5.x-informational)
 
-Tested on ![PostgreSQL 14](https://img.shields.io/badge/PostreSQL-14-success) - ![PostgreSQL 18](https://img.shields.io/badge/PostreSQL-18-success)
+Tested on ![PostgreSQL 15](https://img.shields.io/badge/PostreSQL-15-success) - ![PostgreSQL 19](https://img.shields.io/badge/PostreSQL-19-success)
 
 The following table proves the compatibility for the current development version of Tripal.
 
-| Drupal      | 10.6.x              | 11.3.x              | 11.4.x              |
+| Drupal      | 11.4.x              | 11.5.x              | 12.0.x              |
 |-------------|---------------------|---------------------|---------------------|
-| **PHP 8.2** | ![Grid82-106-Badge] |                     |                     |
-| **PHP 8.3** | ![Grid83-106-Badge] | ![Grid83-113-Badge] | ![Grid83-114-Badge] |
-| **PHP 8.4** | ![Grid84-106-Badge] | ![Grid84-113-Badge] | ![Grid84-114-Badge] |
-| **PHP 8.5** |                     | ![Grid85-113-Badge] | ![Grid85-114-Badge] |
-
-[Grid82-106-Badge]: https://github.com/tripal/tripal/actions/workflows/MAIN-phpunit-php8.2_D10_6x.yml/badge.svg
-[Grid83-106-Badge]: https://github.com/tripal/tripal/actions/workflows/MAIN-phpunit-php8.3_D10_6x.yml/badge.svg
-[Grid84-106-Badge]: https://github.com/tripal/tripal/actions/workflows/MAIN-phpunit-php8.4_D10_6x.yml/badge.svg
-
-[Grid83-113-Badge]: https://github.com/tripal/tripal/actions/workflows/MAIN-phpunit-php8.3_D11_3x.yml/badge.svg
-[Grid84-113-Badge]: https://github.com/tripal/tripal/actions/workflows/MAIN-phpunit-php8.4_D11_3x.yml/badge.svg
-[Grid85-113-Badge]: https://github.com/tripal/tripal/actions/workflows/MAIN-phpunit-php8.5_D11_3x.yml/badge.svg
+| **PHP 8.3** | ![Grid83-114-Badge] | ![Grid83-115-Badge] |                     |
+| **PHP 8.4** | ![Grid84-114-Badge] | ![Grid84-115-Badge] |                     |
+| **PHP 8.5** | ![Grid85-114-Badge] | ![Grid85-115-Badge] | ![Grid85-120-Badge] |
+| **PHP 8.6** |                     |                     |                     |
 
 [Grid83-114-Badge]: https://github.com/tripal/tripal/actions/workflows/MAIN-phpunit-php8.3_D11_4x.yml/badge.svg
 [Grid84-114-Badge]: https://github.com/tripal/tripal/actions/workflows/MAIN-phpunit-php8.4_D11_4x.yml/badge.svg
 [Grid85-114-Badge]: https://github.com/tripal/tripal/actions/workflows/MAIN-phpunit-php8.5_D11_4x.yml/badge.svg
+
+[Grid83-115-Badge]: https://github.com/tripal/tripal/actions/workflows/MAIN-phpunit-php8.3_D11_5x.yml/badge.svg
+[Grid84-115-Badge]: https://github.com/tripal/tripal/actions/workflows/MAIN-phpunit-php8.4_D11_5x.yml/badge.svg
+[Grid85-115-Badge]: https://github.com/tripal/tripal/actions/workflows/MAIN-phpunit-php8.5_D11_5x.yml/badge.svg
+
+[Grid85-120-Badge]: https://github.com/tripal/tripal/actions/workflows/MAIN-phpunit-php8.5_D12_0x.yml/badge.svg
 
 ### Code Coverage
 
@@ -47,14 +45,14 @@ This project uses QLTY Cloud to determine the quality of our codebase and the co
 | 4.0-alpha2 | >=10.0 <= 10.1      | >=8.1 <=8.2 | >=13 <=16  |
 | 4.0-alpha3 | >=10.4 <= 11.2      | >=8.1 <=8.3 | >=13 <=17  |
 | 4.0-alpha4 | >=10.5 <= 11.3      | >=8.2 <=8.5 | >=14 <=18  |
-| 4.0-dev    | >=10.6 <= 11.x.dev  | >=8.2 <=8.5 | >=14 <=18  |
+| 4.0-dev    | >=11.4 <= 12.x.dev  | >=8.2 <=8.5 | >=15 <=19  |
 
 ## Current Timeline
 
 ### Required for Tripal 4.alpha5 Release
 
 - Display suite / page work (partially complete; needs default layouts for existing content types + auto application).
-- Search via Views (partially complete; waiting on default views for existing content types)
+- Search via Views (partially complete; waiting on default views for existing content types PR #2468)
 
 ## How to get involved!
 
