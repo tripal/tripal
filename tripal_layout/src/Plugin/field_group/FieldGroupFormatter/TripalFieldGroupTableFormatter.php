@@ -293,7 +293,7 @@ class TripalFieldGroupTableFormatter extends FieldGroupFormatterBase implements 
     }
 
     $element['#type'] = 'container';
-    $element['#attributes']['class'][] = 'tripal-field-group-table';
+    $element['#attributes']['class'][] = 'field-group-table';
     $element['#attributes']['class'][] = $this->group->group_name;
 
     $element['header'] = $this->buildAdditionalContent(self::ADD_CONTENT_HEADER);
