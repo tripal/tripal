@@ -47,26 +47,27 @@ class TripalLayoutHooks {
   }
 
   /**
-   * Allows modules to alter rows, useful to remove empty rows.
+   * This hook allows modules to alter rows, useful to remove empty rows.
    *
-   * When removing rows, you must unset the corresponding key/value pairs in both
-   * $element and $children.
+   * When removing rows, you must unset the corresponding key/value pairs
+   * in both $element and $children.
    *
    * @param array &$element
    *   An array containing render API code for the field group.
    * @param array &$children
-   *   An array with the keys of the render API children of $element as returned
-   *   by element_children.
+   *   An array with the keys of the render API children of $element as
+   *   returned by element_children.
    *
    * @see element_children()
    */
   #[Hook('tripal_field_group_table_rows_alter')]
-  function hook_tripal_field_group_table_rows_alter(array &$element, array &$children) {
+  public function tripalFieldGroupTableRowsAlter(array &$element, array &$children) {
     // Only operate on "view" mode.
     if ($element['#mode'] != 'view') {
       return;
     }
 
+    // Properties whose presence determines that an element is not empty.
     $render_api_properties = ['#theme', '#markup', '#prefix', '#suffix', '#text', '#url'];
 
     foreach ($children as $index => $child) {
