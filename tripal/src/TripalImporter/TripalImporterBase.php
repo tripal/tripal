@@ -753,7 +753,7 @@ abstract class TripalImporterBase extends PluginBase implements TripalImporterIn
    * @return bool
    *   Return TRUE if valid, FALSE if not valid.
    *
-   * @see Drupal\tripal\TripalPubLibrary\TripalPubLibraryBase::xmlIsValid().
+   * @see Drupal\tripal\TripalPubLibrary\TripalPubLibraryBase::xmlIsValid()
    */
   protected function xmlIsValid(string $xml): bool {
     $valid = TRUE;
