@@ -731,8 +731,8 @@ class TripalImporterBaseTest extends TripalTestKernelBase {
       ob_start();
       $this->setItemsHandled(0);
       $printed_output = ob_get_clean();
-      $that->assertStringContainsString('Percent complete: 0%', $printed_output,
-        "We just started so expect to see 0% printed to the log");
+      $that->assertStringContainsString('Percent complete: 0.00 %', $printed_output,
+        "We just started so expect to see 0.00 % printed to the log");
 
       // Now we start by handling 20 items.
       // At this point we do not expect any logging as we did not reach
