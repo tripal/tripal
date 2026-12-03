@@ -52,7 +52,7 @@ class TripalChadoViewsQuery extends Sql {
     parent::execute($view);
 
     // Undo the override.
-    $chado_connection->useDrupalSchemaFor($tripaldbx_namespace);
+    $chado_connection->useDrupalSchemaFor('Drupal\Core\Database\Query\Query');
   }
 
 }
