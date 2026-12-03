@@ -2615,7 +2615,7 @@ class OBOImporter extends ChadoImporterBase {
         }
       }
       $this->cacheTermStanza($stanza, $type);
-      $this->setItemsHandled($num_read);
+      $this->setItemsHandled($filesize);
     }
 
     // Make sure there are CV records for all namespaces.

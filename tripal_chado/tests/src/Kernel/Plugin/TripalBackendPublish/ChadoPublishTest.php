@@ -38,7 +38,7 @@ class ChadoPublishTest extends ChadoTestKernelBase {
   protected $chado_publish;
 
   /**
-   * The most recent error message from the mocked tripal logger.
+   * The most recent warning and error messages from the mocked tripal logger.
    *
    * @var string
    */
@@ -58,9 +58,14 @@ class ChadoPublishTest extends ChadoTestKernelBase {
 
     // Create a mocked logger so we can access error messages from the Tripal logger.
     $mock_logger = $this->getMockBuilder(TripalLogger::class)
-      ->onlyMethods(['warning'])
+      ->onlyMethods(['warning', 'error'])
       ->getMock();
     $mock_logger->method('warning')
+      ->willReturnCallback(function ($message, $context, $options) {
+          $this->mock_warning .= str_replace(array_keys($context), $context, $message);
+          return NULL;
+      });
+    $mock_logger->method('error')
       ->willReturnCallback(function ($message, $context, $options) {
           $this->mock_warning .= str_replace(array_keys($context), $context, $message);
           return NULL;
@@ -386,6 +391,20 @@ class ChadoPublishTest extends ChadoTestKernelBase {
     $this->assertCount(2, $published_entities, 'Did not publish the restricted set of 2 organisms');
     $final_drupal_records = $this->getPublicTableRecords('tripal_entity__organism_genus', 'organism_genus_record_id');
     $this->assertCount(2, $final_drupal_records, 'Drupal field table does not contain the restricted set of 2 organisms');
+
+    // Test that an exception is thrown if the bundle has no required fields.
+    // We will just remove the cached values for simplicity.
+    $cache_id = 'tripal_required_fields';
+    $cache = \Drupal::cache()->get($cache_id);
+    $data = $cache->data;
+    $data['organism'] = [];
+    \Drupal::cache()->set($cache_id, $data, time() + 3600);
+
+    // Now publish, and expect a logger error message to be generated.
+    $this->mock_warning = '';
+    $publish_options = ['bundle' => 'organism', 'datastore' => 'chado_storage', 'schema_name' => $this->testSchemaName];
+    $published_entities = $this->chado_publish->publish($publish_options);
+    $this->assertStringContainsString('Bundle "organism" does not have any required fields', $this->mock_warning, 'Expected an error message');
   }
 
   /**
@@ -487,6 +506,56 @@ class ChadoPublishTest extends ChadoTestKernelBase {
     ];
     foreach ($expectations as $key => $value) {
       $this->assertEquals($value, $records[$key]->organism_species_value, 'Value in drupal field table is not what we expect');
+    }
+  }
+
+  /**
+   * Tests publishing with Drupal caching turned off.
+   */
+  public function testTripalPublishServiceNoCaching() {
+    // The cache states that we will test.
+    $states = [
+      'drupal caching on' => TRUE,
+      'drupal caching off' => FALSE,
+    ];
+
+    foreach ($states as $label => $state) {
+      // Sets the state of caching in Drupal field tables.
+      \Drupal::configFactory()
+        ->getEditable('tripal.settings')
+        ->set('tripal_entity_type.default_cache_backend_field_values', $state)
+        ->save();
+
+      $publish_options = [
+        'bundle' => 'pub',
+        'datastore' => 'chado_storage',
+        'schema_name' => $this->testSchemaName,
+      ];
+      $expected_count = 151;
+
+      $this->chado_publish->publish($publish_options);
+      // Check that there were the correct number of publications published
+      // to the Drupal field table.
+      // NOTE: The null publication will also be published.
+      $drupal_records = $this->getPublicTableRecords('tripal_entity__pub_title', 'pub_title_record_id');
+      $this->assertCount($expected_count, $drupal_records, 'Number of published records is incorrect with ' . $label);
+      for ($pkey = 1; $pkey <= $expected_count; $pkey++) {
+        $this->assertArrayHasKey($pkey, $drupal_records, 'Missing pub_id $pkey when published with ' . $label);
+      }
+      // Verify that a field table was populated for each publication
+      // for the is_obsolete field which is a boolean field.
+      $drupal_records = $this->getPublicTableRecords('tripal_entity__pub_is_obsolete', 'pub_is_obsolete_value');
+      foreach ($drupal_records as $record) {
+        $this->assertObjectHasProperty('pub_is_obsolete_value', $record, 'Missing pub_is_obsolete_value when published with ' . $label);
+        $this->assertEquals(0, $record->pub_is_obsolete_value, 'pub_is_obsolete_value is not 0 when published with ' . $label);
+      }
+
+      // Unpublish them all.
+      $publish_options['unpublish'] = TRUE;
+      $publish_options['orphaned'] = FALSE;
+      $this->chado_publish->publish($publish_options);
+      $drupal_records = $this->getPublicTableRecords('tripal_entity__pub_title', 'pub_title_record_id');
+      $this->assertEmpty($drupal_records, count($drupal_records) . ' publications were not unpublished with ' . $label);
     }
   }
 
