@@ -81,7 +81,7 @@ tripal_layout_field_group_item:
       label: "unique id of the field group"
     type:
       type: string
-      label: "Type of field group (i.e. 'details', 'field_group_table')"
+      label: "Type of field group (i.e. 'details', 'tripal_field_group_table')"
     label:
       type: string
       label: "The label of this field group"

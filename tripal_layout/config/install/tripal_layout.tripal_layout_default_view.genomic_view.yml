@@ -67,7 +67,7 @@ layouts:
         children:
           - gene_contact
       - id: gene_details_table
-        type: field_group_table
+        type: tripal_field_group_table
         label: "Details Table"
         weight: 0
         show_empty: false
@@ -78,7 +78,7 @@ layouts:
           - gene_organism
           - gene_synonym
       - id: gene_sequence_table
-        type: field_group_table
+        type: tripal_field_group_table
         label: "Sequence Table"
         weight: 0
         show_empty: false
@@ -88,7 +88,7 @@ layouts:
           - gene_sequence_md5_checksum
           - gene_sequence_coordinates
       - id: gene_properties_table
-        type: field_group_table
+        type: tripal_field_group_table
         label: "Properties Table"
         weight: 0
         show_empty: false

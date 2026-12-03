@@ -1,4 +1,4 @@
-ARG phpversion='8.3'
+ARG phpversion='8.5'
 FROM php:${phpversion}-apache-bookworm
 
 ## PHP Version above is defined in the global scope.
@@ -7,9 +7,8 @@ FROM php:${phpversion}-apache-bookworm
 ARG phpversion
 
 ## Now define the args only needed within the build scope.
-ARG drupalversion='11.3.x'
+ARG drupalversion='11.4.x'
 ARG postgresqlversion='18'
-ARG modules='devel devel_php field_group field_group_table'
 ARG chadoschema='chado'
 ARG installchado=TRUE
 ARG phpuploadsize=8M
@@ -42,7 +41,7 @@ RUN wget -q https://github.com/php/pie/releases/latest/download/pie.phar \
 RUN mkdir -p /usr/share/man/man1 && mkdir -p /usr/share/man/man7
 
 ## Add the PostgreSQL Package Source for versions > 15, default for debian 12 bookworm
-RUN if [ "$postgresqlversion" > "15" ] ; then \
+RUN if dpkg --compare-versions "$postgresqlversion" gt 15; then \
   apt-get install -y curl apt-transport-https gpg --yes -qq 1>> ~/aptget.extras.log \
   && curl -fsSL https://www.postgresql.org/media/keys/ACCC4CF8.asc | gpg --dearmor -o /usr/share/keyrings/postgresql-keyring.gpg \
   && echo "deb [signed-by=/usr/share/keyrings/postgresql-keyring.gpg] http://apt.postgresql.org/pub/repos/apt/ bookworm-pgdg main" > /etc/apt/sources.list.d/postgresql.list \
@@ -59,7 +58,7 @@ USER postgres
 
 ## Create a PostgreSQL role named ``docker`` with ``docker`` as the password and
 ## then create a database `docker` owned by the ``docker`` role.
-RUN    /etc/init.d/postgresql start &&\
+RUN /etc/init.d/postgresql start &&\
   psql --command "CREATE USER docker WITH SUPERUSER PASSWORD 'docker';"  \
   && createdb -O docker docker \
   && psql --command="CREATE USER drupaladmin WITH PASSWORD 'drupaldevelopmentonlylocal'" \
@@ -181,7 +180,7 @@ RUN chmod a+x /app/tripaldocker/init_scripts/composer-init.sh \
 
 ## Use composer to install Drupal.
 WORKDIR /var/www
-ARG requiredcomposerpackages="drupal/core:${drupalversion} drupal/core-dev:${drupalversion} drush/drush phpspec/prophecy-phpunit drupal/field_group drupal/field_group_table"
+ARG requiredcomposerpackages="drupal/core:${drupalversion} drupal/core-dev:${drupalversion} drush/drush phpspec/prophecy-phpunit"
 ARG composerpackages="drupal/devel drupal/devel_php drupal/gin_toolbar drupal/gin"
 RUN composer create-project drupal/recommended-project:${drupalversion} --stability dev --no-install drupal \
   && cd drupal \
@@ -191,7 +190,10 @@ RUN composer create-project drupal/recommended-project:${drupalversion} --stabil
   && composer config --no-plugins allow-plugins.dealerdirect/phpcodesniffer-composer-installer true \
   && rm composer.lock \
   && packages="${requiredcomposerpackages} ${composerpackages}" \
-  && if $(dpkg --compare-versions "${drupalversion}" "lt" "11"); then echo "downgrading robo, see issue #2616"; composer require consolidation/robo:5.1.* ; fi \
+&& major="$(echo "${drupalversion}" | cut -d. -f1)" \
+&& if [ "$major" -lt 12 ]; then \
+     packages="$packages drupal/field_group"; \
+   fi \
   && composer require --dev $packages \
   && composer install
 
