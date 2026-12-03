@@ -723,13 +723,16 @@ class TripalImporterBaseTest extends TripalTestKernelBase {
       $this->setTotalItems(100);
       $this->setInterval(40);
 
+      // Set the minimum time to zero so it does not mask progress messages.
+      $this->setUpdateInterval(0);
+
       // Let's start by setting the number of items handled to 0.
       // At this point we expect a message to be logged saying 0% complete.
       ob_start();
       $this->setItemsHandled(0);
       $printed_output = ob_get_clean();
-      $that->assertStringContainsString('Percent complete: 0%', $printed_output,
-        "We just started so expect to see 0% printed to the log");
+      $that->assertStringContainsString('Percent complete: 0.00 %', $printed_output,
+        "We just started so expect to see 0.00 % printed to the log");
 
       // Now we start by handling 20 items.
       // At this point we do not expect any logging as we did not reach
