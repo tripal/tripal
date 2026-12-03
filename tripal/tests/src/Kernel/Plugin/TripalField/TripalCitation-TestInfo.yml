@@ -88,11 +88,30 @@ scenarios:
           - value: 'Awesome project'
         field_year:
           - value: '2026'
+      expected:
+        field_citation:
+          - value: ''
+        project_name:
+          - value: 'Awesome project'
+        field_year:
+          - value: '2026'
+      widget:
+        - key: 'value'
+          '#type': 'textarea'
+      formatter:
+        0:
+          '#markup': '. Awesome project. 2026.'
+    edit:
+      user_input:
+        field_citation:
+          - value: ''
+        project_name:
+          - value: 'Awesome project'
+        field_year:
+          - value: '2026'
         project_contact:
           - contact_id: 2
             contact_name: 'John Doe'
-        project_pub:
-          - pub_id: ''
       expected:
         field_citation:
           - value: ''
@@ -102,11 +121,66 @@ scenarios:
           - value: '2026'
         project_contact:
           - contact_name: 'John Doe'
+      widget:
+        - key: 'value'
+          '#type': 'textarea'
+      formatter:
+        0:
+          '#markup': 'John Doe. Awesome project. 2026.'
+  - label: 'When publication is set'
+    description: 'Creates a page using only default values for each field.'
+    create:
+      user_input:
+        field_citation:
+          - value: '2'
+        project_name:
+          - value: 'Awesome project'
+        project_contact:
+          - contact_id: 0
         project_pub:
-          - pub_id: 0
-    widget:
-    - key: 'value'
-      '#type': 'textarea'
-    formatter:
-      0:
-        '#markup': 'John Doe. Awesome project. 2026.'
+          - pub_id: 2
+            pub_title: Example publication
+            pub_uniquename: pub1
+            pub_citation: 'Author. Example publication. 2026.'
+      expected:
+        field_citation:
+          - value: '2'
+        project_name:
+          - value: 'Awesome project'
+        project_pub:
+          - pub_id: 2
+            pub_title: Example publication
+      widget:
+        - key: 'value'
+          '#type': 'textarea'
+      formatter:
+        0:
+          '#markup': 'Author. Example publication. 2026.'
+    edit:
+      user_input:
+        field_citation:
+          - value: '2'
+        project_name:
+          - value: 'Awesome project'
+        project_contact:
+          - contact_id: 0
+        project_pub:
+          - pub_id: 2
+            pub_title: 'Example publication'
+            pub_uniquename: pub1
+            pub_citation: 'Author. Example publication. 2026.'
+      expected:
+        field_citation:
+            - value: '2'
+        project_name:
+          - value: 'Awesome project'
+        project_pub:
+          - pub_id: 2
+            pub_title: Example publication
+            pub_uniquename: pub1
+      widget:
+        - key: 'value'
+          '#type': 'select'
+      formatter:
+        0:
+          '#markup': 'Author. Example publication. 2026.'

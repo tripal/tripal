@@ -149,6 +149,36 @@ class TripalCitationTest extends ChadoTestKernelBase {
       ])
       ->execute();
 
+    $publication_type_id = $this->chado_connection->select('1:cvterm', 'ct')
+      ->fields('ct', ['cvterm_id'])
+      ->condition('name', 'Journal Article')
+      ->execute()
+      ->fetchField();
+
+    $citation_term_id = $this->chado_connection->select('1:cvterm', 'ct')
+      ->fields('ct', ['cvterm_id'])
+      ->condition('name', 'Citation')
+      ->execute()
+      ->fetchField();
+
+    $pub_id = $this->chado_connection->insert('1:pub')
+      ->fields([
+        'pub_id' => '2',
+        'title' => 'Example publication',
+        'uniquename' => 'pub1',
+        'type_id' => $publication_type_id,
+      ])
+      ->execute();
+
+    $this->chado_connection->insert('1:pubprop')
+      ->fields([
+        'pub_id' => $pub_id,
+        'type_id' => $citation_term_id,
+        'value' => 'Author. Example publication. 2026.',
+        'rank' => 0,
+      ])
+      ->execute();
+
     // Next setup the environment according to the system under test.
     $this->setupChadoEntityFieldTestEnvironment($this->system_under_test);
   }
@@ -166,6 +196,11 @@ class TripalCitationTest extends ChadoTestKernelBase {
     $scenarios[] = [
       0,
       "When publication is not set",
+    ];
+
+    $scenarios[] = [
+      1,
+      "When publication is set",
     ];
 
     return $scenarios;
@@ -201,6 +236,19 @@ class TripalCitationTest extends ChadoTestKernelBase {
     // 2. Load the entity we just created so we can check the values.
     $created_entity = TripalEntity::load($entity->id());
     $this->assertFieldValuesMatch($current_scenario['create']['expected'], $created_entity, $current_scenario['label'] . ' CREATE ');
+
+    // 3. Make changes and then save again.
+    foreach ($current_scenario['edit']['user_input'] as $field_name => $new_values) {
+      $created_entity->set($field_name, $new_values);
+    }
+    // @debug print_r($created_entity->toArray());
+    $status = $created_entity->save();
+    $this->assertEquals(SAVED_UPDATED, $status, "We expected to have updated the existing entity for our " . $current_scenario['label'] . " scenario.");
+
+    // 4. Load the entity we just updated so we can check the values.
+    $updated_entity = TripalEntity::load($created_entity->id());
+    // @debug print_r($updated_entity->toArray());
+    $this->assertFieldValuesMatch($current_scenario['edit']['expected'], $updated_entity, $current_scenario['label'] . ' EDIT ');
   }
 
   /**
@@ -229,12 +277,44 @@ class TripalCitationTest extends ChadoTestKernelBase {
 
     // @debug print_r($widget_form_element);
     // Confirm there are the form elements I expect.
-    foreach ($current_scenario['widget'] as $expected_element) {
-      $this->assertArrayHasKey($expected_element['key'], $widget_form_element, "The widget form element did not have the expected key for our " . $current_scenario['label'] . " scenario.");
+    foreach ($current_scenario['create']['widget'] as $expected_element) {
+      $this->assertArrayHasKey($expected_element['key'], $widget_form_element, "The widget form element did not have the expected key for our " . $current_scenario['label'] . " create entity scenario.");
       $element_key = $expected_element['key'];
       foreach ($expected_element as $property_key => $expected_value) {
         if ($property_key !== 'key') {
-          $this->assertEquals($expected_value, $widget_form_element[$element_key][$property_key], "The $element_key [ $property_key ] widget form element did not match the value we expected for our " . $current_scenario['label'] . " scenario.");
+          $this->assertEquals($expected_value, $widget_form_element[$element_key][$property_key], "The $element_key [ $property_key ] widget form element did not match the value we expected for our " . $current_scenario['label'] . " create entity scenario");
+        }
+      }
+    }
+
+    $entity = TripalEntity::create([
+      'title' => $this->randomString(),
+      'type' => $this->bundle_name,
+    ] + $current_scenario['create']['user_input']);
+    $entity->save();
+
+    // @debug print_r($entity->toArray());
+    // 2. Load the entity we just created so we can check the values.
+    $created_entity = TripalEntity::load($entity->id());
+
+    foreach ($current_scenario['edit']['user_input'] as $edit_field_name => $new_values) {
+      $created_entity->set($edit_field_name, $new_values);
+    }
+    // @debug print_r($created_entity->toArray());
+    $created_entity->save();
+
+    $form_stuff = $this->setupTripalEntityEditForm($this->bundle_name, $created_entity);
+    $form = $form_stuff[1];
+
+    // Confirm that the widget form element has the expected values when the
+    // entity is edited.
+    $widget_form_element = $form[$field_name]['widget'][0];
+    foreach ($current_scenario['edit']['widget'] as $expected_element) {
+      $this->assertArrayHasKey($expected_element['key'], $widget_form_element, "The widget form element did not have the expected key for our " . $current_scenario['label'] . " edit entity scenario.");
+      $element_key = $expected_element['key'];
+      foreach ($expected_element as $property_key => $expected_value) {
+        if ($property_key !== 'key') {
+          $this->assertEquals($expected_value, $widget_form_element[$element_key][$property_key], "The $element_key [ $property_key ] widget form element did not match the value we expected for our " . $current_scenario['label'] . " edit entity scenario.");
         }
       }
     }
@@ -266,17 +346,34 @@ class TripalCitationTest extends ChadoTestKernelBase {
     $entity->save();
 
     // Render the field and confirm the output is what we expect.
-    $rendered = $entity->field_citation->view([
+    $display = [
       'type' => 'default_tripal_citation_type_formatter',
       'label' => 'hidden',
       'settings' => [
         'citation_template' => '[project_contact]. [project_name]. [field_year].',
       ],
-    ]);
+    ];
+    $rendered = $entity->field_citation->view($display);
     $this->assertIsArray($rendered, "The rendered field was not an array as expected for our " . $current_scenario['label'] . " scenario.");
-    foreach ($current_scenario['formatter'] as $expected_key => $expected_value) {
+    foreach ($current_scenario['create']['formatter'] as $expected_key => $expected_value) {
       $this->assertArrayHasKey($expected_key, $rendered, "The rendered field did not have the expected key for our " . $current_scenario['label'] . " scenario.");
-      $this->assertEquals($expected_value, $rendered[$expected_key], "The $expected_key element in the rendered field did not match the value we expected for our " . $current_scenario['label'] . " scenario.");
+      $this->assertEquals($expected_value, $rendered[$expected_key], "The $expected_key element in the rendered field did not match the value we expected for our " . $current_scenario['label'] . " create entity scenario.");
+    }
+
+    // @debug print_r($entity->toArray());
+    // 2. Load the entity we just created so we can check the values.
+    $created_entity = TripalEntity::load($entity->id());
+
+    foreach ($current_scenario['edit']['user_input'] as $edit_field_name => $new_values) {
+      $created_entity->set($edit_field_name, $new_values);
+    }
+    // @debug print_r($created_entity->toArray());
+    $created_entity->save();
+
+    $rendered = $created_entity->field_citation->view($display);
+    foreach ($current_scenario['edit']['formatter'] as $expected_key => $expected_value) {
+      $this->assertArrayHasKey($expected_key, $rendered, "The rendered field did not have the expected key for our " . $current_scenario['label'] . " scenario.");
+      $this->assertEquals($expected_value, $rendered[$expected_key], "The $expected_key element in the rendered field did not match the value we expected for our " . $current_scenario['label'] . " edit entity scenario.");
     }
   }
 

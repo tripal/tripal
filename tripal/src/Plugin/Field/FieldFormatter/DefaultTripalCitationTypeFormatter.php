@@ -42,7 +42,7 @@ class DefaultTripalCitationTypeFormatter extends TripalFormatterBase {
     $token_parser = \Drupal::service('tripal.token_parser');
 
     foreach ($items as $delta => $item) {
-      $entity = $items->getEntity();
+      $entity = $item->getEntity();
       $template = $this->getSetting('citation_template') ?? '';
 
       $selected_pub_id = $item->get('value')->getString();
