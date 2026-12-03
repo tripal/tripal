@@ -67,6 +67,7 @@ class TripalImporterFormBuildTest extends TripalTestKernelBase {
       'file_load' => FALSE,
       'file_remote' => FALSE,
       'file_required' => FALSE,
+      'tripal_fopen' => FALSE,
       'cardinality' => 1,
       'publish' => ['bundle' => ['project', 'contact']],
     ],
@@ -255,15 +256,19 @@ class TripalImporterFormBuildTest extends TripalTestKernelBase {
 
     $container = \Drupal::getContainer();
     $plugin_id = 'fakeImporterName';
-    $expected = $this->definitions[$plugin_id];
+    $definition = $this->definitions[$plugin_id];
 
     // -- Include all file elements.
-    $expected['file_upload'] = TRUE;
-    $expected['file_load'] = TRUE;
-    $expected['file_local'] = TRUE;
-    $expected['file_remote'] = TRUE;
-    $expected['file_required'] = TRUE;
-    $manager = $this->setMockManager([$plugin_id => $expected]);
+    $definition['file_upload'] = TRUE;
+    $definition['file_load'] = TRUE;
+    $definition['file_local'] = TRUE;
+    $definition['file_remote'] = TRUE;
+    $definition['file_required'] = TRUE;
+    $definition['tripal_fopen'] = TRUE;
+    $expected = $definition;
+    // If zlib is available, gz is always added by the importer base.
+    $expected['file_types'][] = 'gz';
+    $manager = $this->setMockManager([$plugin_id => $definition]);
     $container->set('tripal.importer', $manager);
 
     // Build the form using the Drupal form builder.
