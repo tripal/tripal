@@ -139,8 +139,8 @@ scenarios:
           - contact_id: 0
         project_pub:
           - pub_id: 2
-            pub_title: Example publication
-            pub_uniquename: pub1
+            pub_title: 'Example publication'
+            pub_uniquename: 'pub1'
             pub_citation: 'Author. Example publication. 2026.'
       expected:
         field_citation:
@@ -149,7 +149,7 @@ scenarios:
           - value: 'Awesome project'
         project_pub:
           - pub_id: 2
-            pub_title: Example publication
+            pub_title: 'Example publication'
       widget:
         - key: 'value'
           '#type': 'textarea'
@@ -167,7 +167,7 @@ scenarios:
         project_pub:
           - pub_id: 2
             pub_title: 'Example publication'
-            pub_uniquename: pub1
+            pub_uniquename: 'pub1'
             pub_citation: 'Author. Example publication. 2026.'
       expected:
         field_citation:
@@ -176,8 +176,8 @@ scenarios:
           - value: 'Awesome project'
         project_pub:
           - pub_id: 2
-            pub_title: Example publication
-            pub_uniquename: pub1
+            pub_title: 'Example publication'
+            pub_uniquename: 'pub1'
       widget:
         - key: 'value'
           '#type': 'select'
