@@ -3,7 +3,6 @@
 namespace Drupal\tripal\Plugin\Field\FieldType;
 
 use Drupal\Core\Field\FieldDefinitionInterface;
-use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\tripal\TripalField\Attribute\TripalFieldType;
 use Drupal\tripal\TripalField\TripalFieldItemBase;
@@ -57,17 +56,9 @@ class TripalCitationTypeItem extends TripalFieldItemBase {
     $value = [];
 
     $value['record_id'] = 0;
-    $value['value'] = mt_rand(-500000, 500000) / 100;
+    $value['value'] = '';
 
     return [$value];
-  }
-
-  /**
-   * {@inheritdoc}
-   */
-  public function storageSettingsForm(array &$form, FormStateInterface $form_state, $has_data) {
-    $elements = [];
-    return $elements + parent::storageSettingsForm($form, $form_state, $has_data);
   }
 
   /**

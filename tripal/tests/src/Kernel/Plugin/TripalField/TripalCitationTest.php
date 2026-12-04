@@ -9,6 +9,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use Drupal\Tests\tripal_chado\Traits\ChadoFieldTestTrait;
+use Drupal\tripal\Plugin\Field\FieldType\TripalCitationTypeItem;
 
 /**
  * Tests the Field Types in the associated Test Info YAML.
@@ -249,6 +250,13 @@ class TripalCitationTest extends ChadoTestKernelBase {
     $updated_entity = TripalEntity::load($created_entity->id());
     // @debug print_r($updated_entity->toArray());
     $this->assertFieldValuesMatch($current_scenario['edit']['expected'], $updated_entity, $current_scenario['label'] . ' EDIT ');
+
+    // 5. Lets also check that we can generate a sample value without error.
+    $sample_value = TripalCitationTypeItem::generateSampleValue($created_entity->getFieldDefinition('field_citation'));
+    $this->assertIsArray($sample_value, "The sample value generated was not an array as expected for our " . $current_scenario['label'] . " scenario.");
+    $this->assertArrayHasKey(0, $sample_value, "The sample value generated did not have the expected 0 key for our " . $current_scenario['label'] . " scenario.");
+    $this->assertArrayHasKey('value', $sample_value[0], "The sample value generated did not have the expected 'value' key for our " . $current_scenario['label'] . " scenario.");
+    $this->assertIsString($sample_value[0]['value'], "The 'value' key in the sample value generated was not a string as expected for our " . $current_scenario['label'] . " scenario.");
   }
 
   /**
