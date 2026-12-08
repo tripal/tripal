@@ -89,7 +89,7 @@ class DefaultTripalCitationTypeFormatter extends TripalFormatterBase {
         $citation = preg_replace('/,\s*,/', ',', $citation);
         $citation = preg_replace('/\s+/', ' ', $citation);
         $citation = trim($citation);
-        $citation = preg_replace('/^\./', '', $citation);
+        $citation = preg_replace('/^\. /', '', $citation);
         $citation = preg_replace('/\.\.$/', '.', $citation);
       }
 
