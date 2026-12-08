@@ -76,8 +76,8 @@ class DefaultTripalCitationTypeFormatter extends TripalFormatterBase {
         $citation = $publication;
       }
       elseif (empty($selected_pub_id) && !empty($publications)) {
-        $single_pub_id = array_key_first($publications);
-        $publication = $this->getAssociatedPublication($single_pub_id);
+        $last_pub_id = array_key_last($publications);
+        $publication = $this->getAssociatedPublication($last_pub_id);
         if ($publication !== NULL) {
           $citation = $publication;
         }
