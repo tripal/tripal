@@ -132,16 +132,17 @@ scenarios:
     create:
       user_input:
         field_citation:
-          - value: '2'
+          - value: ''
         project_name:
           - value: 'Awesome project'
         project_contact:
           - contact_id: 0
         project_pub:
           - pub_id: 2
+            pub_title: 'Example publication'
       expected:
         field_citation:
-          - value: '2'
+          - value: ''
         project_name:
           - value: 'Awesome project'
         project_pub:
@@ -165,10 +166,9 @@ scenarios:
           - pub_id: 2
             pub_title: 'Example publication'
             pub_uniquename: 'pub1'
-            pub_citation: 'Author. Example publication. 2026.'
       expected:
         field_citation:
-            - value: '2'
+          - value: '2'
         project_name:
           - value: 'Awesome project'
         project_pub:
@@ -181,3 +181,67 @@ scenarios:
       formatter:
         0:
           '#markup': 'Author. Example publication. 2026.'
+  - label: 'When more than one publication is set'
+    description: 'Creates a page using only default values for each field.'
+    create:
+      user_input:
+        field_citation:
+          - value: '2'
+        project_name:
+          - value: 'Awesome project'
+        project_contact:
+          - contact_id: 0
+        project_pub:
+          - pub_id: 2
+            pub_title: 'Example publication'
+          - pub_id: 3
+            pub_title: 'New publication'
+      expected:
+        field_citation:
+          - value: '2'
+        project_name:
+          - value: 'Awesome project'
+        project_pub:
+          - pub_id: 2
+            pub_title: 'Example publication'
+          - pub_id: 3
+            pub_title: 'New publication'
+      widget:
+        - key: 'value'
+          '#type': 'textarea'
+      formatter:
+        0:
+          '#markup': 'Author. Example publication. 2026.'
+    edit:
+      user_input:
+        field_citation:
+          - value: '3'
+        project_name:
+          - value: 'Awesome project'
+        project_contact:
+          - contact_id: 0
+        project_pub:
+          - pub_id: 2
+            pub_title: 'Example publication'
+            pub_uniquename: 'pub1'
+          - pub_id: 3
+            pub_title: 'New publication'
+            pub_uniquename: 'pub2'
+      expected:
+        field_citation:
+            - value: '3'
+        project_name:
+          - value: 'Awesome project'
+        project_pub:
+          - pub_id: 2
+            pub_title: 'Example publication'
+            pub_uniquename: 'pub1'
+          - pub_id: 3
+            pub_title: 'New publication'
+            pub_uniquename: 'pub2'
+      widget:
+        - key: 'value'
+          '#type': 'select'
+      formatter:
+        0:
+          '#markup': 'Author. New publication. 2026.'

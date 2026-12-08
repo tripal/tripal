@@ -180,6 +180,24 @@ class TripalCitationTest extends ChadoTestKernelBase {
       ])
       ->execute();
 
+    $pub_id = $this->chado_connection->insert('1:pub')
+      ->fields([
+        'pub_id' => '3',
+        'title' => 'New publication',
+        'uniquename' => 'pub2',
+        'type_id' => $publication_type_id,
+      ])
+      ->execute();
+
+    $this->chado_connection->insert('1:pubprop')
+      ->fields([
+        'pub_id' => $pub_id,
+        'type_id' => $citation_term_id,
+        'value' => 'Author. New publication. 2026.',
+        'rank' => 0,
+      ])
+      ->execute();
+
     // Next setup the environment according to the system under test.
     $this->setupChadoEntityFieldTestEnvironment($this->system_under_test);
   }
@@ -202,6 +220,11 @@ class TripalCitationTest extends ChadoTestKernelBase {
     $scenarios[] = [
       1,
       "When publication is set",
+    ];
+
+    $scenarios[] = [
+      2,
+      "When more than one publication is set",
     ];
 
     return $scenarios;
