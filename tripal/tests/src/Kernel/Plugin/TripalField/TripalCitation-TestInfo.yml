@@ -100,7 +100,7 @@ scenarios:
           '#type': 'textarea'
       formatter:
         0:
-          '#markup': '. Awesome project. 2026.'
+          '#markup': 'Awesome project. 2026.'
     edit:
       user_input:
         field_citation:
@@ -139,9 +139,6 @@ scenarios:
           - contact_id: 0
         project_pub:
           - pub_id: 2
-            pub_title: 'Example publication'
-            pub_uniquename: 'pub1'
-            pub_citation: 'Author. Example publication. 2026.'
       expected:
         field_citation:
           - value: '2'
