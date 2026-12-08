@@ -49,15 +49,17 @@ class TripalCitationTypeWidget extends TripalWidgetBase {
           continue;
         }
         if ($pub_id !== NULL && $pub_id !== '' && $pub_id !== 0 && $pub_id !== '0') {
-          $publications[$pub_id] = $publication['pub_title'] ?? '';
+          $title = preg_replace('/<\/?p\b[^>]*>/i', ' ', $publication['pub_title'] ?? '');
+          $title = trim(preg_replace('/\s+/', ' ', $title));
+          if ($title !== '') {
+            $publications[$pub_id] = $title;
+          }
         }
       }
     }
 
     if (!empty($publications)) {
-      if ($value === '') {
-        $value = array_key_last($publications);
-      }
+      $value = $value ?? array_key_last($publications);
       $element['value'] = $element + [
         '#type' => 'select',
         '#title' => $this->t('Citation'),

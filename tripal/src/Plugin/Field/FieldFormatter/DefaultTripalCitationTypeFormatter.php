@@ -40,15 +40,47 @@ class DefaultTripalCitationTypeFormatter extends TripalFormatterBase {
     $elements = [];
 
     $token_parser = \Drupal::service('tripal.token_parser');
+    $entity = $items->getEntity();
+    $template = $this->getSetting('citation_template') ?? '';
+
+    $publications = [];
+
+    foreach ($entity->getFieldDefinitions() as $field_definition) {
+      if ($field_definition->getType() !== 'chado_pub_type_default') {
+        continue;
+      }
+
+      $field_name = $field_definition->getName();
+      if (!$entity->hasField($field_name)) {
+        continue;
+      }
+
+      foreach ($entity->get($field_name) as $publication_item) {
+        $publication = $publication_item->getValue();
+        $pub_id = $publication['pub_id'] ?? NULL;
+
+        if ($pub_id == '1') {
+          continue;
+        }
+
+        if ($pub_id !== NULL && $pub_id !== '' && $pub_id !== 0 && $pub_id !== '0') {
+          $publications[$pub_id] = $publication['pub_title'] ?? '';
+        }
+      }
+    }
 
     foreach ($items as $delta => $item) {
-      $entity = $item->getEntity();
-      $template = $this->getSetting('citation_template') ?? '';
-
       $selected_pub_id = $item->get('value')->getString();
       $publication = $this->getAssociatedPublication($selected_pub_id);
       if ($publication !== NULL) {
         $citation = $publication;
+      }
+      elseif (empty($selected_pub_id) && !empty($publications)) {
+        $single_pub_id = array_key_first($publications);
+        $publication = $this->getAssociatedPublication($single_pub_id);
+        if ($publication !== NULL) {
+          $citation = $publication;
+        }
       }
       else {
         $values = $this->buildTokenValues($entity, $template);
