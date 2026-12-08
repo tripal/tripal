@@ -79,7 +79,7 @@ system-under-test:
             linker_fkey_column: 'pub_id'
 scenarios:
   - label: 'When publication is not set'
-    description: 'Creates a page using only default values for each field.'
+    description: 'Tests the behavior of the citation field when no publication is set.'
     create:
       user_input:
         field_citation:
@@ -128,7 +128,7 @@ scenarios:
         0:
           '#markup': 'John Doe. Awesome project. 2026.'
   - label: 'When publication is set'
-    description: 'Creates a page using only default values for each field.'
+    description: 'Tests the behavior of the citation field when only one publication is set.'
     create:
       user_input:
         field_citation:
@@ -182,7 +182,7 @@ scenarios:
         0:
           '#markup': 'Author. Example publication. 2026.'
   - label: 'When more than one publication is set'
-    description: 'Creates a page using only default values for each field.'
+    description: 'Tests the behavior of the citation field when more than one publication is set.'
     create:
       user_input:
         field_citation:
