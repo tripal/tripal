@@ -6,13 +6,12 @@ use Drupal\Core\Entity\EntityFieldManagerInterface;
 use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\StringTranslation\TranslationInterface;
 use Drupal\field\FieldConfigInterface;
-use Drupal\field_group\FieldGroupFormatterBase;
 use Drupal\Tests\UnitTestCase;
 use Drupal\tripal_layout\Plugin\field_group\FieldGroupFormatter\TripalFieldGroupTableFormatter;
-use Drupal\Tests\tripal_layout\Unit\Plugin\field_group\TestTripalFieldGroupTableFormatter;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
+use Symfony\Component\DependencyInjection\ContainerBuilder;
 
 /**
  * Tests TripalFieldGroupTableFormatter.
@@ -110,7 +109,7 @@ class TripalFieldGroupTableFormatterTest extends UnitTestCase {
       ->willReturnCallback(
         fn ($string, array $args = []) => strtr($string, $args)
       );
-    \Drupal::setContainer(new \Symfony\Component\DependencyInjection\ContainerBuilder());
+    \Drupal::setContainer(new ContainerBuilder());
     \Drupal::getContainer()->set('string_translation', $translation);
 
     $formatter = $this->getFormatter();
