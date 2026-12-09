@@ -4,15 +4,15 @@ namespace Drupal\Tests\tripal_layout\Unit\Plugin\field_group;
 
 use Drupal\Core\Entity\EntityFieldManagerInterface;
 use Drupal\Core\Extension\ModuleHandlerInterface;
+use Drupal\Core\Form\FormState;
 use Drupal\Core\StringTranslation\TranslationInterface;
 use Drupal\field\FieldConfigInterface;
-use Drupal\field_group\FieldGroupFormatterBase;
 use Drupal\Tests\UnitTestCase;
 use Drupal\tripal_layout\Plugin\field_group\FieldGroupFormatter\TripalFieldGroupTableFormatter;
-use Drupal\Tests\tripal_layout\Unit\Plugin\field_group\TestTripalFieldGroupTableFormatter;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
+use Symfony\Component\DependencyInjection\ContainerBuilder;
 
 /**
  * Tests TripalFieldGroupTableFormatter.
@@ -56,6 +56,15 @@ class TripalFieldGroupTableFormatterTest extends UnitTestCase {
       'label' => 'Test Group',
       'group_name' => 'test_group',
     ];
+
+    // Create a mock t() as settingsForm and settingsSummary calls that.
+    $translation = $this->createMock(TranslationInterface::class);
+    $translation->method('translate')
+      ->willReturnCallback(
+        fn ($string, array $args = []) => strtr($string, $args)
+      );
+    \Drupal::setContainer(new ContainerBuilder());
+    \Drupal::getContainer()->set('string_translation', $translation);
 
   }
 
@@ -104,14 +113,6 @@ class TripalFieldGroupTableFormatterTest extends UnitTestCase {
    * Tests summary text.
    */
   public function testSettingsSummary(): void {
-    // Create a mock t() as settingsSummary calls that.
-    $translation = $this->createMock(TranslationInterface::class);
-    $translation->method('translate')
-      ->willReturnCallback(
-        fn ($string, array $args = []) => strtr($string, $args)
-      );
-    \Drupal::setContainer(new \Symfony\Component\DependencyInjection\ContainerBuilder());
-    \Drupal::getContainer()->set('string_translation', $translation);
 
     $formatter = $this->getFormatter();
 
@@ -406,6 +407,251 @@ class TripalFieldGroupTableFormatterTest extends UnitTestCase {
 
     $this->assertContains('table-row', $row['class']);
     $this->assertTrue($row['no_striping']);
+  }
+
+  /**
+   * Tests form structure.
+   */
+  public function testSettingsFormStructure(): void {
+
+    $settings = [
+      'label_visibility' => TripalFieldGroupTableFormatter::DISPLAY_ABOVE,
+      'desc' => 'Test description',
+      'desc_visibility' => TripalFieldGroupTableFormatter::DISPLAY_ABOVE,
+      'first_column' => 'Field',
+      'second_column' => 'Value',
+      'empty_label_behavior' => TripalFieldGroupTableFormatter::EMPTY_LABEL_KEEP,
+      'table_row_striping' => TRUE,
+      'always_show_field_label' => FALSE,
+      'always_show_field_value' => TRUE,
+      'empty_field_placeholder' => '[empty]',
+      'hide_table_if_empty' => FALSE,
+    ];
+    $formatter = $this->getFormatter($settings, 'view');
+
+    $form_state = new FormState();
+    $form = $formatter->settingsForm([], $form_state);
+
+    $this->assertArrayHasKey('label_visibility', $form);
+    $this->assertArrayHasKey('desc', $form);
+    $this->assertArrayHasKey('desc_visibility', $form);
+    $this->assertArrayHasKey('first_column', $form);
+    $this->assertArrayHasKey('second_column', $form);
+    $this->assertArrayHasKey('empty_label_behavior', $form);
+    $this->assertArrayHasKey('table_row_striping', $form);
+    $this->assertArrayHasKey('always_show_field_label', $form);
+    $this->assertArrayHasKey('always_show_field_value', $form);
+    $this->assertArrayHasKey('empty_field_placeholder', $form);
+    $this->assertArrayHasKey('hide_table_if_empty', $form);
+
+    $this->assertEquals(
+      'select',
+      $form['label_visibility']['#type']
+    );
+
+    $this->assertEquals(
+      'textarea',
+      $form['desc']['#type']
+    );
+
+    $this->assertEquals(
+      'textfield',
+      $form['first_column']['#type']
+    );
+  }
+
+  /**
+   * Tests default values are loaded from settings.
+   */
+  public function testSettingsFormDefaultValues(): void {
+
+    $settings = [
+      'label_visibility' => TripalFieldGroupTableFormatter::DISPLAY_ABOVE,
+      'desc' => 'Test description',
+      'first_column' => 'Field',
+      'second_column' => 'Value',
+      'empty_field_placeholder' => '[empty]',
+    ];
+    $formatter = $this->getFormatter($settings, 'view');
+
+    $form_state = new FormState();
+    $form = $formatter->settingsForm([], $form_state);
+
+    $this->assertEquals(
+      TripalFieldGroupTableFormatter::DISPLAY_ABOVE,
+      $form['label_visibility']['#default_value']
+    );
+
+    $this->assertEquals(
+      'Test description',
+      $form['desc']['#default_value']
+    );
+
+    $this->assertEquals(
+      'Field',
+      $form['first_column']['#default_value']
+    );
+
+    $this->assertEquals(
+      'Value',
+      $form['second_column']['#default_value']
+    );
+
+    $this->assertEquals(
+      '[empty]',
+      $form['empty_field_placeholder']['#default_value']
+    );
+  }
+
+  /**
+   * Tests the view-context description.
+   */
+  public function testSettingsFormViewContextDescription(): void {
+
+    $formatter = $this->getFormatter([], 'view');
+
+    $form_state = new FormState();
+    $form = $formatter->settingsForm([], $form_state);
+
+    $description = $form['always_show_field_label']['#description']->getUntranslatedString();
+
+    $this->assertStringContainsString(
+      'Forces the field label to always display',
+      $description
+    );
+  }
+
+  /**
+   * Tests the form-context description.
+   */
+  public function testSettingsFormFormContextDescription(): void {
+
+    $formatter = $this->getFormatter([], 'form');
+
+    $form_state = new FormState();
+    $form = $formatter->settingsForm([], $form_state);
+
+    $description = $form['always_show_field_label']['#description']->getUntranslatedString();
+
+    $this->assertStringContainsString(
+      'duplicate field label',
+      $description
+    );
+  }
+
+  /**
+   * Tests conditional visibility states.
+   */
+  public function testEmptyFieldPlaceholderStates(): void {
+
+    $formatter = $this->getFormatter([], 'view');
+
+    $form_state = new FormState();
+    $form = $formatter->settingsForm([], $form_state);
+
+    $this->assertEquals(
+      [
+        'visible' => [
+          '.fgt-always-show-field-value' => [
+            'checked' => TRUE,
+          ],
+        ],
+      ],
+      $form['empty_field_placeholder']['#states']
+    );
+  }
+
+  /**
+   * Tests that preRender creates a table.
+   */
+  public function testPreRenderCreatesTable(): void {
+
+    $this->group->entity_type = 'tripal_entity';
+    $this->group->bundle = 'organism';
+
+    $settings = [
+      'hide_table_if_empty' => FALSE,
+      'label_visibility' => TripalFieldGroupTableFormatter::DISPLAY_ABOVE,
+      'desc_visibility' => TripalFieldGroupTableFormatter::DISPLAY_HIDDEN,
+      'classes' => '',
+    ];
+    $formatter = $this->getFormatter($settings, 'view');
+
+    $element = [
+      'test_field' => [
+        '#markup' => 'value',
+        '#title' => 'Field',
+        '#label_display' => 'above',
+      ],
+    ];
+
+    $formatter->preRender($element, NULL);
+
+    $this->assertEquals('container', $element['#type']);
+    $this->assertContains('field-group-table', $element['#attributes']['class']);
+
+    $this->assertArrayHasKey('table', $element);
+    $this->assertEquals('table', $element['table']['#type']);
+  }
+
+  /**
+   * Tests that preRender calls the alter hook.
+   */
+  public function testPreRenderCallsAlterHook(): void {
+
+    $this->group->entity_type = 'tripal_entity';
+    $this->group->bundle = 'organism';
+
+    $this->moduleHandler
+      ->expects($this->once())
+      ->method('alter')
+      ->with(
+        'tripal_field_group_table_rows',
+        $this->isType('array'),
+        $this->isType('array')
+      );
+
+    $formatter = $this->getFormatter([], 'view');
+
+    $element = [
+      'field_x' => [
+        '#markup' => 'test',
+      ],
+    ];
+
+    $formatter->preRender($element, NULL);
+
+    $this->assertEquals('container', $element['#type']);
+    $this->assertArrayHasKey('table', $element);
+    $this->assertEquals('table', $element['table']['#type']);
+
+  }
+
+  /**
+   * Tests caption handling through the DISPLAY_CAPTION path.
+   */
+  public function testPreRenderCaptionMode(): void {
+
+    $this->group->entity_type = 'tripal_entity';
+    $this->group->bundle = 'organism';
+
+    $settings = [
+      'label_visibility' => TripalFieldGroupTableFormatter::DISPLAY_CAPTION,
+    ];
+    $formatter = $this->getFormatter($settings, 'view');
+
+    $element = [
+      'field_x' => [
+        '#markup' => 'test',
+      ],
+    ];
+
+    $formatter->preRender($element, NULL);
+
+    $this->assertEquals(
+      'Test Group',
+      $element['table']['#caption']
+    );
   }
 
 }
