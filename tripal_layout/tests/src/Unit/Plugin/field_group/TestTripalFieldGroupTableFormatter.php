@@ -128,4 +128,38 @@ class TestTripalFieldGroupTableFormatter extends TripalFieldGroupTableFormatter 
     $this->hideElementTitle($element, $lvl);
   }
 
+  /**
+   * Returns a form to configure settings for the formatter.
+   *
+   * Invoked in field_group_field_ui_display_form_alter to allow
+   * administrators to configure the formatter. The field_group module takes
+   * care of handling submitted form values.
+   *
+   * @param array $form
+   *   An associative array containing the structure of the form.
+   * @param \Drupal\Core\Form\FormStateInterface $form_state
+   *   The current state of the form.
+   *
+   * @return array
+   *   The form elements for the formatter settings.
+   */
+  public function callSettingsForm(array $form, FormStateInterface $form_state) {
+    return $this->settingsForm($form, $form_state);
+  }
+
+  /**
+   * Field formatter prerender function.
+   *
+   * Allows the field group formatter to manipulate the field group array and
+   * attach the formatters rendering element.
+   *
+   * @param array $element
+   *   The field group render array.
+   * @param array $render_array
+   *   The render array of the entity or form this group is being built within.
+   */
+  public function callPreRender(&$element, $render_array) {
+    $this->preRender($element, $render_array);
+  }
+
 }

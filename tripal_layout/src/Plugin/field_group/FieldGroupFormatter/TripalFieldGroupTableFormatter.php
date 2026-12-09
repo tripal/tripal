@@ -276,8 +276,8 @@ class TripalFieldGroupTableFormatter extends FieldGroupFormatterBase implements 
   /**
    * {@inheritdoc}
    */
-  public function preRender(&$element, $rendering_object) {
-    parent::preRender($element, $rendering_object);
+  public function preRender(&$element, $render_array) {
+    parent::preRender($element, $render_array);
 
     $element['#mode'] = $this->context;
     $children = Element::children($element, TRUE);
