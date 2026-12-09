@@ -181,7 +181,7 @@ RUN chmod a+x /app/tripaldocker/init_scripts/composer-init.sh \
 ## Use composer to install Drupal.
 WORKDIR /var/www
 ARG requiredcomposerpackages="drupal/core:${drupalversion} drupal/core-dev:${drupalversion} drush/drush phpspec/prophecy-phpunit"
-ARG composerpackages="drupal/devel drupal/devel_php drupal/gin_toolbar drupal/gin"
+ARG composerpackages="drupal/devel drupal/devel_php drupal/gin"
 RUN composer create-project drupal/recommended-project:${drupalversion} --stability dev --no-install drupal \
   && cd drupal \
   && composer config --no-plugins allow-plugins.composer/installers true \
@@ -223,7 +223,6 @@ RUN cd /var/www/drupal \
 RUN cd /var/www/drupal \
   && service apache2 start \
   && service postgresql start \
-  && /var/www/drupal/vendor/drush/drush/drush pm:install gin_toolbar --yes \
   && /var/www/drupal/vendor/drush/drush/drush theme:enable gin --yes \
   && /var/www/drupal/vendor/drush/drush/drush config-set system.theme admin gin --yes \
   && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings enable_darkmode auto --yes \
