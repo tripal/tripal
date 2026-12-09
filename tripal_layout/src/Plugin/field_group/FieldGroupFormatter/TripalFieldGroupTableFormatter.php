@@ -166,7 +166,7 @@ class TripalFieldGroupTableFormatter extends FieldGroupFormatterBase implements 
    * {@inheritdoc}
    */
   public function settingsForm(array $form, FormStateInterface $form_state) {
-    $form = parent::settingsForm();
+    $form = parent::settingsForm($form, $form_state);
 
     $form['label_visibility'] = [
       '#title' => $this->t('Label visibility'),
