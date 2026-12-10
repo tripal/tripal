@@ -180,8 +180,8 @@ RUN chmod a+x /app/tripaldocker/init_scripts/composer-init.sh \
 
 ## Use composer to install Drupal.
 WORKDIR /var/www
-ARG requiredcomposerpackages="drupal/core:${drupalversion} drupal/core-dev:${drupalversion} drush/drush phpspec/prophecy-phpunit"
-ARG composerpackages="drupal/devel drupal/devel_php drupal/gin"
+ARG requiredcomposerpackages="drupal/core:${drupalversion} drupal/core-dev:${drupalversion} drush/drush phpspec/prophecy-phpunit drupal/field_group"
+ARG composerpackages="drupal/devel drupal/devel_php"
 RUN composer create-project drupal/recommended-project:${drupalversion} --stability dev --no-install drupal \
   && cd drupal \
   && composer config --no-plugins allow-plugins.composer/installers true \
@@ -189,11 +189,11 @@ RUN composer create-project drupal/recommended-project:${drupalversion} --stabil
   && composer config --no-plugins allow-plugins.drupal/core-project-message true \
   && composer config --no-plugins allow-plugins.dealerdirect/phpcodesniffer-composer-installer true \
   && rm composer.lock \
+  && major="$(echo "${drupalversion}" | cut -d. -f1)" \
+  && if [ "$major" -lt 12 ]; then \
+    composerpackages="$composerpackages drupal/gin"
+  fi \
   && packages="${requiredcomposerpackages} ${composerpackages}" \
-&& major="$(echo "${drupalversion}" | cut -d. -f1)" \
-&& if [ "$major" -lt 12 ]; then \
-     packages="$packages drupal/field_group"; \
-   fi \
   && composer require --dev $packages \
   && composer install
 
