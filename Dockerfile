@@ -1,5 +1,5 @@
 ARG phpversion='8.4'
-ARG drupalversion='11.3.x'
+ARG drupalversion='11.4.x'
 ARG postgresqlversion='18'
 ARG buildplatform='linux/amd64'
 FROM --platform=${buildplatform} tripalproject/tripaldocker-drupal:drupal${drupalversion}-php${phpversion}-pgsql${postgresqlversion}

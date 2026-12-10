@@ -357,6 +357,7 @@ class TripalEntityUILayoutController extends ControllerBase {
    * Currently supports:
    *  - details
    *  - field_group_table.
+   *  - tripal_field_group_table.
    *
    * @param array $field_groups
    *   An array of field groups defined in a layout.
@@ -396,6 +397,9 @@ class TripalEntityUILayoutController extends ControllerBase {
       }
       if ($group_type == 'field_group_table') {
         $this->addTableFieldGroup($group_name, $display, $settings);
+      }
+      if ($group_type == 'tripal_field_group_table') {
+        $this->addTripalTableFieldGroup($group_name, $display, $settings);
       }
     }
   }
@@ -589,6 +593,54 @@ class TripalEntityUILayoutController extends ControllerBase {
         "region" => $this->getSetting('region', 'content', $settings),
         "weight" => $this->getSetting('weight', 0, $settings),
         "format_type" => "field_group_table",
+        "format_settings" => [
+          "show_empty_fields" => $this->getSetting('show_empty', FALSE, $settings),
+          "label_visibility" => $this->getSetting('label_visibility', '1', $settings),
+          "desc" => $this->getSetting('description', '', $settings),
+          "desc_visibility" => $this->getSetting('desc_visibility', '1', $settings),
+          "first_column" => $this->getSetting('first_column', '', $settings),
+          "second_column" => $this->getSetting('second_column', '', $settings),
+          "empty_label_behavior" => $this->getSetting('empty_label_behavior', '1', $settings),
+          "table_row_striping" => $this->getSetting('table_row_striping', '1', $settings),
+          "always_show_field_label" => $this->getSetting('always_show_field_label', '1', $settings),
+          "empty_field_placeholder" => $this->getSetting('empty_field_placeholder', '', $settings),
+          "id" => $name,
+          "classes" => $classes,
+          "always_show_field_value" => $this->getSetting('always_show_field_value', FALSE, $settings),
+          "hide_table_if_empty" => $this->getSetting('hide_table_if_empty', FALSE, $settings),
+        ],
+      ];
+      $display->setThirdPartySetting('field_group', $name, $table_group);
+    }
+  }
+
+  /**
+   * Adds a 'tripal_field_group_table' field group.
+   *
+   * @param string $name
+   *   The name of the field group component.
+   * @param \Drupal\Core\Entity\EntityDisplayBase $display
+   *   The display configuration to add the field group component to.
+   * @param array $settings
+   *   An array of settings to apply to the field group.
+   */
+  protected function addTripalTableFieldGroup($name, EntityDisplayBase $display, $settings = []) {
+    $field_groups = $display->getThirdPartySettings('field_group');
+
+    // If the field group doesn't exist then add it.
+    if (!array_key_exists($name, $field_groups)) {
+
+      $classes = $this->getSetting('classes', '', $settings);
+      $classes .= 'tripal-layout-table';
+
+      $parent_name = $this->getSetting('parent_name', '', $settings);
+      $table_group = [
+        "children" => [],
+        "label" => $this->getSetting('label', 'Missing Label', $settings),
+        "parent_name" => $parent_name,
+        "region" => $this->getSetting('region', 'content', $settings),
+        "weight" => $this->getSetting('weight', 0, $settings),
+        "format_type" => "tripal_field_group_table",
         "format_settings" => [
           "show_empty_fields" => $this->getSetting('show_empty', FALSE, $settings),
           "label_visibility" => $this->getSetting('label_visibility', '1', $settings),
@@ -891,6 +943,9 @@ class TripalEntityUILayoutController extends ControllerBase {
 
         // We want to hide the label for all fields in a field_group_table.
         if ($group_type == 'field_group_table') {
+          $this->hideComponentLabels($settings['children'], $display);
+        }
+        if ($group_type == 'tripal_field_group_table') {
           $this->hideComponentLabels($settings['children'], $display);
         }
       }
