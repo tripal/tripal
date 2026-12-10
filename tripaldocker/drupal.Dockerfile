@@ -191,7 +191,7 @@ RUN composer create-project drupal/recommended-project:${drupalversion} --stabil
   && rm composer.lock \
   && major="$(echo "${drupalversion}" | cut -d. -f1)" \
   && if [ "$major" -lt 12 ]; then \
-    composerpackages="$composerpackages drupal/gin"
+    composerpackages="$composerpackages drupal/gin" \
   fi \
   && packages="${requiredcomposerpackages} ${composerpackages}" \
   && composer require --dev $packages \
