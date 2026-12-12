@@ -27,10 +27,10 @@ class TripalViewsHooks {
     $data = [];
 
     // Job Management System.
-    tripal_views_data_jobs($data);
+    $this->tripalViewsDataJobs($data);
 
     // Publication Search Queries.
-    tripal_views_pub_search_queries($data);
+    $this->tripalViewsPubSearchQueries($data);
 
     return $data;
   }
