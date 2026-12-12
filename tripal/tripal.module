@@ -406,6 +406,18 @@ function tripal_config_schema_info_alter(&$definitions) {
 }
 
 /**
+ * Implements hook_views_data.
+ *
+ * This legacy hook is only run for Drupal < 11, and is replaced by class
+ * Drupal\tripal\Hook\TripalEntityHooks in
+ * tripal/src/Hook/TripalViewsHooks.php.
+ */
+#[LegacyHook]
+function tripal_views_data() {
+  return \Drupal::service('tripal.views_hooks')->viewsData();
+}
+
+/**
  * Implements hook_views_query_alter().
  *
  * This legacy hook is only run for Drupal < 11, and is replaced by class
