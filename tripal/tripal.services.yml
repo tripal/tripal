@@ -22,6 +22,8 @@ services:
     class: 'Drupal\tripal\Services\TripalTokenParser'
   tripal.dbx:
     class: 'Drupal\tripal\TripalDBX\TripalDbx'
+  Drupal\tripal\TripalDBX\TripalDbx:
+    alias: 'tripal.dbx'
   tripal.storage:
     class: 'Drupal\tripal\TripalStorage\PluginManager\TripalStorageManager'
     parent: 'default_plugin_manager'
@@ -34,11 +36,15 @@ services:
   tripal.importer:
     class: 'Drupal\tripal\TripalImporter\PluginManagers\TripalImporterManager'
     parent: 'default_plugin_manager'
+  'Drupal\tripal\TripalImporter\PluginManagers\TripalImporterManager':
+    alias: 'tripal.importer'
   tripal.pub_library:
     class: 'Drupal\tripal\TripalPubLibrary\PluginManagers\TripalPubLibraryManager'
     arguments:
       - '@database'
     parent: 'default_plugin_manager'
+  'Drupal\tripal\TripalPubLibrary\PluginManagers\TripalPubLibraryManager':
+    alias: 'tripal.pub_library'
   tripal.pub_parser:
     class: 'Drupal\tripal\TripalPubParser\PluginManagers\TripalPubParserManager'
     parent: 'default_plugin_manager'
@@ -52,12 +58,16 @@ services:
      - '@tripal.collection_plugin_manager.idspace'
      - '@tripal.collection_plugin_manager.vocabulary'
      - '@tripal.logger'
+  'Drupal\tripal\Services\TripalFieldCollection':
+    alias: 'tripal.tripalfield_collection'
   tripal.tripalentitytype_collection:
     class: 'Drupal\tripal\Services\TripalEntityTypeCollection'
     arguments:
      - '@tripal.collection_plugin_manager.idspace'
      - '@tripal.collection_plugin_manager.vocabulary'
      - '@tripal.logger'
+  'Drupal\tripal\Services\TripalEntityTypeCollection':
+    alias: 'tripal.tripalentitytype_collection'
   tripal.fieldvalue.lookup:
     class: 'Drupal\tripal\Services\TripalFieldValueLookup'
     arguments:
@@ -71,6 +81,8 @@ services:
     parent: 'default_plugin_manager'
     arguments:
      - '@tripal.logger'
+  'Drupal\tripal\TripalBackendPublish\PluginManager\TripalBackendPublishManager':
+    alias: 'tripal.backend_publish'
   tripal.tripal_entity.lookup:
     class: 'Drupal\tripal\Services\TripalEntityLookup'
   tripal.sync_tripal_field_storage:
@@ -78,6 +90,8 @@ services:
     arguments:
      - '@entity_type.manager'
      - '@database'
+  'Drupal\tripal\Services\SyncTripalFieldStorage':
+    alias: 'tripal.sync_tripal_field_storage'
   tripal.hooks:
     class: 'Drupal\tripal\Hook\TripalHooks'
   tripal.entity_hooks:
