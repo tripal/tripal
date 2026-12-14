@@ -2,30 +2,39 @@
 
 declare(strict_types=1);
 
-namespace Drupal\tripal_chado\Command;
+namespace Drupal\tripal\Command;
 
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
+/**
+ * Provides a dr command to print the installed Tripal version.
+ */
 #[AsCommand(
-  name: 'tripal-chado:setup-tests',
-  description: 'Legacy no-op test preparation command.',
-  aliases: ['trp-prep-tests'],
+  name: 'tripal:version',
+  description: 'Print the installed Tripal version.',
+  aliases: ['trp-version'],
 )]
-class SetupTestsCommand extends Command {
+class TripalVersionCommand extends Command {
 
+  /**
+   * Sets configuration for the command.
+   */
   protected function configure(): void {
     $this->setHelp(<<<'HELP'
 Examples:
-  dr trp-prep-tests
-    Legacy command; no longer needed and does nothing.
+  dr trp-version
+    Returns the current Tripal version string.
 HELP);
   }
 
+  /**
+   * Executes the command.
+   */
   protected function execute(InputInterface $input, OutputInterface $output): int {
-    $output->writeln('There is no longer any need to prepare the Chado test environment.');
+    $output->writeln(\tripal_version());
     return self::SUCCESS;
   }
 

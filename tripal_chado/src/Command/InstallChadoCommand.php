@@ -11,6 +11,9 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
+/**
+ * Provides a dr command to install a Chado schema.
+ */
 #[AsCommand(
   name: 'tripal-chado:install-chado',
   description: 'Install a Chado schema.',
@@ -18,10 +21,16 @@ use Symfony\Component\Console\Output\OutputInterface;
 )]
 class InstallChadoCommand extends ChadoCommandBase {
 
-  public function __construct(ConfigFactoryInterface $configFactory, private readonly ChadoInstaller $installer) {
+  public function __construct(
+    ConfigFactoryInterface $configFactory,
+    private readonly ChadoInstaller $installer,
+  ) {
     parent::__construct($configFactory);
   }
 
+  /**
+   * Sets configuration for the command.
+   */
   protected function configure(): void {
     $this->addOption('schema-name', NULL, InputOption::VALUE_REQUIRED, 'Schema to install.');
     $this->addOption('chado-version', NULL, InputOption::VALUE_REQUIRED, 'Chado version (currently 1.3).');
@@ -32,6 +41,9 @@ Examples:
 HELP);
   }
 
+  /**
+   * Executes the command.
+   */
   protected function execute(InputInterface $input, OutputInterface $output): int {
     $io = $this->io($input, $output);
     $schema = $this->schema($input);
