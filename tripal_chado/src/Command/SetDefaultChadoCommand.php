@@ -11,6 +11,9 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
+/**
+ * Provides a dr command to set the default Chado schema.
+ */
 #[AsCommand(
   name: 'tripal-chado:set_default_schema',
   description: 'Set the default Chado schema.',
@@ -18,10 +21,16 @@ use Symfony\Component\Console\Output\OutputInterface;
 )]
 class SetDefaultChadoCommand extends ChadoCommandBase {
 
-  public function __construct(ConfigFactoryInterface $configFactory, private readonly TripalDbx $tripalDbx) {
+  public function __construct(
+    ConfigFactoryInterface $configFactory,
+    private readonly TripalDbx $tripalDbx,
+  ) {
     parent::__construct($configFactory);
   }
 
+  /**
+   * Sets configuration for the command.
+   */
   protected function configure(): void {
     $this->addOption('schema-name', NULL, InputOption::VALUE_REQUIRED, 'Schema to set as default.');
     $this->setHelp(<<<'HELP'
@@ -31,6 +40,9 @@ Examples:
 HELP);
   }
 
+  /**
+   * Executes the command.
+   */
   protected function execute(InputInterface $input, OutputInterface $output): int {
     $io = $this->io($input, $output);
     $schema = $input->getOption('schema-name');

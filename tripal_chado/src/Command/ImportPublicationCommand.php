@@ -14,6 +14,9 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
+/**
+ * Provides a dr command to import publications.
+ */
 #[AsCommand(
   name: 'tripal-chado:import-pub',
   description: 'Import publications by saved query name, query ID, or PMID.',
@@ -29,6 +32,9 @@ class ImportPublicationCommand extends Command {
     parent::__construct();
   }
 
+  /**
+   * Sets configuration for the command.
+   */
   protected function configure(): void {
     $this->addOption('username', NULL, InputOption::VALUE_REQUIRED, 'Drupal username associated with the import.');
     $this->addOption('name', NULL, InputOption::VALUE_REQUIRED, 'Saved publication search query name.');
@@ -40,27 +46,30 @@ class ImportPublicationCommand extends Command {
     $this->setHelp(<<<'HELP'
 Examples:
   dr trp-import-pub --name="Query Name" --username=USERNAME
-    Imports publications using a saved search query name.
+    Performs the search and imports publications from the search query with the name "Query Name".
 
   dr trp-import-pub --id=1 --username=USERNAME
-    Imports publications using search query ID 1.
+    Performs the search and imports publications from the search query with the record ID of 1 in the tripal_pub_library_query table.
 
   dr trp-import-pub --pmid=12345678 --username=USERNAME
-    Imports the publication with PMID 12345678.
+    Imports a single publication with PMID 12345678.
 
   dr trp-import-pub --pmid=12345678 --create-contact=1 --api-key=API_KEY --username=USERNAME
-    Imports by PMID with author contacts; --api-key is accepted but not forwarded by the original implementation.
+    Imports publication with contact creation and API key for faster processing.
 HELP);
   }
 
+  /**
+   * Executes the command.
+   */
   protected function execute(InputInterface $input, OutputInterface $output): int {
-    $io = new SymfonyStyle($input, $output);
+    $io = $this->io($input, $output);
     $name = (string) ($input->getOption('name') ?? '');
     $id = (string) ($input->getOption('id') ?? '');
     $pmid = (string) ($input->getOption('pmid') ?? '');
     $username = (string) ($input->getOption('username') ?? '');
-    $schema = (string) $input->getOption('schema-name');
-    $contact = (string) $input->getOption('create-contact');
+    $chado_schema_name = (string) $input->getOption('schema-name');
+    $create_contact = $input->getOption('create-contact') ?? 0;
     $api_key = (string) $input->getOption('api-key');
     if ($name === '' && $id === '' && $pmid === '') {
       $io->error('Provide --name, --id, or --pmid.');
@@ -70,7 +79,7 @@ HELP);
       $io->error('--username is required.');
       return self::INVALID;
     }
-    if (!in_array($contact, ['0', '1'], TRUE)) {
+    if (!in_array($create_contact, ['0', '1'], TRUE)) {
       $io->error('--create-contact must be 0 or 1.');
       return self::INVALID;
     }
@@ -95,19 +104,35 @@ HELP);
         $success = FALSE;
       }
       else {
-        $success = $this->importByIds(implode(',', $ids), $schema, $uid, $io) && $success;
+        $success = $this->importByIds(implode(',', $ids), $chado_schema_name, $uid, $io) && $success;
       }
     }
     if ($id !== '') {
-      $success = $this->importByIds($id, $schema, $uid, $io) && $success;
+      $success = $this->importByIds($id, $chado_schema_name, $uid, $io) && $success;
     }
     if ($pmid !== '') {
-      $success = $this->importByPmid($pmid, $schema, $uid, (string) ($input->getOption('api-key') ?? ''), (int) $contact, $io) && $success;
+      $success = $this->importByPmid($pmid, $chado_schema_name, $uid, $api_key, (int) $create_contact, $io) && $success;
     }
     return $success ? self::SUCCESS : self::FAILURE;
   }
 
-  private function importByIds(string $ids, string $schema, int $uid, SymfonyStyle $io): bool {
+  /**
+   * Import publications into chado by pub search query ID.
+   *
+   * @param string $ids
+   *   Primary key (int) of the query in the tripal_pub_library_query table.
+   *   Multiple id values can be specified if comma-delimited.
+   * @param string $chado_schema_name
+   *   The name of the chado schema to use (defaults to "chado").
+   * @param int $uid
+   *   The ID of the user for whom the import is associated.
+   * @param SymfonyStyle $io
+   *   A SymfonyStyle IO object for output messages.
+   *
+   * @return bool
+   *   TRUE for success, FALSE if any errors occurred.
+   */
+  protected function importByIds(string $ids, string $chado_schema_name, int $uid, SymfonyStyle $io): bool {
     $valid = [];
     foreach (explode(',', $ids) as $id) {
       $id = trim($id);
@@ -134,7 +159,7 @@ HELP);
       $criteria = unserialize($query->criteria, ['allowed_classes' => FALSE]);
       $importer->setArguments(['run_args' => [
         'criteria' => $criteria,
-        'schema_name' => $schema,
+        'schema_name' => $chado_schema_name,
         'uid' => $uid,
         'return_citations' => TRUE,
       ]]);
@@ -143,7 +168,27 @@ HELP);
     return TRUE;
   }
 
-  private function importByPmid(string $pmids, string $schema, int $uid, string $apiKey, int $contact, SymfonyStyle $io): bool {
+  /**
+   * Import publication(s) into chado by pubmed ID.
+   *
+   * @param string $pmids
+   *   The PubMed ID of one or more publications to import.
+   *   Multiple id values can be specified if comma-delimited.
+   * @param string $chado_schema_name
+   *   The name of the chado schema to use (defaults to "chado").
+   * @param int $uid
+   *   The ID of the user for whom the import is associated.
+   * @param string $api_key
+   *   Optional NCBI API key for faster requests.
+   * @param int $create_contact
+   *   Set to 1 to create contact records for authors (default: 0).
+   * @param SymfonyStyle $io
+   *   A SymfonyStyle IO object for output messages.
+   *
+   * @return bool
+   *   TRUE for success, FALSE if any errors occurred.
+   */
+  protected function importByPmid(string $pmids, string $chado_schema_name, int $uid, string $api_key, int $create_contact, SymfonyStyle $io): bool {
     $criteria = [];
     foreach (explode(',', $pmids) as $id) {
       $id = trim($id);
@@ -176,11 +221,11 @@ HELP);
         'num_criteria' => count($criteria),
         'count' => count($criteria),
         'page' => 0,
-        'do_contact' => $contact,
+        'do_contact' => $create_contact,
         'disabled' => 0,
         'criteria' => $criteria,
       ],
-      'schema_name' => $schema,
+      'schema_name' => $chado_schema_name,
       'uid' => $uid,
       'return_citations' => TRUE,
     ]]);
@@ -188,7 +233,21 @@ HELP);
     return TRUE;
   }
 
-  private function listCitations(array $citations, SymfonyStyle $io): void {
+  /**
+   * Display citations of imported publications.
+   *
+   * For quotation marks use guillemets «» because standard quotes ' or " get
+   * converted by t() to HTML entities &#039; or &quot;.
+   *
+   * @param array $citations
+   *   Citations of imported publications, could be an empty array.
+   * @param SymfonyStyle $io
+   *   A SymfonyStyle IO object for output messages.
+   *
+   * @return void
+   *   No return value, output is to screen.
+   */
+  protected function listCitations(array $citations, SymfonyStyle $io): void {
     if (count($citations) === 1) {
       $io->writeln('Imported: ' . $citations[0]);
     }

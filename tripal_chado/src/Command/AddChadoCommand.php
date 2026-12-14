@@ -11,6 +11,9 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
+/**
+ * Provides a dr command to register a Chado schema with Tripal.
+ */
 #[AsCommand(
   name: 'tripal-chado:add_to_tripal',
   description: 'Register a Chado schema with Tripal.',
@@ -18,10 +21,16 @@ use Symfony\Component\Console\Output\OutputInterface;
 )]
 class AddChadoCommand extends ChadoCommandBase {
 
-  public function __construct(ConfigFactoryInterface $configFactory, private readonly ChadoIntegrator $integrator) {
+  public function __construct(
+    ConfigFactoryInterface $configFactory,
+    private readonly ChadoIntegrator $integrator,
+  ) {
     parent::__construct($configFactory);
   }
 
+  /**
+   * Sets configuration for the command.
+   */
   protected function configure(): void {
     $this->addOption('schema-name', NULL, InputOption::VALUE_REQUIRED, 'Schema to add.');
     $this->setHelp(<<<'HELP'
@@ -31,6 +40,9 @@ Examples:
 HELP);
   }
 
+  /**
+   * Executes the command.
+   */
   protected function execute(InputInterface $input, OutputInterface $output): int {
     $io = $this->io($input, $output);
     $schema = $this->schema($input);

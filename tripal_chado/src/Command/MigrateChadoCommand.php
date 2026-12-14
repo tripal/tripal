@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Drupal\tripal_chado\Command;
 
 use Drupal\Core\Config\ConfigFactoryInterface;
-use Drupal\Core\Datetime\DateFormatter;
+use Drupal\Core\Datetime\DateFormatterInterface;
 use Drupal\tripal\TripalDBX\TripalDbx;
 use Drupal\tripal_chado\Task\ChadoApplyMigrations;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -13,6 +13,9 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
+/**
+ * Provides a dr command to apply pending Chado migrations.
+ */
 #[AsCommand(
   name: 'tripal-chado:migrate-chado',
   description: 'Apply pending Chado migrations.',
@@ -20,10 +23,18 @@ use Symfony\Component\Console\Output\OutputInterface;
 )]
 class MigrateChadoCommand extends ChadoCommandBase {
 
-  public function __construct(ConfigFactoryInterface $configFactory, private readonly DateFormatter $dateFormatter, private readonly TripalDbx $tripalDbx, private readonly ChadoApplyMigrations $migrator) {
+  public function __construct(
+    ConfigFactoryInterface $configFactory,
+    private readonly DateFormatterInterface $dateFormatter,
+    private readonly TripalDbx $tripalDbx,
+    private readonly ChadoApplyMigrations $migrator,
+  ) {
     parent::__construct($configFactory);
   }
 
+  /**
+   * Sets configuration for the command.
+   */
   protected function configure(): void {
     $this->addOption('schema-name', NULL, InputOption::VALUE_REQUIRED, 'Schema to migrate.');
     $this->addOption('list', NULL, InputOption::VALUE_NONE, 'List migrations without applying them.');
@@ -35,6 +46,9 @@ Examples:
 HELP);
   }
 
+  /**
+   * Executes the command.
+   */
   protected function execute(InputInterface $input, OutputInterface $output): int {
     $io = $this->io($input, $output);
     $schema = $this->schema($input);
@@ -48,7 +62,12 @@ HELP);
     $rows = [];
     $pending = 0;
     foreach ($migrations as $migration) {
-      $rows[] = [$migration->version, $migration->description, $migration->applied_on ? $this->dateFormatter->format($migration->applied_on, 'html_date') : '', $migration->status];
+      $rows[] = [
+        $migration->version,
+        $migration->description,
+        $migration->applied_on ? $this->dateFormatter->format($migration->applied_on, 'html_date') : '',
+        $migration->status,
+      ];
       if ($migration->status !== 'Successful') {
         $pending++;
       }

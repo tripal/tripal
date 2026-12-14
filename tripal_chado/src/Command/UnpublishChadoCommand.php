@@ -12,6 +12,9 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
+/**
+ * Provides a dr command to unpublish Tripal content.
+ */
 #[AsCommand(
   name: 'tripal-chado:unpublish',
   description: 'Unpublish Tripal content without modifying Chado records.',
@@ -26,6 +29,9 @@ class UnpublishChadoCommand extends ChadoCommandBase {
     parent::__construct($configFactory);
   }
 
+  /**
+   * Sets configuration for the command.
+   */
   protected function configure(): void {
     $this->addArgument('bundle', InputArgument::REQUIRED, 'Tripal content type ID.');
     $this->addOption('schema-name', NULL, InputOption::VALUE_REQUIRED, 'Chado schema.');
@@ -42,6 +48,9 @@ Examples:
 HELP);
   }
 
+  /**
+   * Executes the command.
+   */
   protected function execute(InputInterface $input, OutputInterface $output): int {
     $io = $this->io($input, $output);
     $schema = $this->schema($input);

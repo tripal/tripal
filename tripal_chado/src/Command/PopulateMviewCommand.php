@@ -13,6 +13,9 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
+/**
+ * Provides a dr command to populate Chado materialized views.
+ */
 #[AsCommand(
   name: 'tripal-chado:populate-mview',
   description: 'Populate Chado materialized views.',
@@ -28,6 +31,9 @@ class PopulateMviewCommand extends ChadoCommandBase {
     parent::__construct($configFactory);
   }
 
+  /**
+   * Sets configuration for the command.
+   */
   protected function configure(): void {
     $this->addArgument('view', InputArgument::OPTIONAL, 'Comma-separated materialized view names.');
     $this->addOption('schema-name', NULL, InputOption::VALUE_REQUIRED, 'Chado schema.');
@@ -47,6 +53,9 @@ Examples:
 HELP);
   }
 
+  /**
+   * Executes the command.
+   */
   protected function execute(InputInterface $input, OutputInterface $output): int {
     $io = $this->io($input, $output);
     $schema = $this->schema($input);

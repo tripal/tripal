@@ -12,12 +12,15 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
+/**
+ * Provides a dr command to publish Chado records as Tripal content.
+ */
 #[AsCommand(
   name: 'tripal-chado:publish',
   description: 'Publish Chado records as Tripal content.',
   aliases: ['trp-chado-publish'],
 )]
-final class PublishChadoCommand extends ChadoCommandBase {
+class PublishChadoCommand extends ChadoCommandBase {
 
   public function __construct(
     ConfigFactoryInterface $configFactory,
@@ -26,6 +29,9 @@ final class PublishChadoCommand extends ChadoCommandBase {
     parent::__construct($configFactory);
   }
 
+  /**
+   * Sets configuration for the command.
+   */
   protected function configure(): void {
     $this->addArgument('bundle', InputArgument::REQUIRED, 'Tripal content type ID.');
     $this->addOption('schema-name', NULL, InputOption::VALUE_REQUIRED, 'Chado schema.');
@@ -48,6 +54,9 @@ Examples:
 HELP);
   }
 
+  /**
+   * Executes the command.
+   */
   protected function execute(InputInterface $input, OutputInterface $output): int {
     $io = $this->io($input, $output);
     $schema = $this->schema($input);
