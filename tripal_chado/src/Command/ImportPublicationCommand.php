@@ -145,7 +145,7 @@ HELP);
         $io->error(sprintf('Invalid query ID "%s".', $id));
         return FALSE;
       }
-      $query = $this->pubLibraryManager->getSearchQuery($id);
+      $query = $this->pubLibraryManager->getSearchQuery((int) $id);
       if (!$query || $query->disabled != 0) {
         $io->error(sprintf('Query "%s" is missing or disabled.', $id));
         return FALSE;

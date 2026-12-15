@@ -12,6 +12,9 @@ use Drupal\tripal\Command\RerunJobCommand;
 use Drupal\tripal\Command\RunJobsCommand;
 use Drupal\tripal\Command\SyncFieldSchemaCommand;
 use Drupal\tripal\Command\TripalVersionCommand;
+use Drupal\tripal\Services\SyncTripalFieldStorage;
+use Drupal\tripal\Services\TripalEntityTypeCollection;
+use Drupal\tripal\Services\TripalFieldCollection;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use Symfony\Component\Console\Command\Command;
@@ -260,6 +263,116 @@ class TripalCommandsTest extends TripalTestKernelBase {
   }
 
   /**
+   * Tests the "tripal:trp-import-types" command's available collections.
+   *
+   * @return void
+   *   No return value.
+   */
+  public function testImportTypesAvailableCollections(): void {
+    $entityTypeCollection = $this->createMock(
+      TripalEntityTypeCollection::class,
+    );
+
+    $entityTypeCollection->expects($this->once())
+      ->method('getTypeCollections')
+      ->willReturn([
+        'genomic_chado' => [
+          'description' => 'Genomic Chado content types',
+        ],
+        'other_collection' => [],
+      ]);
+
+    $entityTypeCollection->expects($this->never())
+      ->method('install');
+
+    $fieldCollection = $this->createMock(
+      TripalFieldCollection::class,
+    );
+
+    $fieldCollection->expects($this->never())
+      ->method('install');
+
+    $command = new ImportTypesCommand(
+      $entityTypeCollection,
+      $fieldCollection,
+    );
+
+    [$status, $output] = $this->executeCommand($command, [
+      '--collection_id' => 'invalid_collection',
+    ]);
+
+    $this->assertSame(Command::INVALID, $status);
+
+    $this->assertStringContainsString(
+      'Available collection identifiers:',
+      $output,
+    );
+
+    $this->assertStringContainsString(
+      'genomic_chado (Genomic Chado content types)',
+      $output,
+    );
+
+    $this->assertStringContainsString(
+      'other_collection ()',
+      $output,
+    );
+
+    $this->assertStringContainsString(
+      'Collection identifier "invalid_collection" is not valid.',
+      preg_replace('/\s+/', ' ', $output),
+    );
+  }
+
+  /**
+   * Tests the "tripal:trp-import-types" command's successful installation.
+   *
+   * @return void
+   *   No return value.
+   */
+  public function testImportTypesInstallation(): void {
+    $entityTypeCollection = $this->createMock(
+      TripalEntityTypeCollection::class,
+    );
+
+    $entityTypeCollection->expects($this->once())
+      ->method('getTypeCollections')
+      ->willReturn([
+        'genomic_chado' => [
+          'description' => 'Genomic Chado content types',
+        ],
+      ]);
+
+    $entityTypeCollection->expects($this->once())
+      ->method('install')
+      ->with(['genomic_chado']);
+
+    $fieldCollection = $this->createMock(
+      TripalFieldCollection::class,
+    );
+
+    $fieldCollection->expects($this->once())
+      ->method('install')
+      ->with(['genomic_chado']);
+
+    $command = new ImportTypesCommand(
+      $entityTypeCollection,
+      $fieldCollection,
+    );
+
+    [$status, $output] = $this->executeCommand($command, [
+      '--collection_id' => 'genomic_chado',
+    ]);
+
+    $this->assertSame(Command::SUCCESS, $status);
+
+    $this->assertStringContainsString(
+      'Imported collection "genomic_chado".',
+      $output,
+    );
+  }
+
+  /**
    * Tests the "tripal:trp-sync-field-schema" command.
    *
    * @return void
@@ -272,6 +385,51 @@ class TripalCommandsTest extends TripalTestKernelBase {
     [$status, $output] = $this->executeCommand($command);
     $this->assertSame(Command::SUCCESS, $status);
     $this->assertStringContainsString('No discrepancies found.', $output, 'No discrepancies expected in the test environment');
+  }
+
+  /**
+   * Tests the "tripal:trp-sync-field-schema" command with schema changes.
+   *
+   * @return void
+   *   No return value.
+   */
+  public function testSyncFieldSchemaWithChanges(): void {
+    $syncFieldStorage = $this->createMock(
+      SyncTripalFieldStorage::class,
+    );
+
+    $syncFieldStorage->expects($this->once())
+      ->method('resolveDifferences')
+      ->willReturn([
+        'field_one' => ['column_a', 'column_b'],
+        'field_two' => ['column_c'],
+      ]);
+
+    $command = new SyncFieldSchemaCommand($syncFieldStorage);
+
+    [$status, $output] = $this->executeCommand($command);
+
+    $this->assertSame(Command::SUCCESS, $status);
+
+    $this->assertStringContainsString(
+      'field_one needed 2 difference(s) fixed.',
+      $output,
+    );
+
+    $this->assertStringContainsString(
+      'field_two needed 1 difference(s) fixed.',
+      $output,
+    );
+
+    $this->assertStringContainsString(
+      'Added 3 columns across 2 fields.',
+      $output,
+    );
+
+    $this->assertStringNotContainsString(
+      'No discrepancies found.',
+      $output,
+    );
   }
 
 }
