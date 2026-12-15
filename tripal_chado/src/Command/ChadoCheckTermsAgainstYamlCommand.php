@@ -94,7 +94,7 @@ HELP);
    */
   protected function execute(InputInterface $input, OutputInterface $output): int {
     $schema = $input->getOption('chado_schema');
-    $this->ssio = $this->io($input, $output);
+    $this->ssio = new SymfonyStyle($input, $output);
     if (!is_string($schema) || $schema === '') {
       $this->ssio->error('The --chado_schema option is required.');
       return self::INVALID;
@@ -182,9 +182,9 @@ HELP);
 
     $this->chado_connection->setSchemaName($options['chado_schema']);
 
-    $this->consoleOutput()->writeln('');
-    $this->consoleOutput()->writeln($this->t('Using the Chado Content Terms YAML specification to determine what Tripal expects.'));
-    $this->consoleOutput()->writeln('');
+    $this->ssio->writeln('');
+    $this->ssio->writeln($this->t('Using the Chado Content Terms YAML specification to determine what Tripal expects.'));
+    $this->ssio->writeln('');
 
     $id = 'chado_content_terms';
     $config_key = 'tripal.tripal_content_terms.' . $id;
@@ -194,7 +194,7 @@ HELP);
       return FALSE;
     }
 
-    $this->consoleOutput()->writeln('  ' . $this->t('Finding term definitions for @id term collection.',
+    $this->ssio->writeln('  ' . $this->t('Finding term definitions for @id term collection.',
       ['@id' => $id]));
     $vocabs = $config->get('vocabularies');
     if (!$vocabs) {
@@ -373,7 +373,7 @@ HELP);
     // Now we can start reporting more detail if they want.
     // First ERRORS:
     $this->ssio->title($this->t('Errors'));
-    $this->consoleOutput()->writeln($this->t('Differences are categorized as errors if they are likely to cause failures when preparing this chado instance or to cause Tripal to be unable to find the term reliably.'));
+    $this->ssio->writeln($this->t('Differences are categorized as errors if they are likely to cause failures when preparing this chado instance or to cause Tripal to be unable to find the term reliably.'));
 
     $has_errors = (array_key_exists('error', $problems) && count($problems['error']) > 0);
 
@@ -429,11 +429,11 @@ HELP);
       }
     }
 
-    $this->consoleOutput()->writeln('');
+    $this->ssio->writeln('');
 
     // Then WARNINGS:
     $this->ssio->title($this->t('Warnings'));
-    $this->consoleOutput()->writeln($this->t('Differences are categorized as warnings if they are in non-critical parts of the terms, vocabularies and references. These can be safely ignored but you may also want to use this opportunity to update your version of these terms.'));
+    $this->ssio->writeln($this->t('Differences are categorized as warnings if they are in non-critical parts of the terms, vocabularies and references. These can be safely ignored but you may also want to use this opportunity to update your version of these terms.'));
 
     $has_warnings = (array_key_exists('warning', $problems) && count($problems['warning']) > 0);
     if (!$has_warnings) {
@@ -458,7 +458,7 @@ HELP);
         );
       }
 
-      $this->consoleOutput()->writeln('');
+      $this->ssio->writeln('');
 
       // Small differences between the expected and found chado.db record.
       if (array_key_exists('db', $problems['warning'])) {
@@ -469,7 +469,7 @@ HELP);
         );
       }
 
-      $this->consoleOutput()->writeln('');
+      $this->ssio->writeln('');
 
       // Small differences between the expected and found chado.cvterm record.
       if (array_key_exists('cvterm', $problems['warning'])) {
@@ -480,7 +480,7 @@ HELP);
         );
       }
 
-      $this->consoleOutput()->writeln('');
+      $this->ssio->writeln('');
     }
   }
 
@@ -981,14 +981,14 @@ HELP);
       'dbxref' => 'DBXREF',
     ];
 
-    $this->consoleOutput()->writeln('');
-    $this->consoleOutput()->writeln($this->t('The following table summarizes the terms.'));
+    $this->ssio->writeln('');
+    $this->ssio->writeln($this->t('The following table summarizes the terms.'));
     $this->ssio->table($summary_headers, $summary_rows);
-    $this->consoleOutput()->writeln($this->t('Legend:'));
-    $this->consoleOutput()->writeln(sprintf($this->yellow_format, ' YELLOW ') . ' ' . $this->t("Indicates there are some mismatches between the existing version and what we expected but it's minor."));
-    $this->consoleOutput()->writeln(sprintf($this->red_format, '  RED   ') . ' ' . $this->t('Indicates there is a serious mismatch which will cause the prepare to fail on this chado instance.'));
-    $this->consoleOutput()->writeln('    -      ' . $this->t('Indicates this one is missing but that is not a concern as it will be added when you run prepare.'));
-    $this->consoleOutput()->writeln('');
+    $this->ssio->writeln($this->t('Legend:'));
+    $this->ssio->writeln(sprintf($this->yellow_format, ' YELLOW ') . ' ' . $this->t("Indicates there are some mismatches between the existing version and what we expected but it's minor."));
+    $this->ssio->writeln(sprintf($this->red_format, '  RED   ') . ' ' . $this->t('Indicates there is a serious mismatch which will cause the prepare to fail on this chado instance.'));
+    $this->ssio->writeln('    -      ' . $this->t('Indicates this one is missing but that is not a concern as it will be added when you run prepare.'));
+    $this->ssio->writeln('');
 
   }
 
@@ -1086,7 +1086,7 @@ HELP);
       $query->condition('cv_id', $cv_id, '=');
       $count = $query->execute();
       if ($count) {
-        $this->consoleOutput()->writeln($this->t('Transferred @count records from CV "@from" to the "local" CV',
+        $this->ssio->writeln($this->t('Transferred @count records from CV "@from" to the "local" CV',
           ['@count' => $count, '@from' => $cv_name]));
       }
       $query = $this->chado_connection->delete('1:cv');
@@ -1094,7 +1094,7 @@ HELP);
       $query->execute();
       $n_removed++;
     }
-    $this->consoleOutput()->writeln($this->t('Removed @count obsolete controlled vocabularies',
+    $this->ssio->writeln($this->t('Removed @count obsolete controlled vocabularies',
       ['@count' => $n_removed]));
   }
 
@@ -1126,7 +1126,7 @@ HELP);
 
     $this->ssio->section($this->t('YAML Issues: Duplicated term definitions in the site YAML.'));
     $num_detected = count($problems);
-    $this->consoleOutput()->writeln($this->t('We have detected @num_detected duplicated term definition(s) present in your YAML file. You will want to contact the developers to let them know the following output:',
+    $this->ssio->writeln($this->t('We have detected @num_detected duplicated term definition(s) present in your YAML file. You will want to contact the developers to let them know the following output:',
       ['@num_detected' => $num_detected]));
     $list = [];
     foreach ($problems as $prob_deets) {
@@ -1172,7 +1172,7 @@ HELP);
 
     $this->ssio->section($this->t('YAML Issues: Missing ID Space definitions.'));
     $num_detected = count($problems);
-    $this->consoleOutput()->writeln($this->t('We have detected @num_detected ID Space(s) missing from your YAML file. You will want to contact the developers to let them know the following output:',
+    $this->ssio->writeln($this->t('We have detected @num_detected ID Space(s) missing from your YAML file. You will want to contact the developers to let them know the following output:',
       ['@num_detected' => $num_detected]));
     $list = [];
     foreach ($problems as $terms_with_issues) {
@@ -1229,10 +1229,10 @@ HELP);
 
     $this->ssio->section($this->t('Obsolete Controlled Vocabulary Issues.'));
     $num_detected = count($problems);
-    $this->consoleOutput()->writeln($this->t('We have detected @num_detected obsolete vocabularies (CVs). Specifically:',
+    $this->ssio->writeln($this->t('We have detected @num_detected obsolete vocabularies (CVs). Specifically:',
       ['@num_detected' => $num_detected]));
 
-    $table = new Table($this->consoleOutput());
+    $table = new Table($this->ssio);
     $table->setHeaders([
       $this->t('VOCABULARY'),
       $this->t('MESSAGE'),
@@ -1299,10 +1299,10 @@ HELP);
 
     $this->ssio->section($this->t('Term (cvterm/dbxref) Issues.'));
     $num_detected = count($problems);
-    $this->consoleOutput()->writeln($this->t('We have detected @num_detected Term(s) with a key deviation from what is expected. Specifically:',
+    $this->ssio->writeln($this->t('We have detected @num_detected Term(s) with a key deviation from what is expected. Specifically:',
       ['@num_detected' => $num_detected]));
 
-    $table = new Table($this->consoleOutput());
+    $table = new Table($this->ssio);
     $table->setHeaders([
       $this->t('TERM'),
       $this->t('MESSAGE'),
@@ -1367,10 +1367,10 @@ HELP);
 
     $this->ssio->section($this->t('Small differences in vocabulary definitions.'));
     $num_detected = count($problems);
-    $this->consoleOutput()->writeln($this->t('We have detected @num_detected vocabularies in your chado instance that differ from those defined in the YAML in small ways. More specifically:',
+    $this->ssio->writeln($this->t('We have detected @num_detected vocabularies in your chado instance that differ from those defined in the YAML in small ways. More specifically:',
       ['@num_detected' => $num_detected]));
 
-    $table = new Table($this->consoleOutput());
+    $table = new Table($this->ssio);
     $table->setHeaders([
       $this->t('VOCAB'),
       $this->t('PROPERTY'),
@@ -1448,10 +1448,10 @@ HELP);
 
     $this->ssio->section($this->t('Small differences in ID Space entries.'));
     $num_detected = count($problems);
-    $this->consoleOutput()->writeln($this->t('We have detected @num_detected ID Spaces in your chado instance that differ from those defined in the YAML in small ways. More specifically:',
+    $this->ssio->writeln($this->t('We have detected @num_detected ID Spaces in your chado instance that differ from those defined in the YAML in small ways. More specifically:',
       ['@num_detected' => $num_detected]));
 
-    $table = new Table($this->consoleOutput());
+    $table = new Table($this->ssio);
     $table->setHeaders([
       $this->t('ID SPACE'),
       $this->t('PROPERTY'),
@@ -1531,10 +1531,10 @@ HELP);
 
     $this->ssio->section($this->t('Small differences in Term entries.'));
     $num_detected = count($problems);
-    $this->consoleOutput()->writeln($this->t('We have detected @num_detected Terms in your chado instance that differ from those defined in the YAML in small ways. More specifically:',
+    $this->ssio->writeln($this->t('We have detected @num_detected Terms in your chado instance that differ from those defined in the YAML in small ways. More specifically:',
       ['@num_detected' => $num_detected]));
 
-    $table = new Table($this->consoleOutput());
+    $table = new Table($this->ssio);
     $table->setHeaders([
       $this->t('TERM NAME'),
       $this->t('TERM ACCESSION'),
