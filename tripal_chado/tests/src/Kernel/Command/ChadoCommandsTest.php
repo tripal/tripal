@@ -74,6 +74,21 @@ class ChadoCommandsTest extends ChadoTestKernelBase {
   }
 
   /**
+   * Verifies Symfony rejects a missing required bundle argument.
+   *
+   * @param \Symfony\Component\Console\Command\Command $command
+   *   The command to test.
+   *
+   * @return void
+   *   No return value.
+   */
+  private function assertMissingBundle(Command $command): void {
+    $tester = new CommandTester($command);
+    $this->expectException(RuntimeException::class);
+    $tester->execute([]);
+  }
+
+  /**
    * Tests the "tripal-chado:setup-tests" command.
    *
    * @return void
@@ -102,8 +117,91 @@ class ChadoCommandsTest extends ChadoTestKernelBase {
     );
     $this->assertCommand($command, [
       '--schema-name' => 'test_chado',
-      '--chado-version' => '2.0',
+      '--chado-version' => '1.0',
     ], Command::INVALID, 'Only Chado version 1.3 is supported.');
+  }
+
+  /**
+   * Tests the "tripal-chado:install-chado" command without a schema name.
+   *
+   * @return void
+   *   No return value.
+   */
+  public function testInstallChadoWithoutSchema(): void {
+    // Ensure the default schema is empty, so the option cannot fall back to it.
+    $configFactory = $this->container->get('config.factory');
+    $configFactory->getEditable('tripal_chado.settings')
+      ->set('default_schema', '')
+      ->save();
+
+    $installer = $this->createMock(ChadoInstaller::class);
+    $installer->expects($this->never())->method('setParameters');
+    $installer->expects($this->never())->method('performTask');
+
+    $command = new InstallChadoCommand($configFactory, $installer);
+
+    $this->assertCommand(
+      $command,
+      [],
+      Command::INVALID,
+      'No Chado schema name was provided or configured.',
+    );
+  }
+
+  /**
+   * Tests the "tripal-chado:install-chado" command installation.
+   *
+   * @return void
+   *   No return value.
+   */
+  public function testInstallChadoExecution(): void {
+    foreach ([TRUE, FALSE] as $success) {
+      $installer = $this->createMock(ChadoInstaller::class);
+
+      $installer->expects($this->once())
+        ->method('setParameters')
+        ->with([
+          'output_schemas' => ['test_chado'],
+          'version' => '1.3',
+        ]);
+
+      $installer->expects($this->once())
+        ->method('performTask')
+        ->willReturn($success);
+
+      $command = new InstallChadoCommand(
+        $this->container->get('config.factory'),
+        $installer,
+      );
+
+      $tester = new CommandTester($command);
+      $status = $tester->execute([
+        '--schema-name' => 'test_chado',
+        '--chado-version' => '1.3',
+      ]);
+
+      $output = $tester->getDisplay();
+
+      $this->assertStringContainsString(
+        'Installing Chado version 1.3 in schema "test_chado".',
+        $output,
+      );
+
+      if ($success) {
+        $this->assertSame(Command::SUCCESS, $status);
+        $this->assertStringContainsString(
+          'Chado was successfully installed.',
+          $output,
+        );
+      }
+      else {
+        $this->assertSame(Command::FAILURE, $status);
+        $this->assertStringContainsString(
+          'Unable to install Chado in schema "test_chado".',
+          $output,
+        );
+      }
+    }
   }
 
   /**
@@ -123,6 +221,71 @@ class ChadoCommandsTest extends ChadoTestKernelBase {
       Command::INVALID,
       'The --schema-name option is required.',
     );
+  }
+
+  /**
+   * Tests the "tripal-chado:set_default_schema" command execution.
+   *
+   * @return void
+   *   No return value.
+   */
+  public function testSetDefaultChadoExecution(): void {
+    $schema = 'test_chado';
+
+    foreach ([FALSE, TRUE] as $exists) {
+      // Reset the default schema before each test case.
+      $configFactory = $this->container->get('config.factory');
+      $configFactory->getEditable('tripal_chado.settings')
+        ->set('default_schema', '')
+        ->save();
+
+      $tripalDbx = $this->createMock(TripalDbx::class);
+      $tripalDbx->expects($this->once())
+        ->method('schemaExists')
+        ->with($schema)
+        ->willReturn($exists);
+
+      $command = new SetDefaultChadoCommand(
+        $configFactory,
+        $tripalDbx,
+      );
+
+      $tester = new CommandTester($command);
+      $status = $tester->execute([
+        '--schema-name' => $schema,
+      ]);
+
+      $output = $tester->getDisplay();
+
+      if ($exists) {
+        $this->assertSame(Command::SUCCESS, $status);
+        $this->assertStringContainsString(
+          'Default Chado schema set to "test_chado".',
+          $output,
+        );
+
+        // Verify that the configuration was updated.
+        $this->assertSame(
+          $schema,
+          $configFactory->get('tripal_chado.settings')
+            ->get('default_schema'),
+        );
+      }
+      else {
+        $this->assertSame(Command::FAILURE, $status);
+        $this->assertStringContainsString(
+          'Schema "test_chado" does not exist.',
+          $output,
+        );
+
+        // Verify that the configuration was not updated.
+        $this->assertSame(
+          '',
+          $configFactory->get('tripal_chado.settings')
+            ->get('default_schema'),
+        );
+      }
+    }
   }
 
   /**
@@ -173,21 +336,6 @@ class ChadoCommandsTest extends ChadoTestKernelBase {
       $this->createMock(TripalBackendPublishManager::class),
     );
     $this->assertMissingBundle($command);
-  }
-
-  /**
-   * Verifies Symfony rejects a missing required bundle argument.
-   *
-   * @param \Symfony\Component\Console\Command\Command $command
-   *   The command to test.
-   *
-   * @return void
-   *   No return value.
-   */
-  private function assertMissingBundle(Command $command): void {
-    $tester = new CommandTester($command);
-    $this->expectException(RuntimeException::class);
-    $tester->execute([]);
   }
 
 }

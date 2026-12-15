@@ -91,6 +91,9 @@ HELP);
 
   /**
    * Executes the command.
+   *
+   * Note that if the command does find inconsistencies, it will still
+   * return Command::SUCCESS (self::SUCCESS).
    */
   protected function execute(InputInterface $input, OutputInterface $output): int {
     $schema = $input->getOption('chado_schema');
@@ -261,6 +264,7 @@ HELP);
         // then it may be absent from defined_ispaces and from idspace_info.
         if (!array_key_exists($term_db, $defined_ispaces)) {
 
+          // @todo $idspace_info is not defined in this scope.
           $summary_dbs[$idspace_info['name'] ?? $term_db] = sprintf($this->red_format, ' X ');
 
           // ERROR:
