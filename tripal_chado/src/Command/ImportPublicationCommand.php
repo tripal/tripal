@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\tripal_chado\Command;
 
+use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\tripal\TripalImporter\PluginManagers\TripalImporterManager;
 use Drupal\tripal\TripalPubLibrary\PluginManagers\TripalPubLibraryManager;
@@ -22,14 +23,15 @@ use Symfony\Component\Console\Style\SymfonyStyle;
   description: 'Import publications by saved query name, query ID, or PMID.',
   aliases: ['trp-import-pub'],
 )]
-class ImportPublicationCommand extends Command {
+class ImportPublicationCommand extends ChadoCommandBase {
 
   public function __construct(
+    ConfigFactoryInterface $configFactory,
     private readonly EntityTypeManagerInterface $entityTypeManager,
     private readonly TripalImporterManager $importerManager,
     private readonly TripalPubLibraryManager $pubLibraryManager,
   ) {
-    parent::__construct();
+    parent::__construct($configFactory);
   }
 
   /**
