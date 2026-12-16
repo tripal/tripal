@@ -11,7 +11,7 @@ ARG drupalversion
 ARG postgresqlversion
 
 ## Now define the args only needed within the build scope.
-ARG modules='devel devel_php field_group field_group_table'
+ARG modules='devel devel_php field_group'
 ARG tripalmodules='tripal tripal_biodb tripal_chado tripal_layout tripal_search_views'
 ARG chadoschema='chado'
 ARG installchado=TRUE
