@@ -6,6 +6,7 @@ use Drupal\Component\Utility\Html;
 use Drupal\Component\Utility\Xss;
 use Drupal\Core\Entity\EntityFieldManagerInterface;
 use Drupal\Core\Extension\ModuleHandlerInterface;
+use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Drupal\Core\Render\Element;
 use Drupal\field\FieldConfigInterface;
@@ -164,8 +165,8 @@ class TripalFieldGroupTableFormatter extends FieldGroupFormatterBase implements 
   /**
    * {@inheritdoc}
    */
-  public function settingsForm() {
-    $form = parent::settingsForm();
+  public function settingsForm(array $form, FormStateInterface $form_state) {
+    $form = parent::settingsForm($form, $form_state);
 
     $form['label_visibility'] = [
       '#title' => $this->t('Label visibility'),
@@ -275,8 +276,8 @@ class TripalFieldGroupTableFormatter extends FieldGroupFormatterBase implements 
   /**
    * {@inheritdoc}
    */
-  public function preRender(&$element, $rendering_object) {
-    parent::preRender($element, $rendering_object);
+  public function preRender(&$element, $render_array) {
+    parent::preRender($element, $render_array);
 
     $element['#mode'] = $this->context;
     $children = Element::children($element, TRUE);
