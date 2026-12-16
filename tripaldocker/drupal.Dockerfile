@@ -180,7 +180,7 @@ RUN chmod a+x /app/tripaldocker/init_scripts/composer-init.sh \
 
 ## Use composer to install Drupal.
 WORKDIR /var/www
-ARG requiredcomposerpackages="drupal/core:${drupalversion} drupal/core-dev:${drupalversion} drush/drush phpspec/prophecy-phpunit drupal/field_group"
+ARG requiredcomposerpackages="drupal/core:${drupalversion} drush/drush phpspec/prophecy-phpunit drupal/field_group"
 ARG composerpackages="drupal/devel drupal/devel_php"
 RUN composer create-project drupal/recommended-project:${drupalversion} --stability dev --no-install drupal \
   && cd drupal \
@@ -189,12 +189,11 @@ RUN composer create-project drupal/recommended-project:${drupalversion} --stabil
   && composer config --no-plugins allow-plugins.drupal/core-project-message true \
   && composer config --no-plugins allow-plugins.dealerdirect/phpcodesniffer-composer-installer true \
   && rm composer.lock \
-  && major="$(echo "${drupalversion}" | cut -d. -f1)" \
-  && if [ "$major" -lt 12 ]; then \
+  && if [ "${drupalversion%%.*}" = "11" ]; then \
        composerpackages="$composerpackages drupal/gin"; \
      fi \
   && packages="${requiredcomposerpackages} ${composerpackages}" \
-  && composer require --dev $packages \
+  && composer require $packages \
   && composer install
 
 ## Set files directory permissions
@@ -208,32 +207,36 @@ RUN mkdir /var/www/drupal/web/sites/default/files \
 RUN cd /var/www/drupal \
   && service apache2 start \
   && service postgresql start \
-  && sleep 30 \
-  && /var/www/drupal/vendor/drush/drush/drush site-install standard \
-  --db-url=pgsql://drupaladmin:drupaldevelopmentonlylocal@localhost/sitedb \
-  --account-mail="drupaladmin@local.dev" \
-  --account-name=drupaladmin \
-  --account-pass=some_admin_password \
-  --site-mail="drupaladmin@local.dev" \
-  --site-name="Tripal 4.x-dev on Drupal ${drupalversion}" \
+  && for i in $(seq 1 30); do \
+    if pg_isready -h localhost -p 5432 -q; then \
+      break; \
+    fi; \
+    echo "Waiting for PostgreSQL..."; \
+    sleep 1; \
+  done \
+  && pg_isready -h localhost -p 5432 \
+  && echo "PostgreSQL is ready" \
+  && php /app/tripaldocker/init_scripts/install-drupal.php \
   && service apache2 stop \
   && service postgresql stop
 
 ## Handle Admin theme
-RUN cd /var/www/drupal \
-  && service apache2 start \
-  && service postgresql start \
-  && /var/www/drupal/vendor/drush/drush/drush theme:enable gin --yes \
-  && /var/www/drupal/vendor/drush/drush/drush config-set system.theme admin gin --yes \
-  && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings enable_darkmode auto --yes \
-  && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings preset_accent_color neutral --yes \
-  && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings preset_focus_color dark --yes \
-  && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings classic_toolbar new --yes \
-  && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings secondary_toolbar_frontend 1 --yes \
-  && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings layout_density small --yes \
-  && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings show_user_theme_settings 1 --yes \
-  && service apache2 stop \
-  && service postgresql stop
+RUN if [ "${drupalversion%%.*}" = "11" ]; then \
+      cd /var/www/drupal \
+      && service apache2 start \
+      && service postgresql start \
+      && /var/www/drupal/vendor/drush/drush/drush theme:enable gin --yes \
+      && /var/www/drupal/vendor/drush/drush/drush config-set system.theme admin gin --yes \
+      && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings enable_darkmode auto --yes \
+      && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings preset_accent_color neutral --yes \
+      && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings preset_focus_color dark --yes \
+      && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings classic_toolbar new --yes \
+      && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings secondary_toolbar_frontend 1 --yes \
+      && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings layout_density small --yes \
+      && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings show_user_theme_settings 1 --yes \
+      && service apache2 stop \
+      && service postgresql stop; \
+    fi
 
 ############# Scripts #########################################################
 
