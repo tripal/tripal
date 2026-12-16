@@ -58,7 +58,6 @@ RUN if [ "${drupalversion%%.*}" = "11" ]; then \
   && service apache2 start \
   && service postgresql start \
   && $drushcmd cache:rebuild \
-&& $drushcmd list \
   && if [ "$installchado" = "TRUE" ] && [ "$migratechado" = "TRUE" ]; then \
     $drushcmd trp-install-chado --schema-name=${chadoschema} \
     && $drushcmd trp-prep-chado --schema-name=${chadoschema} \
@@ -70,28 +69,28 @@ RUN if [ "${drupalversion%%.*}" = "11" ]; then \
   && service apache2 stop \
   && service postgresql stop
 
-RUN if [ "${drupalversion%%.*}" = "11" ]; then \
-      drushcmd="vendor/bin/drush"; \
-    else \
-      drushcmd="vendor/bin/dr"; \
-    fi \
-  && service apache2 start \
+RUN service apache2 start \
   && service postgresql start \
   && if [ "$installchado" = "TRUE" ]; then \
-  $drushcmd trp-import-types --collection_id=general_chado; \
+    if [ "${drupalversion%%.*}" = "11" ]; then \
+      vendor/bin/drush trp-import-types --collection_id=general_chado; \
+    else \
+      vendor/bin/dr trp-import-types --collection_id=general_chado; \
+    fi \
   fi \
   && curl https://qlty.sh | sh || true \
   && service apache2 stop \
   && service postgresql stop
 
-RUN if [ "${drupalversion%%.*}" = "11" ]; then \
-      drushcmd="vendor/bin/drush"; \
-    else \
-      drushcmd="vendor/bin/dr"; \
-    fi \
-  && service postgresql start \
+# @todo Tripal devtools and olivero dark switch omitted on Drupal 12 until migrated.
+RUN service postgresql start \
   && cd /var/www/drupal \
-  && $drushcmd theme:enable olivero \
-  && composer require tripal/tripal:4.x-dev tripal/tripal_devtools:4.x-dev drupal/olivero_dark_switch:1.0.x-dev --dev --with-all-dependencies \
-  && $drushcmd en tripal_devtools olivero_dark_switch --yes \
+  && if [ "${drupalversion%%.*}" = "11" ]; then \
+      vendor/bin/drush theme:enable olivero \
+      && composer require tripal/tripal:4.x-dev tripal/tripal_devtools:4.x-dev drupal/olivero_dark_switch:1.0.x-dev --dev --with-all-dependencies \
+      && vendor/bin/drush en tripal_devtools olivero_dark_switch --yes; \
+    else \
+      vendor/bin/dr en olivero \
+      && vendor/bin/dr config:set system.theme default olivero -n; \
+    fi \
   && service postgresql stop

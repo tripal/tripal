@@ -191,6 +191,8 @@ RUN composer create-project drupal/recommended-project:${drupalversion} --stabil
   && rm composer.lock \
   && if [ "${drupalversion%%.*}" = "11" ]; then \
        composerpackages="$composerpackages drupal/gin"; \
+     else \
+       composerpackages="$composerpackages drupal/olivero"; \
      fi \
   && packages="${requiredcomposerpackages} ${composerpackages}" \
   && composer require $packages \
@@ -243,7 +245,8 @@ RUN if [ "${drupalversion%%.*}" = "11" ]; then \
 ## Configuration files & Activation script, and done with /app
 RUN mv /app/tripaldocker/init_scripts/supervisord.conf /etc/supervisord.conf \
   && mv /app/tripaldocker/default_files/000-default.conf /etc/apache2/sites-available/000-default.conf \
-  && echo "\$settings['trusted_host_patterns'] = [ '^localhost$', '^127\.0\.0\.1$', \$_SERVER['SERVER_NAME'] ];" >> /var/www/drupal/web/sites/default/settings.php \
+  && echo "\$settings['trusted_host_patterns'] = ['^localhost$', '^127\.0\.0\.1$']; \
+     if (isset(\$_SERVER['SERVER_NAME'])) {\$settings['trusted_host_patterns'][] = \$_SERVER['SERVER_NAME'];}" >> /var/www/drupal/web/sites/default/settings.php \
   && mv /app/tripaldocker/init_scripts/init.sh /usr/bin/init.sh \
   && chmod +x /usr/bin/init.sh \
   && mv /app/tripaldocker/default_files/xdebug/xdebug_toggle.sh /usr/bin/xdebug_toggle.sh \
