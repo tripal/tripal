@@ -35,7 +35,7 @@ jobs:
           - '11.4.x'
           - '11.5.x'
           - '12.0.x'
-          - '12.x-dev'
+        #not available yet: - '12.x-dev'
         exclude:
           # Drupal 12.x requires pgsql 18+
           - pgsql-version: '16'
