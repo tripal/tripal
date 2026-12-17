@@ -20,12 +20,12 @@ function tripal_layout_post_update_12001(): string {
   // into this module (Tripal Layout). The formatter is renamed from
   // field_group_table to tripal_field_group_table to prevent potential
   // conflicts. Display updates have to be run in a post_update hook.
-  $all_config_names = \Drupal::configFactory()->listAll();
+  $config_names = \Drupal::configFactory()->listAll('tripal_layout.tripal_layout_default_view');
 
   $count = 0;
-  foreach ($all_config_names as $config_name) {
-    $config = \Drupal::configFactory()->getEditable($config_name);
+  foreach ($config_names as $config_name) {
     $changed = FALSE;
+    $config = \Drupal::configFactory()->getEditable($config_name);
     $layouts = $config->get('layouts') ?? [];
     foreach ($layouts as $layout_key => $layout) {
       if (!empty($layout['field_groups'])) {
