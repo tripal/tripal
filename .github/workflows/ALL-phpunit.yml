@@ -62,7 +62,7 @@ jobs:
     steps:
       # Check out the repo
       - name: 'Checkout Repository'
-        uses: 'actions/checkout@v6'
+        uses: 'actions/checkout@v7'
       - name: 'Run Automated testing'
         uses: 'tripal/test-tripal-action@v1.9'
         with:

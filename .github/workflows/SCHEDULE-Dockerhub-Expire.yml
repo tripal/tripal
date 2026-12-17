@@ -24,7 +24,7 @@ jobs:
   dockerhub_expire:
     runs-on: 'ubuntu-latest'
     steps:
-      - uses: 'actions/checkout@v6'
+      - uses: 'actions/checkout@v7'
 
       - name: 'Docker Hub Cleanup'
         uses: 'tripal/dockerhub_expire@v1.1.0'
