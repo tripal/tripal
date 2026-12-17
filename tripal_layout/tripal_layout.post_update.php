@@ -20,33 +20,25 @@ function tripal_layout_post_update_12001(): string {
   // into this module (Tripal Layout). The formatter is renamed from
   // field_group_table to tripal_field_group_table to prevent potential
   // conflicts. Display updates have to be run in a post_update hook.
-  $config_names = [
-    'tripal_layout.tripal_layout_default_view.general_view',
-    'tripal_layout.tripal_layout_default_view.genomic_view',
-  ];
+  $config_names = \Drupal::configFactory()->listAll('tripal_layout.tripal_layout_default_view');
 
   $count = 0;
   foreach ($config_names as $config_name) {
-    $config = \Drupal::configFactory()->getEditable($config_name);
-    if ($config->isNew()) {
-      continue;
-    }
-
     $changed = FALSE;
+    $config = \Drupal::configFactory()->getEditable($config_name);
     $layouts = $config->get('layouts') ?? [];
-    foreach ($layouts as &$layout) {
+    foreach ($layouts as $layout_key => $layout) {
       if (!empty($layout['field_groups'])) {
-        foreach ($layout['field_groups'] as &$group) {
+        foreach ($layout['field_groups'] as $group_key => $group) {
           if (($group['type'] ?? NULL) === 'field_group_table') {
-            $group['type'] = 'tripal_field_group_table';
+            $layouts[$layout_key]['field_groups'][$group_key]['type'] =
+              'tripal_field_group_table';
             $changed = TRUE;
             $count++;
           }
         }
-        unset($group);
       }
     }
-    unset($layout);
 
     if ($changed) {
       $config->set('layouts', $layouts)->save();
