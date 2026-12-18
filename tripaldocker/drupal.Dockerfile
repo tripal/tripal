@@ -9,7 +9,7 @@ ARG phpversion
 ## Now define the args only needed within the build scope.
 ARG drupalversion='11.3.x'
 ARG postgresqlversion='18'
-ARG modules='devel devel_php field_group field_group_table'
+ARG modules='devel devel_php field_group'
 ARG chadoschema='chado'
 ARG installchado=TRUE
 ARG phpuploadsize=8M
@@ -181,7 +181,7 @@ RUN chmod a+x /app/tripaldocker/init_scripts/composer-init.sh \
 
 ## Use composer to install Drupal.
 WORKDIR /var/www
-ARG requiredcomposerpackages="drupal/core:${drupalversion} drupal/core-dev:${drupalversion} drush/drush phpspec/prophecy-phpunit drupal/field_group drupal/field_group_table"
+ARG requiredcomposerpackages="drupal/core:${drupalversion} drupal/core-dev:${drupalversion} drush/drush phpspec/prophecy-phpunit drupal/field_group"
 ARG composerpackages="drupal/devel drupal/devel_php drupal/gin_toolbar drupal/gin"
 RUN composer create-project drupal/recommended-project:${drupalversion} --stability dev --no-install drupal \
   && cd drupal \
