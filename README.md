@@ -15,7 +15,7 @@ The following table proves the compatibility for the current development version
 | **PHP 8.3** | ![Grid83-114-Badge] | ![Grid83-115-Badge] |                     |
 | **PHP 8.4** | ![Grid84-114-Badge] | ![Grid84-115-Badge] |                     |
 | **PHP 8.5** | ![Grid85-114-Badge] | ![Grid85-115-Badge] | ![Grid85-120-Badge] |
-| **PHP 8.6** |                     |                     |                     |
+| **PHP 8.6** |                     |                     | not yet supported   |
 
 [Grid83-114-Badge]: https://github.com/tripal/tripal/actions/workflows/MAIN-phpunit-php8.3_D11_4x.yml/badge.svg
 [Grid84-114-Badge]: https://github.com/tripal/tripal/actions/workflows/MAIN-phpunit-php8.4_D11_4x.yml/badge.svg
@@ -45,7 +45,7 @@ This project uses QLTY Cloud to determine the quality of our codebase and the co
 | 4.0-alpha2 | >=10.0 <= 10.1      | >=8.1 <=8.2 | >=13 <=16  |
 | 4.0-alpha3 | >=10.4 <= 11.2      | >=8.1 <=8.3 | >=13 <=17  |
 | 4.0-alpha4 | >=10.5 <= 11.3      | >=8.2 <=8.5 | >=14 <=18  |
-| 4.0-dev    | >=11.4 <= 12.x.dev  | >=8.2 <=8.5 | >=15 <=19  |
+| 4.0-dev    | >=11.4 <= 12.0      | >=8.2 <=8.5 | >=15 <=19  |
 
 ## Current Timeline
 
