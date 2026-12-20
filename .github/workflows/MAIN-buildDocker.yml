@@ -10,8 +10,8 @@ on:
   # Allows us to schedule when this workflow is run.
   # This ensures we pick up any new changes in Drupal.
   schedule:
-    # Run at 3:37am UTC every night.
-    - cron: '37 3 * * *'
+    # Run at 4am UTC every night.
+    - cron: '0 4 * * *'
 
 permissions: read-all
 
@@ -35,30 +35,30 @@ jobs:
           - '11.4.x'
           - '11.5.x'
           - '12.0.x'
-        #not available yet: - '12.x-dev'
+          - 'dev-main'
         exclude:
           # Drupal 12.x requires pgsql 18+
           - pgsql-version: '16'
             drupal-version: '12.0.x'
           - pgsql-version: '16'
-            drupal-version: '12.x-dev'
+            drupal-version: 'dev-main'
           - pgsql-version: '17'
             drupal-version: '11.4.x'
           - pgsql-version: '17'
             drupal-version: '12.0.x'
           - pgsql-version: '17'
-            drupal-version: '12.x-dev'
+            drupal-version: 'dev-main'
           - pgsql-version: '18'
             drupal-version: '11.4.x'
           # Drupal 12.x requires PHP 8.5+
           - php-version: '8.3'
             drupal-version: '12.0.x'
           - php-version: '8.3'
-            drupal-version: '12.x-dev'
+            drupal-version: 'dev-main'
           - php-version: '8.4'
             drupal-version: '12.0.x'
           - php-version: '8.4'
-            drupal-version: '12.x-dev'
+            drupal-version: 'dev-main'
     name: 'drupal${{ matrix.drupal-version }}-php${{ matrix.php-version }}-pgsql${{ matrix.pgsql-version }}'
     steps:
       - uses: 'actions/checkout@v7'
