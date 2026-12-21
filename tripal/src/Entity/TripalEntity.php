@@ -7,6 +7,7 @@ use Drupal\Core\Entity\EntityStorageInterface;
 use Drupal\Core\Field\BaseFieldDefinition;
 use Drupal\Core\Entity\ContentEntityBase;
 use Drupal\Core\Entity\EntityChangedTrait;
+use Drupal\Core\Entity\EntityConstraintViolationListInterface;
 use Drupal\Core\Entity\EntityTypeInterface;
 use Drupal\Core\Entity\EntityViewBuilder;
 use Drupal\Core\Entity\Attribute\ContentEntityType;
@@ -210,7 +211,7 @@ class TripalEntity extends ContentEntityBase implements TripalEntityInterface {
    * @return static
    *   The newly created Tripal entity.
    */
-  public static function create(array $values = []) {
+  public static function create(array $values = []): static {
     $entity = parent::create($values);
 
     // Now that we have the entity created, lets initialize TripalStorage
@@ -1705,8 +1706,11 @@ class TripalEntity extends ContentEntityBase implements TripalEntityInterface {
 
   /**
    * {@inheritdoc}
+   *
+   * @return \Drupal\Core\Entity\EntityConstraintViolationListInterface
+   *   The list of entity constraint violations.
    */
-  public function validate() {
+  public function validate(): EntityConstraintViolationListInterface {
     // Let the parent class do its validations and return the violations list.
     $violations = parent::validate();
 
