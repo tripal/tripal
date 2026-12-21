@@ -11,9 +11,7 @@ ARG drupalversion
 ARG postgresqlversion
 
 ## Now define the args only needed within the build scope.
-ARG modules11="devel devel_php field_group"
 ARG modules="devel,devel_php,field_group"
-ARG tripalmodules11='tripal tripal_biodb tripal_chado tripal_layout tripal_search_views'
 ARG tripalmodules='tripal,tripal_biodb,tripal_chado,tripal_layout,tripal_search_views'
 ARG chadoschema='chado'
 ARG installchado=TRUE
@@ -39,11 +37,13 @@ RUN service apache2 start \
   && cp -R /tripal_app /var/www/drupal/web/modules/contrib/tripal \
   && rm -rf /tripal_app \
   && if [ "${drupalversion%%.*}" = "11" ]; then \
-       allmodules="${tripalmodules11} ${modules11}"; \
+       tripalmodules=$(echo "$tripalmodules" | tr ',' ' ')
+       modules=$(echo "$modules" | tr ',' ' ')
+       allmodules="${tripalmodules} ${modules}"; \
        vendor/bin/drush en ${allmodules} -y; \
      else \
        allmodules="${tripalmodules},${modules}"; \
-       vendor/bin/dr en "${allmodules}" -y; \
+       vendor/bin/dr en "${allmodules}" --no-interaction; \
      fi \
   && cd web/modules/contrib/tripal \
   && rm phpunit.xml \
@@ -91,6 +91,6 @@ RUN service postgresql start \
       && vendor/bin/drush en tripal_devtools olivero_dark_switch --yes; \
     else \
       vendor/bin/dr en olivero \
-      && vendor/bin/dr config:set system.theme default olivero -n; \
+      && vendor/bin/dr config:set system.theme default olivero --no-interaction; \
     fi \
   && service postgresql stop

@@ -258,6 +258,7 @@ RUN mv /app/tripaldocker/init_scripts/supervisord.conf /etc/supervisord.conf \
 ## Make global commands. Symlink for drupal9 is for backward compatibility.
 RUN ln -s /var/www/drupal/vendor/phpunit/phpunit/phpunit /usr/local/bin/ \
   && ln -s /var/www/drupal/vendor/drush/drush/drush /usr/local/bin/ \
+  && ln -s /var/www/drupal/vendor/bin/dr /usr/local/bin/ \
   && ln -s /var/www/drupal /var/www/drupal9
 
 ## Set the working directory to DRUPAL_ROOT
