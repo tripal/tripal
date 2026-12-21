@@ -444,8 +444,11 @@ abstract class TripalFieldItemBase extends FieldItemBase implements TripalFieldI
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   The field storage schema definition.
    */
-  public static function schema(FieldStorageDefinitionInterface $field_definition) {
+  public static function schema(FieldStorageDefinitionInterface $field_definition): array {
     $schema = [];
     $prop_types = get_called_class()::tripalTypes($field_definition) ?? self::placeholderProperties($field_definition);
     foreach ($prop_types as $type) {
