@@ -547,8 +547,11 @@ class TripalEntity extends ContentEntityBase implements TripalEntityInterface {
 
   /**
    * {@inheritdoc}
+   *
+   * @return static
+   *   The entity instance for method chaining.
    */
-  public function setOwnerId($uid) {
+  public function setOwnerId($uid): static {
     $this->set('uid', $uid);
     return $this;
   }
