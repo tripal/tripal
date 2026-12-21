@@ -512,8 +512,11 @@ class TripalEntity extends ContentEntityBase implements TripalEntityInterface {
 
   /**
    * {@inheritdoc}
+   *
+   * @return int|null
+   *   The timestamp of the last modification, or NULL if not set.
    */
-  public function getChangedTime() {
+  public function getChangedTime(): ?int {
     return $this->get('changed')->value;
   }
 
