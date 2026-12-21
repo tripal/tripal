@@ -39,7 +39,7 @@ abstract class TripalFieldItemBase extends FieldItemBase implements TripalFieldI
    * @return array
    *   The default field settings.
    */
-  public static function defaultFieldSettings(): array {
+  public static function defaultFieldSettings() {
     $settings = [
       'termIdSpace' => '',
       'termAccession' => '',
@@ -61,7 +61,7 @@ abstract class TripalFieldItemBase extends FieldItemBase implements TripalFieldI
    * @return array
    *   The default field storage settings.
    */
-  public static function defaultStorageSettings(): array {
+  public static function defaultStorageSettings() {
     // We copy over the field settings for the CV term to the storage
     // settings from whatever child class is calling this function.
     $child_class = static::class;
@@ -516,7 +516,7 @@ abstract class TripalFieldItemBase extends FieldItemBase implements TripalFieldI
    * @return array
    *   The form elements for the field storage settings.
    */
-  public function storageSettingsForm(array &$form, FormStateInterface $form_state, $has_data): array {
+  public function storageSettingsForm(array &$form, FormStateInterface $form_state, $has_data) {
     $elements = [];
     $settings = $this->getSetting('storage_plugin_settings');
 
