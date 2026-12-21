@@ -126,7 +126,7 @@ class TripalEntityType extends ConfigEntityBundleBase implements TripalEntityTyp
   /**
    * The Tripal Content type ID.
    *
-   * @var int
+   * @var string|null
    */
   protected $id;
 
@@ -443,8 +443,11 @@ class TripalEntityType extends ConfigEntityBundleBase implements TripalEntityTyp
 
   /**
    * {@inheritdoc}
+   *
+   * @return string|int|null
+   *   The entity ID, or NULL if it has not been assigned.
    */
-  public function id() {
+  public function id(): string|int|null {
     return $this->id;
   }
 
