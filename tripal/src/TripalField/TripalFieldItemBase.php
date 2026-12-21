@@ -512,8 +512,11 @@ abstract class TripalFieldItemBase extends FieldItemBase implements TripalFieldI
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   The form elements for the field storage settings.
    */
-  public function storageSettingsForm(array &$form, FormStateInterface $form_state, $has_data) {
+  public function storageSettingsForm(array &$form, FormStateInterface $form_state, $has_data): array {
     $elements = [];
     $settings = $this->getSetting('storage_plugin_settings');
 
