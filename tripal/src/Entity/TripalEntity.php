@@ -265,6 +265,9 @@ class TripalEntity extends ContentEntityBase implements TripalEntityInterface {
 
   /**
    * {@inheritdoc}
+   *
+   * @return \Drupal\Component\Render\MarkupInterface
+   *   The sanitized entity title.
    */
   public function label() {
     $tag_string = \Drupal::config('tripal.settings')->get('tripal_entity_type.allowed_title_tags');
