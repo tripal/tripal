@@ -58,6 +58,9 @@ RUN if [ "${drupalversion%%.*}" = "11" ]; then \
   && service apache2 start \
   && service postgresql start \
   && $drushcmd cache:rebuild \
+&& echo "CP1" \
+&& $drushcmd list --filter=tripal-chado \
+&& echo "CP2" \
   && if [ "$installchado" = "TRUE" ] && [ "$migratechado" = "TRUE" ]; then \
     $drushcmd trp-install-chado --schema-name=${chadoschema} \
     && $drushcmd trp-prep-chado --schema-name=${chadoschema} \
