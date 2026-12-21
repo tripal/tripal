@@ -37,8 +37,11 @@ class TripalDatetimeTypeItem extends TripalFieldItemBase {
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   The default field storage settings.
    */
-  public static function defaultStorageSettings() {
+  public static function defaultStorageSettings(): array {
     $settings = [
       'storage_plugin_id' => 'drupal_sql_storage',
     ];

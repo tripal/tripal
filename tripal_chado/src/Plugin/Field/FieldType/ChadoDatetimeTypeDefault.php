@@ -44,8 +44,11 @@ class ChadoDatetimeTypeDefault extends ChadoFieldItemBase {
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   The default field storage settings.
    */
-  public static function defaultStorageSettings() {
+  public static function defaultStorageSettings(): array {
     $settings = parent::defaultStorageSettings();
     $settings['storage_plugin_settings']['base_column'] = '';
     return $settings;

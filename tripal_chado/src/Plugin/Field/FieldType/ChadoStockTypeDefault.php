@@ -70,8 +70,11 @@ class ChadoStockTypeDefault extends ChadoFieldItemBase {
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   The default field storage settings.
    */
-  public static function defaultStorageSettings() {
+  public static function defaultStorageSettings(): array {
     $storage_settings = parent::defaultStorageSettings();
     $storage_settings['storage_plugin_settings']['linking_method'] = '';
     $storage_settings['storage_plugin_settings']['linker_table'] = '';
