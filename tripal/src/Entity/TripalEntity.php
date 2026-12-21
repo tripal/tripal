@@ -206,6 +206,9 @@ class TripalEntity extends ContentEntityBase implements TripalEntityInterface {
 
   /**
    * {@inheritdoc}
+   *
+   * @return static
+   *   The newly created Tripal entity.
    */
   public static function create(array $values = []) {
     $entity = parent::create($values);
