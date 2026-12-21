@@ -92,8 +92,11 @@ class ChadoDbxrefTypeDefault extends ChadoFieldItemBase {
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   An array of sample field values.
    */
-  public static function generateSampleValue(FieldDefinitionInterface $field_definition) {
+  public static function generateSampleValue(FieldDefinitionInterface $field_definition): array {
     $value = [];
 
     // Get the Chado table and column this field maps to.

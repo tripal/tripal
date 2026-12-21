@@ -48,8 +48,11 @@ class TripalIntegerTypeItem extends TripalFieldItemBase {
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   An array of sample field values.
    */
-  public static function generateSampleValue(FieldDefinitionInterface $field_definition) {
+  public static function generateSampleValue(FieldDefinitionInterface $field_definition): array {
     $value = [];
 
     $value['record_id'] = 0;
