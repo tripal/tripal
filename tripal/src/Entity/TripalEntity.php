@@ -522,8 +522,11 @@ class TripalEntity extends ContentEntityBase implements TripalEntityInterface {
 
   /**
    * {@inheritdoc}
+   *
+   * @return static
+   *   The entity instance for method chaining.
    */
-  public function setChangedTime($timestamp) {
+  public function setChangedTime($timestamp): static {
     $this->set('changed', $timestamp);
     return $this;
   }
