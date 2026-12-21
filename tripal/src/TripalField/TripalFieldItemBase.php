@@ -54,8 +54,11 @@ abstract class TripalFieldItemBase extends FieldItemBase implements TripalFieldI
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   The default field storage settings.
    */
-  public static function defaultStorageSettings() {
+  public static function defaultStorageSettings(): array {
     // We copy over the field settings for the CV term to the storage
     // settings from whatever child class is calling this function.
     $child_class = static::class;
