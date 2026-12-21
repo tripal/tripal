@@ -18,6 +18,7 @@ use Drupal\tripal\TripalStorage\DatetimeStoragePropertyType;
 use Drupal\tripal\TripalStorage\RealStoragePropertyType;
 use Drupal\tripal\TripalStorage\StoragePropertyValue;
 use Drupal\Core\TypedData\DataDefinition;
+use Drupal\Core\TypedData\DataDefinitionInterface;
 use Drupal\tripal\Entity\TripalEntityType;
 
 /**
@@ -402,8 +403,11 @@ abstract class TripalFieldItemBase extends FieldItemBase implements TripalFieldI
 
   /**
    * {@inheritdoc}
+   *
+   * @return \Drupal\Core\TypedData\DataDefinitionInterface[]
+   *   An array of property definitions keyed by property name.
    */
-  public static function propertyDefinitions(FieldStorageDefinitionInterface $field_definition) {
+  public static function propertyDefinitions(FieldStorageDefinitionInterface $field_definition): array {
     $properties = [];
     $prop_types = get_called_class()::tripalTypes($field_definition) ?? self::placeholderProperties($field_definition);
     foreach ($prop_types as $type) {
