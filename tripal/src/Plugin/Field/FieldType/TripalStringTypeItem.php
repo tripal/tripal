@@ -87,8 +87,11 @@ class TripalStringTypeItem extends TripalFieldItemBase {
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   The constraints for this field item.
    */
-  public function getConstraints() {
+  public function getConstraints(): array {
     $constraints = parent::getConstraints();
     if ($max_length = $this->getSetting('max_length')) {
       $constraint_manager = \Drupal::typedDataManager()->getValidationConstraintManager();

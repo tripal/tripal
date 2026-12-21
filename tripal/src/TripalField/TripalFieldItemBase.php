@@ -309,6 +309,9 @@ abstract class TripalFieldItemBase extends FieldItemBase implements TripalFieldI
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   The field settings form elements.
    */
   public function fieldSettingsForm(array $form, FormStateInterface $form_state) {
     $elements = TripalFieldItemBase::buildFieldTermForm($this, $form, $form_state);

@@ -90,8 +90,11 @@ class ChadoStringTypeDefault extends ChadoFieldItemBase {
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   The constraints for this field item.
    */
-  public function getConstraints() {
+  public function getConstraints(): array {
     $constraints = parent::getConstraints();
     // @todo this next line looks like a bug
     if ($max_length = $this->getSetting('max_length')) {
