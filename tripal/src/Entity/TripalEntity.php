@@ -537,8 +537,11 @@ class TripalEntity extends ContentEntityBase implements TripalEntityInterface {
 
   /**
    * {@inheritdoc}
+   *
+   * @return int|null
+   *   The user ID of the entity owner, or NULL if no owner is assigned.
    */
-  public function getOwnerId() {
+  public function getOwnerId(): ?int {
     return $this->get('uid')->target_id;
   }
 
