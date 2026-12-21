@@ -36,14 +36,12 @@ RUN service apache2 start \
   && mkdir -p /var/www/drupal/web/modules/contrib \
   && cp -R /tripal_app /var/www/drupal/web/modules/contrib/tripal \
   && rm -rf /tripal_app \
+  && allmodules="${tripalmodules},${modules}" \
   && if [ "${drupalversion%%.*}" = "11" ]; then \
-       tripalmodules=$(echo "$tripalmodules" | tr ',' ' ') \
-       && modules=$(echo "$modules" | tr ',' ' ') \
-       && allmodules="${tripalmodules} ${modules}" \
-       vendor/bin/drush en ${allmodules} -y; \
+       allmodules=$(echo "$allmodules" | tr ',' ' ') \
+       && vendor/bin/drush en $allmodules -y; \
      else \
-       allmodules="${tripalmodules},${modules}" \
-       && vendor/bin/dr en "${allmodules}" --no-interaction; \
+       vendor/bin/dr en "$allmodules" --no-interaction; \
      fi \
   && cd web/modules/contrib/tripal \
   && rm phpunit.xml \
