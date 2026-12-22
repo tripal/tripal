@@ -106,7 +106,7 @@ public static function defaultFieldSettings(): array {
   /**
    * {@inheritdoc}
    */
-  public static function tripalTypes($field_definition) {
+  public static function tripalTypes($field_definition): array {
 
     // Create variables for easy access to settings.
     $entity_type_id = $field_definition->getTargetEntityTypeId();
@@ -117,7 +117,7 @@ public static function defaultFieldSettings(): array {
     // If we don't have a base table then we're not ready to specify the
     // properties for this field.
     if (!$base_table) {
-      return;
+      return [];
     }
 
     // Get the property terms by using the Chado table columns they map to.

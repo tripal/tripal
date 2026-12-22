@@ -66,7 +66,7 @@ class ChadoPhylotreeVisTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function tripalTypes($field_definition) {
+  public static function tripalTypes($field_definition): array {
 
     $chado = \Drupal::service('tripal_chado.database');
     $schema = $chado->schema();

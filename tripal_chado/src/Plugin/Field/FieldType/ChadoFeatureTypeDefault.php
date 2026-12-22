@@ -156,7 +156,7 @@ public static function mainDisplayPropertyName(): string {
   /**
    * {@inheritdoc}
    */
-  public static function tripalTypes($field_definition) {
+  public static function tripalTypes($field_definition): array {
 
     // Create a variable for easy access to settings.
     $storage_settings = $field_definition->getSetting('storage_plugin_settings');
@@ -165,7 +165,7 @@ public static function mainDisplayPropertyName(): string {
     // If we don't have a base table then we're not ready to specify the
     // properties for this field.
     if (!$base_table) {
-      return;
+      return [];
     }
 
     // Get the various tables and columns needed for this field.

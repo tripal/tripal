@@ -81,13 +81,13 @@ class ChadoTextTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function tripalTypes($field_definition) {
+  public static function tripalTypes($field_definition): array {
 
     $entity_type_id = $field_definition->getTargetEntityTypeId();
     $settings = $field_definition->getSetting('storage_plugin_settings');
     $base_table = $settings['base_table'];
     if (!$base_table) {
-      return;
+      return [];
     }
 
     // Get the base table columns needed for this field.

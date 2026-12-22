@@ -70,7 +70,7 @@ public static function defaultFieldSettings(): array {
   /**
    * {@inheritdoc}
    */
-  public static function tripalTypes($field_definition) {
+  public static function tripalTypes($field_definition): array {
     $entity_type_id = $field_definition->getTargetEntityTypeId();
     $storage_settings = $field_definition->getSettings();
     $termIdSpace = $storage_settings['termIdSpace'];

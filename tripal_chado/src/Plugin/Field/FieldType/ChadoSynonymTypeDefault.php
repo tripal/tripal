@@ -154,7 +154,7 @@ public static function mainDisplayPropertyName(): string {
   /**
    * {@inheritdoc}
    */
-  public static function tripalTypes($field_definition) {
+  public static function tripalTypes($field_definition): array {
     $entity_type_id = $field_definition->getTargetEntityTypeId();
 
     // Get the settings for this field.
@@ -166,7 +166,7 @@ public static function mainDisplayPropertyName(): string {
     // If we don't have a base table then we're not ready to specify the
     // properties for this field.
     if (!$base_table or !$linker_table) {
-      return;
+      return [];
     }
 
     // Determine the primary key of the base table.
