@@ -55,15 +55,18 @@ class ChadoAnalysisTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function mainPropertyName() {
+  public static function mainPropertyName(): ?string {
     // The property that indicates if this field is empty.
     return self::$object_id;
   }
 
   /**
    * {@inheritdoc}
-   */
-  public static function mainDisplayPropertyName() {
+ *
+ * @return string
+ *   The name of the main display property.
+ */
+public static function mainDisplayPropertyName(): string {
     // The property to use in the entity title/url.
     return 'analysis_name';
   }
@@ -86,7 +89,7 @@ class ChadoAnalysisTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultFieldSettings() {
+  public static function defaultFieldSettings(): array {
     $field_settings = parent::defaultFieldSettings();
     // No default CV Term for this field
     // Analysis is operation:2945

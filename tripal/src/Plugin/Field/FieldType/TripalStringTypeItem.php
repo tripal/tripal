@@ -32,8 +32,11 @@ class TripalStringTypeItem extends TripalFieldItemBase {
 
   /**
    * {@inheritdoc}
-   */
-  public static function defaultFieldSettings() {
+ *
+ * @return array
+ *   The default field settings.
+ */
+public static function defaultFieldSettings(): array {
     $settings = [];
     return $settings + parent::defaultFieldSettings();
   }

@@ -35,15 +35,18 @@ class ChadoSynonymTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function mainPropertyName() {
+  public static function mainPropertyName(): ?string {
     // The property that indicates if this field is empty.
     return 'linker_synonym_fkey_id';
   }
 
   /**
    * {@inheritdoc}
-   */
-  public static function mainDisplayPropertyName() {
+ *
+ * @return string
+ *   The name of the main display property.
+ */
+public static function mainDisplayPropertyName(): string {
     // The property to use in the entity title/url.
     return 'name';
   }
@@ -64,7 +67,7 @@ class ChadoSynonymTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultFieldSettings() {
+  public static function defaultFieldSettings(): array {
     $settings = parent::defaultFieldSettings();
     $settings['termIdSpace'] = 'schema';
     $settings['termAccession'] = 'alternateName';

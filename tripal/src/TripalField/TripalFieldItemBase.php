@@ -28,8 +28,11 @@ abstract class TripalFieldItemBase extends FieldItemBase implements TripalFieldI
 
   /**
    * {@inheritdoc}
-   */
-  public static function mainDisplayPropertyName() {
+ *
+ * @return string
+ *   The name of the main display property.
+ */
+public static function mainDisplayPropertyName(): string {
     return 'value';
   }
 
@@ -39,7 +42,7 @@ abstract class TripalFieldItemBase extends FieldItemBase implements TripalFieldI
    * @return array
    *   The default field settings.
    */
-  public static function defaultFieldSettings() {
+  public static function defaultFieldSettings(): array {
     $settings = [
       'termIdSpace' => '',
       'termAccession' => '',

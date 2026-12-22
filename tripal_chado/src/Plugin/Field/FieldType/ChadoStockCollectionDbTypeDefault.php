@@ -48,7 +48,7 @@ class ChadoStockCollectionDbTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function mainPropertyName() {
+  public static function mainPropertyName(): ?string {
     // Overrides the default of 'value'.
     return 'db_name';
   }
@@ -71,7 +71,7 @@ class ChadoStockCollectionDbTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultFieldSettings() {
+  public static function defaultFieldSettings(): array {
     $settings = parent::defaultFieldSettings();
     $field_settings['termIdSpace'] = 'ERO';
     $field_settings['termAccession'] = '0001716';

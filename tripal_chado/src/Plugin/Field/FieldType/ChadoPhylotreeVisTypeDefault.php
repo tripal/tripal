@@ -54,7 +54,7 @@ class ChadoPhylotreeVisTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultFieldSettings() {
+  public static function defaultFieldSettings(): array {
     $field_settings = parent::defaultFieldSettings();
     // CV Term is 'EDAM:Phylogenetic tree rendering'.
     $field_settings['termIdSpace'] = 'operation';

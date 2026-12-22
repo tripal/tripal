@@ -53,23 +53,29 @@ class ChadoContactByRoleTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function mainPropertyName() {
+  public static function mainPropertyName(): ?string {
     // The property that indicates if this field is empty.
     return self::$object_id;
   }
 
   /**
    * {@inheritdoc}
-   */
-  public static function mainDisplayPropertyName() {
+ *
+ * @return string
+ *   The name of the main display property.
+ */
+public static function mainDisplayPropertyName(): string {
     // The property to use in the entity title/url.
     return 'contact_name';
   }
 
   /**
    * {@inheritdoc}
-   */
-  public static function defaultFieldSettings() {
+ *
+ * @return array
+ *   The default field settings.
+ */
+public static function defaultFieldSettings(): array {
     $settings = parent::defaultFieldSettings();
     // If this field needs to set a fixed value, set this to TRUE.
     // It indicates to the publishing step to include this field.
