@@ -64,6 +64,9 @@ class ChadoDbxrefTypeDefault extends ChadoFieldItemBase {
 
   /**
    * {@inheritdoc}
+   *
+   * @return string
+   *   The name of the main display property.
    */
   public static function mainDisplayPropertyName() {
     // The property to use in the entity title/url.
