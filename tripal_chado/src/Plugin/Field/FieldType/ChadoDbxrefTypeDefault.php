@@ -53,6 +53,9 @@ class ChadoDbxrefTypeDefault extends ChadoFieldItemBase {
 
   /**
    * {@inheritdoc}
+   *
+   * @return string|null
+   *   The name of the main property, or NULL if none exists.
    */
   public static function mainPropertyName() {
     // The property that indicates if this field is empty.
