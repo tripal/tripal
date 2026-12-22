@@ -44,7 +44,7 @@ class ChadoBuddyPluginManager extends DefaultPluginManager {
    * OVERRIDE: We need to override the default implementation here in order to
    * pass in the dependencies cleanly :-)
    */
-  public function createInstance($plugin_id, array $configuration = []) {
+  public function createInstance($plugin_id, array $configuration = []): object {
     return $this->getFactory()->createInstance($plugin_id, $configuration, $this->connection);
   }
 
