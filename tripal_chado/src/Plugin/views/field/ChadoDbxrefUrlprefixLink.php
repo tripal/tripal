@@ -2,10 +2,11 @@
 
 namespace Drupal\tripal_chado\Plugin\views\field;
 
+use Drupal\Component\Render\MarkupInterface;
+use Drupal\Core\Render\Markup;
 use Drupal\views\Attribute\ViewsField;
 use Drupal\views\Plugin\views\field\FieldPluginBase;
 use Drupal\views\ResultRow;
-use Drupal\Core\Render\Markup;
 
 /**
  * Field handler to present a link to edit a chado CV term.
@@ -25,7 +26,7 @@ class ChadoDbxrefUrlprefixLink extends FieldPluginBase {
   /**
    * {@inheritdoc}
    */
-  public function render(ResultRow $values) {
+  public function render(ResultRow $values): string|MarkupInterface {
     // This requires that these three values have been defined in the view
     // in columns preceeding the column using this.
     $urlprefix = $values->db_urlprefix;

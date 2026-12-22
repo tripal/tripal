@@ -2,12 +2,13 @@
 
 namespace Drupal\tripal_chado\Plugin\views\field;
 
-use Drupal\Core\Url;
+use Drupal\Component\Render\MarkupInterface;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Render\Markup;
+use Drupal\Core\Url;
 use Drupal\views\Attribute\ViewsField;
 use Drupal\views\Plugin\views\field\FieldPluginBase;
 use Drupal\views\ResultRow;
-use Drupal\Core\Render\Markup;
 
 /**
  * Field handler to present a link to delete a chado custom table.
@@ -68,7 +69,7 @@ class ChadoCustomTablesDeleteLink extends FieldPluginBase {
   /**
    * {@inheritdoc}
    */
-  public function render(ResultRow $values) {
+  public function render(ResultRow $values): string|MarkupInterface {
     // Return the text, so the code never thinks the value is empty.
     $table_id = $values->table_id;
     $str = "wth";
