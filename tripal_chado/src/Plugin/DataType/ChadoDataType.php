@@ -73,7 +73,7 @@ class ChadoDataType extends TypedData implements \IteratorAggregate, ComplexData
   /**
    * {@inheritdoc}
    */
-  public function set($property_name, $value, $notify = TRUE) {
+  public function set($property_name, $value, $notify = TRUE): static {
 
     // Separate the writing in a protected method, such that onChange
     // implementations can make use of it.
@@ -85,7 +85,7 @@ class ChadoDataType extends TypedData implements \IteratorAggregate, ComplexData
   /**
    * {@inheritdoc}
    */
-  public function getProperties($include_computed = FALSE) {
+  public function getProperties($include_computed = FALSE): array {
     $properties = [];
     foreach ($this->definition
       ->getPropertyDefinitions() as $name => $definition) {
@@ -101,7 +101,7 @@ class ChadoDataType extends TypedData implements \IteratorAggregate, ComplexData
   /**
    * {@inheritdoc}
    */
-  public function toArray() {
+  public function toArray(): array {
     $values = [];
     foreach ($this
       ->getProperties() as $name => $property) {
@@ -114,7 +114,7 @@ class ChadoDataType extends TypedData implements \IteratorAggregate, ComplexData
   /**
    * {@inheritdoc}
    */
-  public function isEmpty() {
+  public function isEmpty(): bool {
     foreach ($this->properties as $property) {
       $definition = $property
         ->getDataDefinition();
