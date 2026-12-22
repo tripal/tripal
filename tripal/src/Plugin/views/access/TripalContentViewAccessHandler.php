@@ -150,7 +150,7 @@ class TripalContentViewAccessHandler extends AccessPluginBase {
    * Note: This is called when the view is being rendered. This allows us to
    * catch even programatic rendering or embedding at separate routes.
    */
-  public function access(AccountInterface $account) {
+  public function access(AccountInterface $account): bool {
 
     // Let's just use the TripalEntity Access controller directly here.
     return TripalEntityAccessControlHandler::checkManyPermissions(
