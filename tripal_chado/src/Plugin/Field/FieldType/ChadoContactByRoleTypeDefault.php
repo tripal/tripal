@@ -306,7 +306,7 @@ public static function defaultFieldSettings(): array {
    *
    * @see \Drupal\tripal\TripalField\TripalFieldItemBase::tripalValuesTemplate()
    */
-  public function tripalValuesTemplate($field_definition, $default_value = NULL) {
+  public function tripalValuesTemplate($field_definition, $default_value = NULL): array {
     $prop_values = parent::tripalValuesTemplate($field_definition, $default_value);
 
     $settings = $field_definition->getSettings();

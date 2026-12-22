@@ -710,7 +710,7 @@ public static function mainDisplayPropertyName(): string {
   /**
    * {@inheritdoc}
    */
-  public function tripalValuesTemplate($field_definition, $default_value = NULL) {
+  public function tripalValuesTemplate($field_definition, $default_value = NULL): array {
 
     // If we have a parent, then the field is attached to an entity. If it's just
     // an instance without a parent then the entity_id should stay null.
