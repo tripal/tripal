@@ -178,10 +178,9 @@ WORKDIR /var/www
 RUN chmod a+x /app/tripaldocker/init_scripts/composer-init.sh \
   && /app/tripaldocker/init_scripts/composer-init.sh
 
-## Use composer to install Drupal. As of Drupal 12 we need
-## the source package to have bootstrap.php included.
+## Use composer to install Drupal.
 WORKDIR /var/www
-ARG requiredcomposerpackages="drupal/core:${drupalversion} drush/drush phpspec/prophecy-phpunit drupal/field_group"
+ARG requiredcomposerpackages="drupal/core:${drupalversion} drupal/core-dev:${drupalversion} drush/drush phpspec/prophecy-phpunit drupal/field_group"
 ARG composerpackages="drupal/devel drupal/devel_php"
 RUN composer create-project drupal/recommended-project:${drupalversion} --stability dev --no-install drupal \
   && cd drupal \
@@ -191,13 +190,12 @@ RUN composer create-project drupal/recommended-project:${drupalversion} --stabil
   && composer config --no-plugins allow-plugins.dealerdirect/phpcodesniffer-composer-installer true \
   && rm composer.lock \
   && if [ "${drupalversion%%.*}" = "11" ]; then \
-       composerpackages="$composerpackages drupal/gin"; \
+       composerpackages="$composerpackages drupal/gin_toolbar drupal/gin"; \
      else \
-       composerpackages="$composerpackages drupal/olivero" \
-       && composer config preferred-install.drupal/core source; \
+       composerpackages="$composerpackages drupal/olivero;" \
      fi \
   && packages="${requiredcomposerpackages} ${composerpackages}" \
-  && composer require $packages \
+  && composer require --dev $packages \
   && composer install
 
 ## Set files directory permissions
