@@ -2,10 +2,11 @@
 
 namespace Drupal\tripal_chado\Plugin\DataType;
 
-use Drupal\Core\TypedData\TypedData;
-use Drupal\Core\TypedData\ComplexDataInterface;
-use Drupal\Core\TypedData\Attribute\DataType;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\Core\TypedData\Attribute\DataType;
+use Drupal\Core\TypedData\ComplexDataInterface;
+use Drupal\Core\TypedData\TypedData;
+use Drupal\Core\TypedData\TypedDataInterface
 use Drupal\tripal_chado\TypedData\ChadoDataDefinition;
 
 /**
@@ -42,7 +43,7 @@ class ChadoDataType extends TypedData implements \IteratorAggregate, ComplexData
   /**
    * {@inheritdoc}
    */
-  public function getValue() {
+  public function getValue(): mixed {
     return $this->value;
   }
 
@@ -56,7 +57,7 @@ class ChadoDataType extends TypedData implements \IteratorAggregate, ComplexData
   /**
    * {@inheritdoc}
    */
-  public function get($property_name) {
+  public function get($property_name): TypedDataInterface {
     if (!isset($this->properties[$property_name])) {
       $value = NULL;
       if (isset($this->values[$property_name])) {
