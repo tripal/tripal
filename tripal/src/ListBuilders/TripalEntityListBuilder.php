@@ -25,7 +25,7 @@ class TripalEntityListBuilder extends EntityListBuilder {
   /**
    * {@inheritdoc}
    */
-  public function buildHeader() {
+  public function buildHeader(): array {
     $header['title'] = $this->t('Title');
     $header['type'] = $this->t('Type');
     $header['term'] = $this->t('Term');
@@ -42,7 +42,7 @@ class TripalEntityListBuilder extends EntityListBuilder {
   /**
    * {@inheritdoc}
    */
-  public function buildRow(EntityInterface $entity) {
+  public function buildRow(EntityInterface $entity): array {
 
     $type_name = $entity->getType();
     $bundle = \Drupal\tripal\Entity\TripalEntityType::load($type_name);
@@ -70,7 +70,7 @@ class TripalEntityListBuilder extends EntityListBuilder {
   /**
    * {@inheritdoc}
    */
-  public function load() {
+  public function load(): array {
     // Using the session helps speed up this listing by telling TripalEntity not
     // to load ALL the fields.
     if (\Drupal::request()->hasSession()) {
@@ -95,7 +95,7 @@ class TripalEntityListBuilder extends EntityListBuilder {
    *
    * @see \Drupal\Core\Entity\EntityListBuilder::getDefaultOperations()
    */
-  protected function getDefaultOperations(EntityInterface $entity, ?CacheableMetadata $cacheability = NULL) {
+  protected function getDefaultOperations(EntityInterface $entity, ?CacheableMetadata $cacheability = NULL): array {
     if (version_compare(\Drupal::VERSION, '12.0', '>=')) {
       $cacheability ??= new CacheableMetadata();
       $operations = parent::getDefaultOperations($entity, $cacheability);
