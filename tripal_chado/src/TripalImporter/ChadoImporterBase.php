@@ -220,6 +220,9 @@ abstract class ChadoImporterBase extends TripalImporterBase implements Container
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   The form render array elements.
    */
   public function form($form, &$form_state) {
 
@@ -251,7 +254,7 @@ abstract class ChadoImporterBase extends TripalImporterBase implements Container
   /**
    * {@inheritdoc}
    */
-  public function addAnalysis($form, &$form_state) {
+  public function addAnalysis($form, &$form_state): array {
 
     $chado = $this->connection;
 
