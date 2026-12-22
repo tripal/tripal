@@ -1,4 +1,4 @@
-ARG phpversion='8.3'
+ARG phpversion='8.5'
 FROM php:${phpversion}-apache-bookworm
 
 ## PHP Version above is defined in the global scope.
@@ -7,9 +7,8 @@ FROM php:${phpversion}-apache-bookworm
 ARG phpversion
 
 ## Now define the args only needed within the build scope.
-ARG drupalversion='11.3.x'
+ARG drupalversion='11.4.x'
 ARG postgresqlversion='18'
-ARG modules='devel devel_php field_group'
 ARG chadoschema='chado'
 ARG installchado=TRUE
 ARG phpuploadsize=8M
@@ -42,7 +41,7 @@ RUN wget -q https://github.com/php/pie/releases/latest/download/pie.phar \
 RUN mkdir -p /usr/share/man/man1 && mkdir -p /usr/share/man/man7
 
 ## Add the PostgreSQL Package Source for versions > 15, default for debian 12 bookworm
-RUN if [ "$postgresqlversion" > "15" ] ; then \
+RUN if dpkg --compare-versions "$postgresqlversion" gt 15; then \
   apt-get install -y curl apt-transport-https gpg --yes -qq 1>> ~/aptget.extras.log \
   && curl -fsSL https://www.postgresql.org/media/keys/ACCC4CF8.asc | gpg --dearmor -o /usr/share/keyrings/postgresql-keyring.gpg \
   && echo "deb [signed-by=/usr/share/keyrings/postgresql-keyring.gpg] http://apt.postgresql.org/pub/repos/apt/ bookworm-pgdg main" > /etc/apt/sources.list.d/postgresql.list \
@@ -59,7 +58,7 @@ USER postgres
 
 ## Create a PostgreSQL role named ``docker`` with ``docker`` as the password and
 ## then create a database `docker` owned by the ``docker`` role.
-RUN    /etc/init.d/postgresql start &&\
+RUN /etc/init.d/postgresql start &&\
   psql --command "CREATE USER docker WITH SUPERUSER PASSWORD 'docker';"  \
   && createdb -O docker docker \
   && psql --command="CREATE USER drupaladmin WITH PASSWORD 'drupaldevelopmentonlylocal'" \
@@ -182,7 +181,10 @@ RUN chmod a+x /app/tripaldocker/init_scripts/composer-init.sh \
 ## Use composer to install Drupal.
 WORKDIR /var/www
 ARG requiredcomposerpackages="drupal/core:${drupalversion} drupal/core-dev:${drupalversion} drush/drush phpspec/prophecy-phpunit drupal/field_group"
-ARG composerpackages="drupal/devel drupal/devel_php drupal/gin_toolbar drupal/gin"
+##     NOTE: gin (now named default_admin) is now the default admin theme in Drupal 12.
+##           olvero has been moved out of drupal core.
+##           gin_toolbar is deprecated.
+ARG composerpackages="drupal/devel drupal/devel_php"
 RUN composer create-project drupal/recommended-project:${drupalversion} --stability dev --no-install drupal \
   && cd drupal \
   && composer config --no-plugins allow-plugins.composer/installers true \
@@ -190,8 +192,12 @@ RUN composer create-project drupal/recommended-project:${drupalversion} --stabil
   && composer config --no-plugins allow-plugins.drupal/core-project-message true \
   && composer config --no-plugins allow-plugins.dealerdirect/phpcodesniffer-composer-installer true \
   && rm composer.lock \
+  && if [ "${drupalversion%%.*}" = "11" ]; then \
+       composerpackages="$composerpackages drupal/gin_toolbar drupal/gin"; \
+     else \
+       composerpackages="$composerpackages drupal/olivero;" \
+     fi \
   && packages="${requiredcomposerpackages} ${composerpackages}" \
-  && if $(dpkg --compare-versions "${drupalversion}" "lt" "11"); then echo "downgrading robo, see issue #2616"; composer require consolidation/robo:5.1.* ; fi \
   && composer require --dev $packages \
   && composer install
 
@@ -206,40 +212,44 @@ RUN mkdir /var/www/drupal/web/sites/default/files \
 RUN cd /var/www/drupal \
   && service apache2 start \
   && service postgresql start \
-  && sleep 30 \
-  && /var/www/drupal/vendor/drush/drush/drush site-install standard \
-  --db-url=pgsql://drupaladmin:drupaldevelopmentonlylocal@localhost/sitedb \
-  --account-mail="drupaladmin@local.dev" \
-  --account-name=drupaladmin \
-  --account-pass=some_admin_password \
-  --site-mail="drupaladmin@local.dev" \
-  --site-name="Tripal 4.x-dev on Drupal ${drupalversion}" \
+  && for i in $(seq 1 30); do \
+    if pg_isready -h localhost -p 5432 -q; then \
+      break; \
+    fi; \
+    echo "Waiting for PostgreSQL..."; \
+    sleep 1; \
+  done \
+  && pg_isready -h localhost -p 5432 \
+  && echo "PostgreSQL is ready" \
+  && php /app/tripaldocker/init_scripts/install-drupal.php \
   && service apache2 stop \
   && service postgresql stop
 
 ## Handle Admin theme
-RUN cd /var/www/drupal \
-  && service apache2 start \
-  && service postgresql start \
-  && /var/www/drupal/vendor/drush/drush/drush pm:install gin_toolbar --yes \
-  && /var/www/drupal/vendor/drush/drush/drush theme:enable gin --yes \
-  && /var/www/drupal/vendor/drush/drush/drush config-set system.theme admin gin --yes \
-  && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings enable_darkmode auto --yes \
-  && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings preset_accent_color neutral --yes \
-  && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings preset_focus_color dark --yes \
-  && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings classic_toolbar new --yes \
-  && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings secondary_toolbar_frontend 1 --yes \
-  && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings layout_density small --yes \
-  && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings show_user_theme_settings 1 --yes \
-  && service apache2 stop \
-  && service postgresql stop
+RUN if [ "${drupalversion%%.*}" = "11" ]; then \
+      cd /var/www/drupal \
+      && service apache2 start \
+      && service postgresql start \
+      && /var/www/drupal/vendor/drush/drush/drush theme:enable gin --yes \
+      && /var/www/drupal/vendor/drush/drush/drush config-set system.theme admin gin --yes \
+      && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings enable_darkmode auto --yes \
+      && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings preset_accent_color neutral --yes \
+      && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings preset_focus_color dark --yes \
+      && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings classic_toolbar new --yes \
+      && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings secondary_toolbar_frontend 1 --yes \
+      && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings layout_density small --yes \
+      && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings show_user_theme_settings 1 --yes \
+      && service apache2 stop \
+      && service postgresql stop; \
+    fi
 
 ############# Scripts #########################################################
 
 ## Configuration files & Activation script, and done with /app
 RUN mv /app/tripaldocker/init_scripts/supervisord.conf /etc/supervisord.conf \
   && mv /app/tripaldocker/default_files/000-default.conf /etc/apache2/sites-available/000-default.conf \
-  && echo "\$settings['trusted_host_patterns'] = [ '^localhost$', '^127\.0\.0\.1$', \$_SERVER['SERVER_NAME'] ];" >> /var/www/drupal/web/sites/default/settings.php \
+  && echo "\$settings['trusted_host_patterns'] = ['^localhost$', '^127\.0\.0\.1$']; \
+     if (isset(\$_SERVER['SERVER_NAME'])) {\$settings['trusted_host_patterns'][] = \$_SERVER['SERVER_NAME'];}" >> /var/www/drupal/web/sites/default/settings.php \
   && mv /app/tripaldocker/init_scripts/init.sh /usr/bin/init.sh \
   && chmod +x /usr/bin/init.sh \
   && mv /app/tripaldocker/default_files/xdebug/xdebug_toggle.sh /usr/bin/xdebug_toggle.sh \
@@ -247,9 +257,16 @@ RUN mv /app/tripaldocker/init_scripts/supervisord.conf /etc/supervisord.conf \
   && rm -rf /app
 
 ## Make global commands. Symlink for drupal9 is for backward compatibility.
+## For Drupal 11, dr links to drush so contrib modules don't have to do
+## a version test to know which command to use. Drupal 12 has no drush.
 RUN ln -s /var/www/drupal/vendor/phpunit/phpunit/phpunit /usr/local/bin/ \
-  && ln -s /var/www/drupal/vendor/drush/drush/drush /usr/local/bin/ \
   && ln -s /var/www/drupal /var/www/drupal9
+  && if [ "${drupalversion%%.*}" = "11" ]; then \
+    ln -s /var/www/drupal/vendor/bin/drush /usr/local/bin/ \
+    && ln -s /var/www/drupal/vendor/bin/drush /usr/local/bin/dr; \
+  else \
+    ln -s /var/www/drupal/vendor/bin/dr /usr/local/bin/; \
+  fi
 
 ## Set the working directory to DRUPAL_ROOT
 WORKDIR /var/www/drupal/web
