@@ -375,7 +375,7 @@ public static function defaultFieldSettings(): array {
   /**
    * {@inheritdoc}
    */
-  public function fieldSettingsForm(array $form, FormStateInterface $form_state) {
+  public function fieldSettingsForm(array $form, FormStateInterface $form_state): array {
     $elements = parent::fieldSettingsForm($form, $form_state);
 
     // We add a checkbox to allow specifying that this field will be used
