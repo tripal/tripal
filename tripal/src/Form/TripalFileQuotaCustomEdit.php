@@ -18,7 +18,7 @@ class TripalFileQuotaCustomEdit implements FormInterface{
    *
    * @return string
    */
-  public function getFormId() {
+  public function getFormId(): string {
     return 'tripal_file_custom_quota_edit_form';
   }
 

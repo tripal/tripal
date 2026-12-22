@@ -46,7 +46,7 @@ class ChadoDbxrefForm extends FormBase {
   /**
    * {@inheritdoc}
    */
-  public function getFormId() {
+  public function getFormId(): string {
     return 'chado_dbxref_form';
   }
 

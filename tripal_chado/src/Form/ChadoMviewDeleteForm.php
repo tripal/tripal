@@ -11,7 +11,7 @@ class ChadoMviewDeleteForm extends FormBase {
   /**
    * {@inheritdoc}
    */
-  public function getFormId() {
+  public function getFormId(): string {
     return 'chado_mviews_delete_form';
   }
 

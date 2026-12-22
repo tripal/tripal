@@ -14,7 +14,7 @@ class ChadoCustomTableForm extends FormBase {
   /**
    * {@inheritdoc}
    */
-  public function getFormId() {
+  public function getFormId(): string {
     return 'chado_custom_table_form';
   }
 

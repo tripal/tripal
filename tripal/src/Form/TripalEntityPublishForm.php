@@ -114,7 +114,7 @@ class TripalEntityPublishForm extends FormBase {
   /**
    * {@inheritdoc}
    */
-  public function getFormId() {
+  public function getFormId(): string {
     return 'content_bio_data_publish_form';
   }
 

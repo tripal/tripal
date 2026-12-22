@@ -16,7 +16,7 @@ class TripalAdminManageFilesForm implements FormInterface{
    *
    * @return string
    */
-  public function getFormId() {
+  public function getFormId(): string {
     return 'tripal_admin_manage_files_form';
   }
 

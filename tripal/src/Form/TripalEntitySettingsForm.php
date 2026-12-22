@@ -20,7 +20,7 @@ class TripalEntitySettingsForm extends FormBase {
    * @return string
    *   The unique string identifying the form.
    */
-  public function getFormId() {
+  public function getFormId(): string {
     return 'tripal_entity_settings_form';
   }
 

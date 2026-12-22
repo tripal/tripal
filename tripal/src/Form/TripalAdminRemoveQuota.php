@@ -24,7 +24,7 @@ class TripalAdminRemoveQuota extends ConfirmFormBase{
    *
    * @return string
    */
-  public function getFormId() {
+  public function getFormId(): string {
     return 'tripal_admin_remove_quota';
   }
 

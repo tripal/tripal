@@ -47,7 +47,7 @@ class ChadoCvDeleteForm extends FormBase {
   /**
    * {@inheritdoc}
    */
-  public function getFormId() {
+  public function getFormId(): string {
     return 'chado_cv_delete_form';
   }
 

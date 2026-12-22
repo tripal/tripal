@@ -53,7 +53,7 @@ class ChadoCvtermForm extends FormBase {
   /**
    * {@inheritdoc}
    */
-  public function getFormId() {
+  public function getFormId(): string {
     return 'chado_cvterm_form';
   }
 

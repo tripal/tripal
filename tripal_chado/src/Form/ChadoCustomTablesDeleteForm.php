@@ -11,7 +11,7 @@ class ChadoCustomTablesDeleteForm extends FormBase {
   /**
    * {@inheritdoc}
    */
-  public function getFormId() {
+  public function getFormId(): string {
     return 'chado_custom_tables_delete_form';
   }
 

@@ -47,7 +47,7 @@ class ChadoDbxrefDeleteForm extends FormBase {
   /**
    * {@inheritdoc}
    */
-  public function getFormId() {
+  public function getFormId(): string {
     return 'chado_dbxref_delete_form';
   }
 

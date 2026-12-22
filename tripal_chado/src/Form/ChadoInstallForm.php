@@ -17,7 +17,7 @@ class ChadoInstallForm extends FormBase {
   /**
    * {@inheritdoc}
    */
-  public function getFormId() {
+  public function getFormId(): string {
     return 'chado_install_form';
   }
 

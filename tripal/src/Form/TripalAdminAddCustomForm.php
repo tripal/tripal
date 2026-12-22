@@ -24,7 +24,7 @@ class TripalAdminAddCustomForm extends ConfigFormBase {
   /**
    * {@inheritdoc}
    */
-  public function getFormId() {
+  public function getFormId(): string {
     return 'tripal_admin_add_custom_form';
   }
 
