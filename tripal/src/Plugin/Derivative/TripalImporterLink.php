@@ -30,7 +30,7 @@ class TripalImporterLink extends DeriverBase implements ContainerDeriverInterfac
   /**
    * {@inheritdoc}
    */
-  public static function create(ContainerInterface $container, $base_plugin_id) {
+  public static function create(ContainerInterface $container, $base_plugin_id): static {
     return new static(
       $base_plugin_id,
       $container->get('entity_type.manager')
