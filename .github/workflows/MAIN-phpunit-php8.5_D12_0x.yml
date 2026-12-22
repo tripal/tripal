@@ -20,7 +20,7 @@ jobs:
       - name: 'Checkout Repository'
         uses: 'actions/checkout@v7'
       - name: 'Run Automated testing'
-        uses: 'tripal/test-tripal-action@8d5b541d7e9fc3c3fb192aab3b2f6001f1b5abbe'
+        uses: 'tripal/test-tripal-action@1.10'
         with:
           directory-name: 'tripal'
           modules: 'tripal, tripal_biodb, tripal_chado, tripal_layout, tripal_search_views'
