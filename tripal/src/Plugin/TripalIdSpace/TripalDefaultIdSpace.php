@@ -120,7 +120,7 @@ class TripalDefaultIdSpace extends TripalIdSpaceBase {
   /**
    * {@inheritDoc}
    */
-  public function recordExists() {
+  public function recordExists(): bool {
     $db = $this->loadIdSpace();
     if ($db and $db['name'] == $this->getName()) {
       return TRUE;

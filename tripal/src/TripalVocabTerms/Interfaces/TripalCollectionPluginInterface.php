@@ -45,6 +45,6 @@ interface TripalCollectionPluginInterface extends PluginInspectionInterface {
    * @return bool
    *  True if a record exists in the data store, False if not.
    */
-  public function recordExists();
+  public function recordExists(): bool;
 
 }

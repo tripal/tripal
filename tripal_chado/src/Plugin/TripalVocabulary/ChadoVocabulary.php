@@ -126,7 +126,7 @@ class ChadoVocabulary extends TripalVocabularyBase implements ContainerFactoryPl
   /**
    * {@inheritdoc}
    */
-  public function recordExists() {
+  public function recordExists(): bool {
    $cv = $this->loadVocab(TRUE);
    if ($cv and $cv['name'] == $this->getName()) {
       return True;

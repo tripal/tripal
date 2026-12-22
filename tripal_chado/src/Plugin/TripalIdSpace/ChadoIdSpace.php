@@ -133,7 +133,7 @@ class ChadoIdSpace extends TripalIdSpaceBase implements ContainerFactoryPluginIn
   /**
    * {@inheritdoc}
    */
-  public function recordExists() {
+  public function recordExists(): bool {
     $db = $this->loadIdSpace(TRUE);
     if ($db and $db['name'] == $this->getName()) {
       return TRUE;

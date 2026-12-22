@@ -77,7 +77,7 @@ class TripalDefaultVocabulary extends TripalVocabularyBase {
   /**
    * {@inheritDoc}
    */
-  public function recordExists() {
+  public function recordExists(): bool {
     $cv = $this->loadVocab();
     if ($cv and $cv['name'] == $this->getName()) {
       return TRUE;
