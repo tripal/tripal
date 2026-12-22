@@ -34,7 +34,7 @@ class ChadoCustomTablesDeleteLink extends FieldPluginBase {
   /**
    * {@inheritdoc}
    */
-  protected function defineOptions() {
+  protected function defineOptions(): array {
     $options = parent::defineOptions();
 
     // Override the alter text option to always alter the text.
