@@ -78,7 +78,7 @@ class TripalEntityPublishForm extends FormBase {
    *
    * @return static
    */
-  public static function create(ContainerInterface $container) {
+  public static function create(ContainerInterface $container): static {
     return new static(
       $container->get('database'),
       $container->get('state'),

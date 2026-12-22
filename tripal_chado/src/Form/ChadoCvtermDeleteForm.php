@@ -26,7 +26,7 @@ class ChadoCvtermDeleteForm extends FormBase {
   /**
    * {@inheritdoc}
    */
-  public static function create(ContainerInterface $container) {
+  public static function create(ContainerInterface $container): static {
     return new static(
       $container->get('tripal_chado.database'),
       $container->get('tripal_chado.chado_buddy'),
