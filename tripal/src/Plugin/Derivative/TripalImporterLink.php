@@ -40,7 +40,7 @@ class TripalImporterLink extends DeriverBase implements ContainerDeriverInterfac
   /**
    * {@inheritdoc}
    */
-  public function getDerivativeDefinitions($base_plugin_definition) {
+  public function getDerivativeDefinitions($base_plugin_definition): array {
     $links = [];
 
     $importer_manager = \Drupal::service('tripal.importer');
