@@ -59,7 +59,7 @@ class ChadoMviewsPopulateLink extends FieldPluginBase {
   /**
    * {@inheritdoc}
    */
-  public static function trustedCallbacks() {
+  public static function trustedCallbacks(): array {
     $callbacks = parent::trustedCallbacks();
     $callbacks[] = 'preRenderCustomForm';
     return $callbacks;
