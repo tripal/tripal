@@ -48,7 +48,7 @@ class TripalEntityForm extends ContentEntityForm {
   /**
    * {@inheritdoc}
    */
-  public static function create(ContainerInterface $container) {
+  public static function create(ContainerInterface $container): static {
     return new static(
       $container->get('entity.repository'),
       $container->get('entity_type.bundle.info'),
@@ -60,7 +60,7 @@ class TripalEntityForm extends ContentEntityForm {
   /**
    * {@inheritdoc}
    */
-  public function buildForm(array $form, FormStateInterface $form_state) {
+  public function buildForm(array $form, FormStateInterface $form_state): array {
     /* @var $entity \Drupal\tripal\Entity\TripalEntity */
     $form = parent::buildForm($form, $form_state);
     $entity = $this->entity;
@@ -263,7 +263,7 @@ class TripalEntityForm extends ContentEntityForm {
   /**
    * {@inheritdoc}
    */
-  public function save(array $form, FormStateInterface $form_state) {
+  public function save(array $form, FormStateInterface $form_state): int {
     $values = $form_state->getValues();
     $bundle = $this->entity->getType();
     $bundle_entity = \Drupal\tripal\Entity\TripalEntityType::load($bundle);
@@ -332,6 +332,8 @@ class TripalEntityForm extends ContentEntityForm {
     if (!$exception_caught) {
       $form_state->setRedirect('entity.tripal_entity.canonical', ['tripal_entity' => $this->entity->id()]);
     }
+
+    return is_int($status) ? $status : 0;
   }
 
   /**
