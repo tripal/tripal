@@ -23,7 +23,7 @@ class TripalContentFieldsForm implements FormInterface {
     array $form,
     FormStateInterface $form_state,
     ?TripalEntityType $tripal_entity_type = NULL,
-  ) {
+  ): array {
 
     /** @var \Drupal\tripal\Services\TripalFieldCollection $tripal_fields **/
     $tripal_field_collection = \Drupal::service('tripal.tripalfield_collection');

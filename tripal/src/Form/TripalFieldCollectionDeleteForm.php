@@ -20,7 +20,7 @@ class TripalFieldCollectionDeleteForm extends EntityConfirmFormBase {
    *
    * @return array
    */
-  public function buildForm(array $form, FormStateInterface $form_state, $uid = NULL) {
+  public function buildForm(array $form, FormStateInterface $form_state, $uid = NULL): array {
     $this->uid = $uid;
 
     return parent::buildForm($form, $form_state);

@@ -61,7 +61,7 @@ class ChadoDbDeleteForm extends FormBase {
    * @param int $db_id
    *   The db primary key.
    */
-  public function buildForm(array $form, FormStateInterface $form_state, $db_id = NULL) {
+  public function buildForm(array $form, FormStateInterface $form_state, $db_id = NULL): array {
 
     // Get values of the DB.
     $db_records = $this->dbxref_buddy->getDb(['db.db_id' => $db_id]);

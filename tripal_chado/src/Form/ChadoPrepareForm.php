@@ -17,7 +17,7 @@ class ChadoPrepareForm extends FormBase {
   /**
    * {@inheritdoc}
    */
-  public function buildForm(array $form, FormStateInterface $form_state) {
+  public function buildForm(array $form, FormStateInterface $form_state): array {
     if (\Drupal::state()->get('tripal_chado_is_prepared') == TRUE) {
       \Drupal::messenger()->addMessage('Your site is prepared.');
     }

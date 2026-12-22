@@ -35,7 +35,7 @@ class TripalEntitySettingsForm extends FormBase {
    * @return array
    *   Form definition array.
    */
-  public function buildForm(array $form, FormStateInterface $form_state) {
+  public function buildForm(array $form, FormStateInterface $form_state): array {
     $settings = \Drupal::config('tripal.settings');
 
     // Define the HTML tags that tripal supports in Tripal Entity titles.

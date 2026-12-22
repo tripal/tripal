@@ -30,7 +30,7 @@ class TripalFileQuota implements FormInterface{
    *
    * @return array
    */
-  public function buildForm(array $form, FormStateInterface $form_state) {
+  public function buildForm(array $form, FormStateInterface $form_state): array {
     $settings = Drupal::config('tripal.settings');
     // Provide overall server consumption (and space remaining)
     $default_quota = $form_state->getValue('default_quota',

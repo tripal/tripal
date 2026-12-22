@@ -22,7 +22,7 @@ class ChadoCustomTableForm extends FormBase {
   /**
    * A Form to Create/Edit a Custom table.
    */
-  public function buildForm(array $form, FormStateInterface $form_state, $table_id = null) {
+  public function buildForm(array $form, FormStateInterface $form_state, $table_id = null): array {
 
     $chado = \Drupal::service('tripal_chado.database');
     $custom_tables = \Drupal::service('tripal_chado.custom_tables');

@@ -23,7 +23,7 @@ class Register implements FormInterface {
   /**
    * {@inheritdoc}
    */
-  public function buildForm(array $form, FormStateInterface $form_state) {
+  public function buildForm(array $form, FormStateInterface $form_state): array {
 
     $form_data = \Drupal::state()->get('tripal_site_registration', new \Drupal\Core\Form\FormState());
 

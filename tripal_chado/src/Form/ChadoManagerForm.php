@@ -63,7 +63,7 @@ class ChadoManagerForm extends FormBase {
   /**
    * {@inheritdoc}
    */
-  public function buildForm(array $form, FormStateInterface $form_state) {
+  public function buildForm(array $form, FormStateInterface $form_state): array {
     // Get values from state.
     $schema_name = $form_state->getValue('chado_schema');
     $task = $form_state->getValue('task');

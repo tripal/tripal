@@ -126,7 +126,7 @@ class TripalEntityPublishForm extends FormBase {
    * @param Drupal\Core\Form\FormStateInterface $form_state
    *   The form state object.
    */
-  public function buildForm(array $form, FormStateInterface $form_state) {
+  public function buildForm(array $form, FormStateInterface $form_state): array {
     $bundles = [];
     $datastores = [];
     $publish_form_defaults = $this->state->get('tripal_publish_form_defaults', []);

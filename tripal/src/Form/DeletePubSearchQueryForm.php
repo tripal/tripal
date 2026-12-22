@@ -39,7 +39,7 @@ class DeletePubSearchQueryForm extends ConfirmFormBase {
    *
    * @return array
    */
-  public function buildForm(array $form, FormStateInterface $form_state, $pub_library_query_id = NULL) {
+  public function buildForm(array $form, FormStateInterface $form_state, $pub_library_query_id = NULL): array {
     $this->pub_library_query_id = $pub_library_query_id;
 
     // Lookup the name of the publication query from the supplied ID

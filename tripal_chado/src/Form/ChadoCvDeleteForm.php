@@ -61,7 +61,7 @@ class ChadoCvDeleteForm extends FormBase {
    * @param int $cv_id
    *   The cv primary key.
    */
-  public function buildForm(array $form, FormStateInterface $form_state, $cv_id = NULL) {
+  public function buildForm(array $form, FormStateInterface $form_state, $cv_id = NULL): array {
 
     // Get values of the CV.
     $cv_records = $this->cvterm_buddy->getCv(['cv.cv_id' => $cv_id]);

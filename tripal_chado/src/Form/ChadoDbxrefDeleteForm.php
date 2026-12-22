@@ -61,7 +61,7 @@ class ChadoDbxrefDeleteForm extends FormBase {
    * @param int $dbxref_id
    *   The cvterm primary key.
    */
-  public function buildForm(array $form, FormStateInterface $form_state, $dbxref_id = NULL) {
+  public function buildForm(array $form, FormStateInterface $form_state, $dbxref_id = NULL): array {
 
     // Get values of the CV term.
     $dbxref_records = $this->dbxref_buddy->getDbxref(['dbxref.dbxref_id' => $dbxref_id]);
