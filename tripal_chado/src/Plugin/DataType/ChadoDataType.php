@@ -6,7 +6,7 @@ use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\TypedData\Attribute\DataType;
 use Drupal\Core\TypedData\ComplexDataInterface;
 use Drupal\Core\TypedData\TypedData;
-use Drupal\Core\TypedData\TypedDataInterface
+use Drupal\Core\TypedData\TypedDataInterface;
 use Drupal\tripal_chado\TypedData\ChadoDataDefinition;
 
 /**
