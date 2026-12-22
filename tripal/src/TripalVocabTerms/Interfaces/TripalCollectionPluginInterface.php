@@ -31,7 +31,7 @@ interface TripalCollectionPluginInterface extends PluginInspectionInterface {
    * @return bool
    *   True if this collection is valid or false otherwise.
    */
-  public function isValid();
+  public function isValid(): bool;
 
 
   /**

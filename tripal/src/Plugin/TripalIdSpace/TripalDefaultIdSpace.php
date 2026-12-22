@@ -221,7 +221,7 @@ class TripalDefaultIdSpace extends TripalIdSpaceBase {
   /**
    * {@inheritDoc}
    */
-  public function isValid() {
+  public function isValid(): bool {
 
     // Make sure the name of this ID Space does not exceeed the allowed
     // size in Chado.

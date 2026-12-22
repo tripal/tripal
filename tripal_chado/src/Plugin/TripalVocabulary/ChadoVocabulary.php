@@ -106,7 +106,7 @@ class ChadoVocabulary extends TripalVocabularyBase implements ContainerFactoryPl
   /**
    * {@inheritdoc}
    */
-  public function isValid() {
+  public function isValid(): bool {
 
     // Make sure the name of this collection does not exceeed the allowed size in Chado.
     $name = $this->getName();
