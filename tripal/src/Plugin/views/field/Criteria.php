@@ -30,7 +30,7 @@ class Criteria extends FieldPluginBase {
   /**
    * {@inheritdoc}
    */
-  public function defineOptions() {
+  public function defineOptions(): array {
     $options = parent::defineOptions();
 
     //$options['data_element'] = ['default' => []];
