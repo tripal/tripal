@@ -57,7 +57,7 @@ class ChadoDbxrefTypeDefault extends ChadoFieldItemBase {
    * @return string|null
    *   The name of the main property, or NULL if none exists.
    */
-  public static function mainPropertyName() {
+  public static function mainPropertyName(): ?string {
     // The property that indicates if this field is empty.
     return self::$object_id;
   }
@@ -68,7 +68,7 @@ class ChadoDbxrefTypeDefault extends ChadoFieldItemBase {
    * @return string
    *   The name of the main display property.
    */
-  public static function mainDisplayPropertyName() {
+  public static function mainDisplayPropertyName(): string {
     // The property to use in the entity title/url.
     return 'dbxref_accession';
   }
@@ -90,8 +90,11 @@ class ChadoDbxrefTypeDefault extends ChadoFieldItemBase {
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   The default field settings.
    */
-  public static function defaultFieldSettings() {
+  public static function defaultFieldSettings(): array {
     $field_settings = parent::defaultFieldSettings();
     // CV Term is 'Database Cross Reference'.
     $field_settings['termIdSpace'] = 'SBO';
