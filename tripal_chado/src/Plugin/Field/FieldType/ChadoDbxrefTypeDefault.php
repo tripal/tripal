@@ -53,9 +53,6 @@ class ChadoDbxrefTypeDefault extends ChadoFieldItemBase {
 
   /**
    * {@inheritdoc}
-   *
-   * @return string|null
-   *   The name of the main property, or NULL if none exists.
    */
   public static function mainPropertyName(): ?string {
     // The property that indicates if this field is empty.
@@ -64,9 +61,6 @@ class ChadoDbxrefTypeDefault extends ChadoFieldItemBase {
 
   /**
    * {@inheritdoc}
-   *
-   * @return string
-   *   The name of the main display property.
    */
   public static function mainDisplayPropertyName(): string {
     // The property to use in the entity title/url.
@@ -75,9 +69,6 @@ class ChadoDbxrefTypeDefault extends ChadoFieldItemBase {
 
   /**
    * {@inheritdoc}
-   *
-   * @return array
-   *   The default field storage settings.
    */
   public static function defaultStorageSettings(): array {
     $storage_settings = parent::defaultStorageSettings();
@@ -90,9 +81,6 @@ class ChadoDbxrefTypeDefault extends ChadoFieldItemBase {
 
   /**
    * {@inheritdoc}
-   *
-   * @return array
-   *   The default field settings.
    */
   public static function defaultFieldSettings(): array {
     $field_settings = parent::defaultFieldSettings();
@@ -104,9 +92,6 @@ class ChadoDbxrefTypeDefault extends ChadoFieldItemBase {
 
   /**
    * {@inheritdoc}
-   *
-   * @return array
-   *   An array of sample field values.
    */
   public static function generateSampleValue(FieldDefinitionInterface $field_definition): array {
     $value = [];
