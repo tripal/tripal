@@ -19,7 +19,7 @@ class TripalImporterForm implements FormInterface {
   /**
    * {@inheritdoc}
    */
-  public function getFormID() {
+  public function getFormID(): string {
     return 'tripal_admin_form_tripalimporter';
   }
 
