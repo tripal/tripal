@@ -4,8 +4,8 @@ namespace Drupal\tripal\Form;
 
 use Drupal\Core\Form\ConfirmFormBase;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Url;
-
 
 class DeletePubSearchQueryForm extends ConfirmFormBase {
 
@@ -53,7 +53,7 @@ class DeletePubSearchQueryForm extends ConfirmFormBase {
   /**
    * {@inheritdoc}
    */
-  public function getQuestion() {
+  public function getQuestion(): TranslatableMarkup {
     return $this->t(
       'Are you sure you want to delete the publication importer %name?',
       ['%name' => $this->pub_library_query_name]
@@ -63,21 +63,21 @@ class DeletePubSearchQueryForm extends ConfirmFormBase {
   /**
    * {@inheritdoc}
    */
-  public function getDescription() {
+  public function getDescription(): TranslatableMarkup {
     return $this->t('You are deleting a publication importer specification. This action cannot be undone.');
   }
 
   /**
    * {@inheritdoc}
    */
-  public function getCancelUrl() {
+  public function getCancelUrl(): Url {
     return new Url('tripal.data_loaders.publication_loaders.manage_publication_search_queries');
   }
 
   /**
    * {@inheritdoc}
    */
-  public function getConfirmText() {
+  public function getConfirmText(): TranslatableMarkup {
     return $this->t('Delete');
   }
 
