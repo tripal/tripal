@@ -3,6 +3,7 @@
 namespace Drupal\tripal\Form;
 
 use Drupal\Core\Entity\ContentEntityForm;
+use Drupal\Core\Entity\ContentEntityInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Messenger\MessengerTrait;
 use Drupal\Component\Serialization\Json;
@@ -196,7 +197,7 @@ class TripalEntityForm extends ContentEntityForm {
   /**
    * {@inheritdoc}
    */
-  public function validateForm(array &$form, FormStateInterface $form_state) {
+  public function validateForm(array &$form, FormStateInterface $form_state): ContentEntityInterface {
 
     // Ensure that the URL alias provided is valid.
     // Drupals Drupal\Core\Render\Element\Url::validateUrl() does a fair amount
@@ -210,7 +211,7 @@ class TripalEntityForm extends ContentEntityForm {
       }
     }
 
-    parent::validateForm($form, $form_state);
+    return parent::validateForm($form, $form_state);
   }
 
   /**
@@ -341,7 +342,7 @@ class TripalEntityForm extends ContentEntityForm {
    * {@inheritDoc}
    * @see \Drupal\Core\Entity\EntityForm::actions()
    */
-  protected function actions(array $form, FormStateInterface $form_state) {
+  protected function actions(array $form, FormStateInterface $form_state): array {
     $actions = parent::actions($form, $form_state);
     if (!$this->entity->isNew() && $this->entity->hasLinkTemplate('unpublish-form')) {
       $route_info = $this->entity->toUrl('canonical');
