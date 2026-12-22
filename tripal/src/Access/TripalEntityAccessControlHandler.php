@@ -28,7 +28,7 @@ class TripalEntityAccessControlHandler extends EntityAccessControlHandler {
    * should implement one of the following hooks which take priority:
    * hook_entity_access() or hook_ENTITY_TYPE_access().
    */
-  protected function checkAccess(EntityInterface $entity, $operation, AccountInterface $account) {
+  protected function checkAccess(EntityInterface $entity, $operation, AccountInterface $account): AccessResultInterface {
     $cacheability = new CacheableMetadata();
 
     // Ensure that the Tripal Content Admin permission bypasses
@@ -138,7 +138,7 @@ class TripalEntityAccessControlHandler extends EntityAccessControlHandler {
    * should implement one of the following hooks which take priority:
    * hook_entity_create_access() or hook_ENTITY_TYPE_create_access().
    */
-  protected function checkCreateAccess(AccountInterface $account, array $context, $entity_bundle = NULL) {
+  protected function checkCreateAccess(AccountInterface $account, array $context, $entity_bundle = NULL): AccessResultInterface {
 
     $reject_anonymous = self::denyAnonymousUserAccess(
       $account,
