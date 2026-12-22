@@ -2,10 +2,11 @@
 
 namespace Drupal\tripal\Plugin\views\field;
 
+use Drupal\Component\Render\MarkupInterface;
+use Drupal\Core\Form\FormStateInterface;
 use Drupal\views\Attribute\ViewsField;
 use Drupal\views\Plugin\views\field\FieldPluginBase;
 use Drupal\views\ResultRow;
-use Drupal\Core\Form\FormStateInterface;
 
 /**
  * Views field plugin to display 'criteria'.
@@ -58,7 +59,7 @@ class Criteria extends FieldPluginBase {
   /**
    * {@inheritdoc}
    */
-  public function render(ResultRow $values) {
+  public function render(ResultRow $values): string|MarkupInterface {
     // Since our primary column is weight, we can get its value without
     // supplying the 2nd argument into the ::getValue() method.
     $value = $this->getValue($values);
