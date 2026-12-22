@@ -13,7 +13,7 @@ abstract class ChadoFormatterBase extends TripalFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public function settingsForm(array $form, FormStateInterface $form_state) {
+  public function settingsForm(array $form, FormStateInterface $form_state): array {
     $form = parent::settingsForm($form, $form_state);
     $plugin_definition = $this->getPluginDefinition();
 
@@ -39,7 +39,7 @@ abstract class ChadoFormatterBase extends TripalFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public function settingsSummary() {
+  public function settingsSummary(): array {
     $summary = parent::settingsSummary();
     // If a settings form was specified in the annotation, provide the label for the settings cog.
     $plugin_definition = $this->getPluginDefinition();

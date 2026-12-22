@@ -27,7 +27,7 @@ class ChadoSequenceCoordinatesFormatterTable extends ChadoFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public function viewElements(FieldItemListInterface $items, $langcode) {
+  public function viewElements(FieldItemListInterface $items, $langcode): array {
     $elements = [];
 
     foreach ($this::$default_settings as $key => $value) {

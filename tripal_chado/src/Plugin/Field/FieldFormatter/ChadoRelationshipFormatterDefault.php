@@ -32,7 +32,7 @@ class ChadoRelationshipFormatterDefault extends ChadoFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultSettings() {
+  public static function defaultSettings(): array {
     $settings = parent::defaultSettings();
     $settings['token_string'] = 'The [subject_bundle] <strong>[subject_name]</strong> [type_name] [object_bundle] <strong>[object_name]</strong>';
     return $settings;
@@ -41,7 +41,7 @@ class ChadoRelationshipFormatterDefault extends ChadoFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public function viewElements(FieldItemListInterface $items, $langcode) {
+  public function viewElements(FieldItemListInterface $items, $langcode): array {
     $elements = [];
     $list = [];
     $token_string = $this->getSetting('token_string');

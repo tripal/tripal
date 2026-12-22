@@ -24,7 +24,7 @@ class DefaultTripalBooleanTypeFormatter extends TripalFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultSettings() {
+  public static function defaultSettings(): array {
     $settings = parent::defaultSettings();
     $settings['true_string'] = t('True');
     $settings['false_string'] = t('False');
@@ -35,7 +35,7 @@ class DefaultTripalBooleanTypeFormatter extends TripalFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public function viewElements(FieldItemListInterface $items, $langcode) {
+  public function viewElements(FieldItemListInterface $items, $langcode): array {
     $true_string = $this->getSetting('true_string');
     $false_string = $this->getSetting('false_string');
     $hide_condition = $this->getSetting('hide_condition') ?? '';
@@ -58,7 +58,7 @@ class DefaultTripalBooleanTypeFormatter extends TripalFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public function settingsForm(array $form, FormStateInterface $form_state) {
+  public function settingsForm(array $form, FormStateInterface $form_state): array {
     $form = parent::settingsForm($form, $form_state);
 
     $form['true_string'] = [
@@ -96,7 +96,7 @@ class DefaultTripalBooleanTypeFormatter extends TripalFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public function settingsSummary() {
+  public function settingsSummary(): array {
     $summary = parent::settingsSummary();
     $summary[] = $this->t('Set display format');
     return $summary;
