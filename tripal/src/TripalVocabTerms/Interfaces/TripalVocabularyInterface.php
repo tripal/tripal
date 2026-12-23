@@ -99,12 +99,9 @@ interface TripalVocabularyInterface extends TripalCollectionPluginInterface {
    *   The name of the vocabulary.
    *
    * @return bool
-   *   True on success or false otherwise.
-   *
-   * @return bool
    *   True if the value was set or false otherwise.
    */
-  public function setLabel($label);
+  public function setLabel($label): bool;
 
 
   /**
@@ -117,6 +114,6 @@ interface TripalVocabularyInterface extends TripalCollectionPluginInterface {
    * @return string $label
    *   The name of the vocabulary.
    */
-  public function getLabel();
+  public function getLabel(): ?string;
 
 }
