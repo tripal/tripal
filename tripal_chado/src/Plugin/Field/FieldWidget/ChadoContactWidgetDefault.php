@@ -153,7 +153,7 @@ class ChadoContactWidgetDefault extends ChadoWidgetBase {
   /**
    * {@inheritdoc}
    */
-  public function settingsForm(array $form, FormStateInterface $form_state) {
+  public function settingsForm(array $form, FormStateInterface $form_state): array {
     return $this->selectSettingsForm($form, $form_state) + parent::settingsForm($form, $form_state);
   }
 

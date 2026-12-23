@@ -150,7 +150,7 @@ class ChadoPropertyWidgetDefault extends ChadoWidgetBase {
   /**
    * {@inheritdoc}
    */
-  public function settingsForm(array $form, FormStateInterface $form_state) {
+  public function settingsForm(array $form, FormStateInterface $form_state): array {
 
     // Get all the filter formats available for the current site.
     $options = [];

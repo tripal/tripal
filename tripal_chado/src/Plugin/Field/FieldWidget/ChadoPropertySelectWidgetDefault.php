@@ -135,7 +135,7 @@ class ChadoPropertySelectWidgetDefault extends ChadoWidgetBase {
   /**
    * {@inheritdoc}
    */
-  public function settingsForm(array $form, FormStateInterface $form_state) {
+  public function settingsForm(array $form, FormStateInterface $form_state): array {
     $element['options'] = [
       '#type' => 'textarea',
       '#title' => $this->t('Widget Options'),
