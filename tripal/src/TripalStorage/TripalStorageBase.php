@@ -124,7 +124,7 @@ abstract class TripalStorageBase extends PluginBase implements TripalStorageInte
    *
    * @{inheritdoc}
    */
-  public function addFieldDefinition(string $field_name, object $field_definition) {
+  public function addFieldDefinition(string $field_name, object $field_definition): bool {
 
     if (!array_key_exists($field_name, $this->field_definitions)) {
       $this->field_definitions[$field_name] = [];

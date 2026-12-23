@@ -108,8 +108,8 @@ class ChadoStorage extends TripalStorageBase implements TripalStorageInterface {
    *
    * @{inheritdoc}
    */
-  public function addFieldDefinition(string $field_name, object $field_definition) {
-    parent::addFieldDefinition($field_name, $field_definition);
+  public function addFieldDefinition(string $field_name, object $field_definition): bool {
+    $result = parent::addFieldDefinition($field_name, $field_definition);
 
     // Now check if the field debugger should be enabled for this
     // particular field.
@@ -121,6 +121,7 @@ class ChadoStorage extends TripalStorageBase implements TripalStorageInterface {
         ['drupal_set_message' => TRUE, 'logger' => FALSE]
       );
     }
+    return $result;
   }
 
   /**

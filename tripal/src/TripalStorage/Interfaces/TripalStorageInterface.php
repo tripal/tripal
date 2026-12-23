@@ -71,7 +71,7 @@ interface TripalStorageInterface extends PluginInspectionInterface {
    * @return bool
    *   Returns true if no errors were encountered and false otherwise.
    */
-  public function addFieldDefinition(string $field_name, object $field_definition);
+  public function addFieldDefinition(string $field_name, object $field_definition): bool;
 
   /**
    * Retrieves the stored field definition of a given field.
