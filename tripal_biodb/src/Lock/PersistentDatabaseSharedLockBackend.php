@@ -342,7 +342,7 @@ class PersistentDatabaseSharedLockBackend extends PersistentDatabaseLockBackend 
   /**
    * {@inheritdoc}
    */
-  public function lockMayBeAvailable($name) {
+  public function lockMayBeAvailable($name): bool {
     $available = parent::lockMayBeAvailable($name);
 
     // Try cleaning shared locks.
