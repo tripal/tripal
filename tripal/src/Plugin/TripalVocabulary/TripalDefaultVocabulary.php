@@ -69,7 +69,7 @@ class TripalDefaultVocabulary extends TripalVocabularyBase {
   /**
    * {@inheritDoc}
    */
-  public function getLabel() {
+  public function getLabel(): ?string {
     $cv = $this->loadVocab();
     return $cv['label'];
   }
@@ -189,7 +189,7 @@ class TripalDefaultVocabulary extends TripalVocabularyBase {
   /**
    * {@inheritDoc}
    */
-  public function setLabel($label) {
+  public function setLabel($label): bool {
     // Don't set a value for a vocabulary that isn't valid.
     if (!$this->is_valid) {
       return FALSE;
