@@ -60,7 +60,7 @@ class TripalDefaultVocabulary extends TripalVocabularyBase {
   /**
    * {@inheritDoc}
    */
-  public function getIdSpaceNames() {
+  public function getIdSpaceNames(): array {
     $cv = $this->loadVocab();
     $idspaces = unserialize($cv['idspaces']);
     return $idspaces;

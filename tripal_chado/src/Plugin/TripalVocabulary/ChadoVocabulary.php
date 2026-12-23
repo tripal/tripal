@@ -206,7 +206,7 @@ class ChadoVocabulary extends TripalVocabularyBase implements ContainerFactoryPl
   /**
    * {@inheritdoc}
    */
-  public function getIdSpaceNames(){
+  public function getIdSpaceNames(): array {
     return $this->getIdSpacesCache();
   }
 

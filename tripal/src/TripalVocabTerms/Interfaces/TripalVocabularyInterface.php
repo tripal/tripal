@@ -15,7 +15,7 @@ interface TripalVocabularyInterface extends TripalCollectionPluginInterface {
    * @return array
    *   An array of id space collection name strings.
    */
-  public function getIdSpaceNames();
+  public function getIdSpaceNames(): array;
 
   /**
    * Adds the id space with the given collection name to this vocabulary. The
