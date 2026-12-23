@@ -106,7 +106,7 @@ class ChadoStockcollectionDbWidgetDefault extends ChadoWidgetBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultSettings() {
+  public static function defaultSettings(): array {
     $default_settings = self::defaultSelectSettings();
     $default_settings['match_limit'] = 20;
     $default_settings['widget_select_limit'] = 20;
@@ -123,7 +123,7 @@ class ChadoStockcollectionDbWidgetDefault extends ChadoWidgetBase {
   /**
    * {@inheritdoc}
    */
-  public function settingsSummary() {
+  public function settingsSummary(): array {
     return $this->selectSettingsSummary() + parent::settingsSummary();
   }
 

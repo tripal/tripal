@@ -126,7 +126,7 @@ class ChadoPropertySelectWidgetDefault extends ChadoWidgetBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultSettings() {
+  public static function defaultSettings(): array {
     return [
       'options' => '',
     ] + parent::defaultSettings();
@@ -150,7 +150,7 @@ class ChadoPropertySelectWidgetDefault extends ChadoWidgetBase {
   /**
    * {@inheritdoc}
    */
-  public function settingsSummary() {
+  public function settingsSummary(): array {
     $summary = [];
 
     $raw_options = $this->getSetting('options');

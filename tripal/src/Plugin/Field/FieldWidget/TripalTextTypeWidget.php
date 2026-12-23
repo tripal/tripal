@@ -73,7 +73,7 @@ class TripalTextTypeWidget extends TripalWidgetBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultSettings() {
+  public static function defaultSettings(): array {
     return [
       'filter_format' => 'basic_html',
       'num_rows' => 5,
@@ -121,7 +121,7 @@ class TripalTextTypeWidget extends TripalWidgetBase {
   /**
    * {@inheritdoc}
    */
-  public function settingsSummary() {
+  public function settingsSummary(): array {
     $summary = [];
 
     $format = $this->getSetting('filter_format');

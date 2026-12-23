@@ -146,7 +146,7 @@ class ChadoContactWidgetDefault extends ChadoWidgetBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultSettings() {
+  public static function defaultSettings(): array {
     return self::defaultSelectSettings() + parent::defaultSettings();
   }
 
@@ -160,7 +160,7 @@ class ChadoContactWidgetDefault extends ChadoWidgetBase {
   /**
    * {@inheritdoc}
    */
-  public function settingsSummary() {
+  public function settingsSummary(): array {
     return $this->selectSettingsSummary() + parent::settingsSummary();
   }
 }
