@@ -60,7 +60,7 @@ class DrupalSqlStorage extends TripalStorageBase implements TripalStorageInterfa
   /**
    * {@inheritDoc}
    */
-  public function findValues($values) {
+  public function findValues($values): array {
     /** @todo implement this function properly **/
     return $values;
   }

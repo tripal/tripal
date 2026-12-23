@@ -418,7 +418,7 @@ class ChadoStorage extends TripalStorageBase implements TripalStorageInterface {
    *     basis, key is table name. If present, these override global_max_delta.
    *   - inhibit = Publish no records if the number exceeds max_delta.
    */
-  public function findValues($values, array $main_property_names = [], array $record_ids = [], array $options = []) {
+  public function findValues($values, array $main_property_names = [], array $record_ids = [], array $options = []): array {
 
     // Setup field debugging.
     $this->field_debugger->printHeader('Find');

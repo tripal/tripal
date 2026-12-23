@@ -222,7 +222,7 @@ interface TripalStorageInterface extends PluginInspectionInterface {
    *   same format as the $values argument but with all value objects set
    *   where values were found.
    */
-  public function findValues($values);
+  public function findValues($values): array;
 
   /**
    * Performs validation checks on values.
