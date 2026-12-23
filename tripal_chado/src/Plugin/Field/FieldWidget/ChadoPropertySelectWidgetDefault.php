@@ -108,7 +108,7 @@ class ChadoPropertySelectWidgetDefault extends ChadoWidgetBase {
   /**
    * {@inheritDoc}
    */
-  public function massageFormValues(array $values, array $form, FormStateInterface $form_state) {
+  public function massageFormValues(array $values, array $form, FormStateInterface $form_state): array {
 
     // Look up the rank term
     $storage = \Drupal::entityTypeManager()->getStorage('chado_term_mapping');

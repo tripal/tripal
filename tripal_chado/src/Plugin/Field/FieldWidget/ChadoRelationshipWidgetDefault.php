@@ -217,7 +217,7 @@ class ChadoRelationshipWidgetDefault extends ChadoWidgetBase {
   /**
    * {@inheritDoc}
    */
-  public function massageFormValues(array $values, array $form, FormStateInterface $form_state) {
+  public function massageFormValues(array $values, array $form, FormStateInterface $form_state): array {
     $linker_key = 'linker_id';
     $first_delta = array_key_first($values);
     $field_name = $values[$first_delta]['field_name'];

@@ -96,7 +96,7 @@ class ChadoFeatureMapWidgetDefault extends ChadoWidgetBase {
   /**
    * {@inheritDoc}
    */
-  public function massageFormValues(array $values, array $form, FormStateInterface $form_state) {
+  public function massageFormValues(array $values, array $form, FormStateInterface $form_state): array {
     $values = $this->genericSelectMassageFormValues('featuremap_id', $values);
     return $this->massageLinkingFormValues('featuremap_id', $values, $form_state);
   }

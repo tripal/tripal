@@ -92,7 +92,7 @@ class TripalDatetimeTypeWidget extends TripalWidgetBase {
   /**
    * {@inheritdoc}
    */
-  public function massageFormValues(array $values, array $form, FormStateInterface $form_state) {
+  public function massageFormValues(array $values, array $form, FormStateInterface $form_state): array {
     foreach ($values as $delta => $value) {
       $raw = trim($value['value'] ?? '');
       if ($raw === '') {

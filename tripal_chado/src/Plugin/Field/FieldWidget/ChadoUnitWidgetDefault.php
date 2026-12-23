@@ -97,7 +97,7 @@ class ChadoUnitWidgetDefault extends ChadoWidgetBase {
   /**
    * {@inheritDoc}
    */
-  public function massageFormValues(array $values, array $form, FormStateInterface $form_state) {
+  public function massageFormValues(array $values, array $form, FormStateInterface $form_state): array {
     // Remove any empty values that don't have a unit type
      foreach ($values as $delta => $item) {
        if ($item['unittype_id'] == '') {

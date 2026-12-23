@@ -162,7 +162,7 @@ class ChadoDbxrefWidgetDefault extends ChadoWidgetBase {
   /**
    * {@inheritDoc}
    */
-  public function massageFormValues(array $values, array $form, FormStateInterface $form_state) {
+  public function massageFormValues(array $values, array $form, FormStateInterface $form_state): array {
 
     // If the accession does not exist in the DB, then create it.
     foreach ($values as $val_key => $value) {

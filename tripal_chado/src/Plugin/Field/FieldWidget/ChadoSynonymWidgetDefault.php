@@ -149,7 +149,7 @@ class ChadoSynonymWidgetDefault extends ChadoWidgetBase {
   /**
    * {@inheritDoc}
    */
-  public function massageFormValues(array $values, array $form, FormStateInterface $form_state) {
+  public function massageFormValues(array $values, array $form, FormStateInterface $form_state): array {
     $chado = \Drupal::service('tripal_chado.database');
 
     // Remove any empty values that don't have a name

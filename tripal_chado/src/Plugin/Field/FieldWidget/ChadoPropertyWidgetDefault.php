@@ -113,7 +113,7 @@ class ChadoPropertyWidgetDefault extends ChadoWidgetBase {
   /**
    * {@inheritDoc}
    */
-  public function massageFormValues(array $values, array $form, FormStateInterface $form_state) {
+  public function massageFormValues(array $values, array $form, FormStateInterface $form_state): array {
 
     // The text_format element returns an item consisting of both a value and a
     // format. We only want to keep the format.

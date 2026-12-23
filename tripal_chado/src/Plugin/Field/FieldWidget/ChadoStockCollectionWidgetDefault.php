@@ -96,7 +96,7 @@ class ChadoStockCollectionWidgetDefault extends ChadoWidgetBase {
   /**
    * {@inheritDoc}
    */
-  public function massageFormValues(array $values, array $form, FormStateInterface $form_state) {
+  public function massageFormValues(array $values, array $form, FormStateInterface $form_state): array {
     $values = $this->genericSelectMassageFormValues('stockcollection_id', $values);
     return $this->massageLinkingFormValues('stockcollection_id', $values, $form_state);
   }

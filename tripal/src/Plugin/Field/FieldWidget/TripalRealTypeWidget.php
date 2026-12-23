@@ -65,7 +65,7 @@ class TripalRealTypeWidget extends TripalWidgetBase {
   /**
    * {@inheritDoc}
    */
-  public function massageFormValues(array $values, array $form, FormStateInterface $form_state) {
+  public function massageFormValues(array $values, array $form, FormStateInterface $form_state): array {
 
     // Handle any empty values. We can't pass an empty string when a
     // real number is expected.
