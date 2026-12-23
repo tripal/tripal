@@ -274,6 +274,10 @@ class ChadoDrushCommandsTest extends ChadoTestKernelBase {
    */
   public function testTripalChadoCommands() {
 
+    if (version_compare(\Drupal::VERSION, 12.0) > 0) {
+      $this->markTestSkipped('Drush tests only apply to Drupal 11.x');
+    }
+
     // Case: tripal-chado:setup-tests alias trp-prep-tests.
     $this->drush_command->setuptests();
     $this->assertStringContainsString('There is no longer any need to prepare the chado test environment', $this->getLogOutput(),

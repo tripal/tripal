@@ -97,6 +97,10 @@ class ChadoCheckTermsAgainstYamlTest extends ChadoTestKernelBase {
    */
   public function testCheckTermsDrushCommand() {
 
+    if (version_compare(\Drupal::VERSION, 12.0) > 0) {
+      $this->markTestSkipped('Drush tests only apply to Drupal 11.x');
+    }
+
     $buddy_manager = \Drupal::service('tripal_chado.chado_buddy');
     $dbxref_buddy = $buddy_manager->createInstance('chado_dbxref_buddy', []);
     $cvterm_buddy = $buddy_manager->createInstance('chado_cvterm_buddy', []);

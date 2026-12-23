@@ -129,6 +129,10 @@ class TripalDrushCommandsTest extends TripalTestKernelBase {
    */
   public function testTripalCommands() {
 
+    if (version_compare(\Drupal::VERSION, 12.0) > 0) {
+      $this->markTestSkipped('Drush tests only apply to Drupal 11.x');
+    }
+
     // Case: tripal:version
     // This is the simplest drush commmand, just outputs version.
     $expected_version = tripal_version() . "\n";
