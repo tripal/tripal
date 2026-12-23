@@ -18,7 +18,7 @@ abstract class ChadoTaskBase extends BioTaskBase {
   /**
    * {@inheritdoc}
    */
-  public function getTripalDbxClass($class) {
+  public function getTripalDbxClass($class): string {
     static $classes = [
       'Connection' => ChadoConnection::class,
     ];
