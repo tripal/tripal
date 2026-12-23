@@ -99,7 +99,7 @@ interface TripalStorageInterface extends PluginInspectionInterface {
    * @return array
    *   Array of \Drupal\tripal\Base\StoragePropertyTypeBase objects.
    */
-  public function getStoredTypes();
+  public function getStoredTypes(): array;
 
   /**
    * Returns a list of property types that should not be stored in Drupal.
@@ -113,7 +113,7 @@ interface TripalStorageInterface extends PluginInspectionInterface {
    * @return array
    *   Array of \Drupal\tripal\Base\StoragePropertyTypeBase objects.
    */
-  public function getNonStoredTypes();
+  public function getNonStoredTypes(): array;
 
   /**
    * Returns a list of property values for stored types.

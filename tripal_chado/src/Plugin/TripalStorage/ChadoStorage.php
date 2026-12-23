@@ -128,7 +128,7 @@ class ChadoStorage extends TripalStorageBase implements TripalStorageInterface {
    *
    * @see \Drupal\tripal\TripalStorage\Interfaces\TripalStorageInterface::getStoredTypes()
    */
-  public function getStoredTypes() {
+  public function getStoredTypes(): array {
     return $this->getStoredTypesFilter(TRUE);
   }
 
@@ -137,7 +137,7 @@ class ChadoStorage extends TripalStorageBase implements TripalStorageInterface {
    *
    * @see \Drupal\tripal\TripalStorage\Interfaces\TripalStorageInterface::getNonStoredTypes()
    */
-  public function getNonStoredTypes() {
+  public function getNonStoredTypes(): array {
     return $this->getStoredTypesFilter(FALSE);
   }
 

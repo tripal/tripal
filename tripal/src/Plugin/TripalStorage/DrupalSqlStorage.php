@@ -96,7 +96,7 @@ class DrupalSqlStorage extends TripalStorageBase implements TripalStorageInterfa
   /**
    * {@inheritDoc}
    */
-  public function getStoredTypes() {
+  public function getStoredTypes(): array {
 
     // All types are stored for this storage backend.
     // Thus we can return all of them!
@@ -106,7 +106,7 @@ class DrupalSqlStorage extends TripalStorageBase implements TripalStorageInterfa
   /**
    * {@inheritDoc}
    */
-  public function getNonStoredTypes() {
+  public function getNonStoredTypes(): array {
 
     // All types are stored for this storage backend.
     // Thus this function returns nothing.
