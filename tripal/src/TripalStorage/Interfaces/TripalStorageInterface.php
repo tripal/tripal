@@ -284,7 +284,7 @@ interface TripalStorageInterface extends PluginInspectionInterface {
    *   A new form array definition containing the form elements to add
    *   to the publish form.
    */
-  public function publishForm($form, FormStateInterface &$form_state);
+  public function publishForm($form, FormStateInterface &$form_state): array;
 
   /**
    * Handles validation of the publish form elements.

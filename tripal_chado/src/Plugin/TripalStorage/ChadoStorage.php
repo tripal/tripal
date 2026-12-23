@@ -1428,7 +1428,7 @@ class ChadoStorage extends TripalStorageBase implements TripalStorageInterface {
    *
    * @see \Drupal\tripal\TripalStorage\Interfaces\TripalStorageInterface::publishForm()
    */
-  public function publishForm($form, FormStateInterface &$form_state) {
+  public function publishForm($form, FormStateInterface &$form_state): array {
 
     $chado_schemas = [];
     $chado = \Drupal::service('tripal_chado.database');

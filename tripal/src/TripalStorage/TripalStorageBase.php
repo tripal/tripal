@@ -386,7 +386,7 @@ abstract class TripalStorageBase extends PluginBase implements TripalStorageInte
    *
    * @see \Drupal\tripal\TripalStorage\Interfaces\TripalStorageInterface::publishForm()
    */
-  public function publishForm($form, FormStateInterface &$form_state) {
+  public function publishForm($form, FormStateInterface &$form_state): array {
     return [];
   }
 
