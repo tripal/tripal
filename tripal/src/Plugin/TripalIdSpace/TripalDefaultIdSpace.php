@@ -389,7 +389,7 @@ class TripalDefaultIdSpace extends TripalIdSpaceBase {
   /**
    * {@inheritDoc}
    */
-  public function getDefaultVocabulary(): string {
+  public function getDefaultVocabulary(): ?string {
     $db = $this->loadIdSpace();
     return $db['default_vocab'];
   }

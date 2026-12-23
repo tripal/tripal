@@ -521,7 +521,7 @@ class ChadoIdSpace extends TripalIdSpaceBase implements ContainerFactoryPluginIn
   /**
    * {@inheritdoc}
    */
-  public function getDefaultVocabulary(): string {
+  public function getDefaultVocabulary(): ?string {
     return $this->getDefaultVocabCache();
   }
 
@@ -1051,9 +1051,9 @@ class ChadoIdSpace extends TripalIdSpaceBase implements ContainerFactoryPluginIn
    * Retrieves from the Drupal cache the default vocabulary for this space.
    *
    * @return string
-   *   The deffault vocabulary name.
+   *   The default vocabulary name.
    */
-  protected function getDefaultVocabCache() {
+  protected function getDefaultVocabCache(): string {
     $cid = 'chado_id_space_' . $this->getName() . '_default_vocab';
     $default_vocab = '';
     if ($cache = \Drupal::cache()->get($cid)) {

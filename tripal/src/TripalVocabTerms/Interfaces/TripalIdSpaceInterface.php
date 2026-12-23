@@ -113,10 +113,10 @@ interface TripalIdSpaceInterface extends TripalCollectionPluginInterface {
    * Returns this id space's default vocabulary name or NULL if no default has
    * been set.
    *
-   * @return string
+   * @return string|null
    *   The vocabulary name.
    */
-  public function getDefaultVocabulary(): string;
+  public function getDefaultVocabulary(): ?string;
 
   /**
    * Saves a term to its ID space data store.
