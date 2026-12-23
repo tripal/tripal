@@ -267,9 +267,11 @@ class TripalDefaultVocabulary extends TripalVocabularyBase {
   /**
    * {@inheritDoc}
    */
-  public function removeIdSpace($idSpace) {
+  public function removeIdSpace($idSpace): bool {
     $idspaces = $this->getIdSpaceNames();
+    $found = FALSE;
     if (in_array($idSpace, $idspaces)) {
+      $found = TRUE;
       $idspaces = array_diff($idspaces, [$idSpace]);
       $conn = \Drupal::service('database');
       $update = $conn->update('tripal_terms_vocabs');
@@ -277,6 +279,7 @@ class TripalDefaultVocabulary extends TripalVocabularyBase {
       $update = $update->condition('name', $this->getName(), '=');
       $update->execute();
     }
+    return $found;
   }
 
 }

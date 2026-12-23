@@ -38,7 +38,7 @@ interface TripalVocabularyInterface extends TripalCollectionPluginInterface {
    * @return bool
    *   True on success or false otherwise.
    */
-  public function removeIdSpace($idspace);
+  public function removeIdSpace($idspace): bool;
 
   /**
    * Returns the terms in this vocabulary whose names match the given name.

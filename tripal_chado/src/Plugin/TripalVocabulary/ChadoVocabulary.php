@@ -284,16 +284,16 @@ class ChadoVocabulary extends TripalVocabularyBase implements ContainerFactoryPl
   /**
    * {@inheritdoc}
    */
-  public function removeIdSpace($idSpace){
+  public function removeIdSpace($idSpace): bool {
     $id_spaces = $this->getIdSpacesCache();
     $new_ids = [];
-    $found = False;
+    $found = FALSE;
     foreach ($id_spaces as $name) {
       if ($name != $idSpace) {
         $new_ids[] = $name;
       }
       else {
-        $found = True;
+        $found = TRUE;
       }
     }
     $this->setIdSpacesCache($new_ids);
