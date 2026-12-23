@@ -40,7 +40,6 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * @covers ::getExtraSchemas
  * @covers ::prefixTables
  * @covers ::setExtraSchema
- * @covers ::prefixTables
  * @covers ::clearExtraSchemas
  * @covers ::tablePrefix
  * @covers ::__toString
@@ -61,7 +60,6 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 #[CoversMethod(TripalDbxConnection::class, 'getExtraSchemas')]
 #[CoversMethod(TripalDbxConnection::class, 'prefixTables')]
 #[CoversMethod(TripalDbxConnection::class, 'setExtraSchema')]
-#[CoversMethod(TripalDbxConnection::class, 'prefixTables')]
 #[CoversMethod(TripalDbxConnection::class, 'clearExtraSchemas')]
 #[CoversMethod(TripalDbxConnection::class, 'tablePrefix')]
 #[CoversMethod(TripalDbxConnection::class, '__toString')]
