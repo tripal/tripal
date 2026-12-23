@@ -56,6 +56,10 @@ class ChadoCheckTermsAgainstYamlTest extends ChadoTestKernelBase {
    * {@inheritdoc}
    */
   protected function setUp(): void {
+    if (version_compare(\Drupal::VERSION, 12.0) > 0) {
+      $this->markTestSkipped('Legacy drush tests only apply to Drupal 11.x');
+    }
+
     parent::setUp();
 
     // Create a new test schema for us to use.
@@ -96,10 +100,6 @@ class ChadoCheckTermsAgainstYamlTest extends ChadoTestKernelBase {
    * Tests the drush command directly.
    */
   public function testCheckTermsDrushCommand() {
-
-    if (version_compare(\Drupal::VERSION, 12.0) > 0) {
-      $this->markTestSkipped('Drush tests only apply to Drupal 11.x');
-    }
 
     $buddy_manager = \Drupal::service('tripal_chado.chado_buddy');
     $dbxref_buddy = $buddy_manager->createInstance('chado_dbxref_buddy', []);

@@ -60,6 +60,10 @@ class TripalDrushCommandsTest extends TripalTestKernelBase {
    * {@inheritdoc}
    */
   protected function setUp(): void {
+    if (version_compare(\Drupal::VERSION, 12.0) > 0) {
+      $this->markTestSkipped('Legacy drush tests only apply to Drupal 11.x');
+    }
+
     parent::setUp();
 
     // Install items required for these tests.
@@ -128,10 +132,6 @@ class TripalDrushCommandsTest extends TripalTestKernelBase {
    * Test all of the Tripal drush commands.
    */
   public function testTripalCommands() {
-
-    if (version_compare(\Drupal::VERSION, 12.0) > 0) {
-      $this->markTestSkipped('Drush tests only apply to Drupal 11.x');
-    }
 
     // Case: tripal:version
     // This is the simplest drush commmand, just outputs version.
