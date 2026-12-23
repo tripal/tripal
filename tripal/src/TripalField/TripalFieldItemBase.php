@@ -421,7 +421,7 @@ public static function mainDisplayPropertyName(): string {
    */
   public static function propertyDefinitions(FieldStorageDefinitionInterface $field_definition): array {
     $properties = [];
-    $prop_types = get_called_class()::tripalTypes($field_definition) ?? self::placeholderProperties($field_definition);
+    $prop_types = get_called_class()::tripalTypes($field_definition) ?: self::placeholderProperties($field_definition);
     foreach ($prop_types as $type) {
       if ($type instanceof IntStoragePropertyType) {
         $properties[$type->getKey()] = DataDefinition::create("integer");
@@ -462,7 +462,7 @@ public static function mainDisplayPropertyName(): string {
    */
   public static function schema(FieldStorageDefinitionInterface $field_definition): array {
     $schema = [];
-    $prop_types = get_called_class()::tripalTypes($field_definition) ?? self::placeholderProperties($field_definition);
+    $prop_types = get_called_class()::tripalTypes($field_definition) ?: self::placeholderProperties($field_definition);
     foreach ($prop_types as $type) {
       if ($type instanceof IntStoragePropertyType) {
         $column = [
