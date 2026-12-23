@@ -233,7 +233,7 @@ interface TripalStorageInterface extends PluginInspectionInterface {
    * @return array
    *   An array of \Symfony\Component\Validator\ConstraintViolation objects.
    */
-  public function validateValues($values);
+  public function validateValues($values): array;
 
   /**
    * Marks which properties should be stored in the Drupal field tables.

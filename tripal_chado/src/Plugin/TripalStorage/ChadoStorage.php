@@ -1405,7 +1405,7 @@ class ChadoStorage extends TripalStorageBase implements TripalStorageInterface {
   /**
    * {@inheritDoc}
    */
-  public function validateValues($values) {
+  public function validateValues($values): array {
 
     $this->field_debugger->printHeader('Validate');
     $this->field_debugger->summarizeChadoStorage($this, 'At the beginning of ChadoStorage::validateValues');

@@ -86,7 +86,7 @@ class DrupalSqlStorage extends TripalStorageBase implements TripalStorageInterfa
   /**
    * {@inheritDoc}
    */
-  public function validateValues($values) {
+  public function validateValues($values): array {
     // No need to do anything here.  This is handled by the
     // default SQL storage provided by Drupal.
     $violations = [];
