@@ -54,7 +54,7 @@ interface TripalVocabularyInterface extends TripalCollectionPluginInterface {
    * @return array
    *   Array of matching Drupal\tripal\TripalVocabTerms\TripalTerm instances.
    */
-  public function getTerms($name,$exact = True);
+  public function getTerms($name, $exact = TRUE): array;
 
   /**
    * Returns the URL of this vocabulary.

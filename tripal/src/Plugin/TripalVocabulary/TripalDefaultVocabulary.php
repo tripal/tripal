@@ -128,8 +128,9 @@ class TripalDefaultVocabulary extends TripalVocabularyBase {
   /**
    * {@inheritdoc}
    */
-  public function getTerms($name, $exact = TRUE) {
+  public function getTerms($name, $exact = TRUE): array {
     $this->messageLogger->warning('The TripalDefaultVocabulary::getTerms() function is currently not implemented');
+    return [];
   }
 
   /**

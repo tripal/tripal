@@ -303,8 +303,9 @@ class ChadoVocabulary extends TripalVocabularyBase implements ContainerFactoryPl
   /**
    * {@inheritdoc}
    */
-  public function getTerms($name, $exact = True){
+  public function getTerms($name, $exact = TRUE): array {
     $this->messageLogger->warning('The ChadoVocabulary::getTerms() function is currently not implemented');
+    return [];
   }
 
   /**
