@@ -27,7 +27,7 @@ class ChadoDbxrefWidgetDefault extends ChadoWidgetBase {
   /**
    * {@inheritdoc}
    */
-  public function formElement(FieldItemListInterface $items, $delta, array $element, array &$form, FormStateInterface $form_state) {
+  public function formElement(FieldItemListInterface $items, $delta, array $element, array &$form, FormStateInterface $form_state): array {
     $chado = \Drupal::service('tripal_chado.database');
 
     // Get the list of databases

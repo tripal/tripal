@@ -45,7 +45,7 @@ class TripalDatetimeTypeWidget extends TripalWidgetBase {
   /**
    * {@inheritdoc}
    */
-  public function formElement(FieldItemListInterface $items, $delta, array $element, array &$form, FormStateInterface $form_state) {
+  public function formElement(FieldItemListInterface $items, $delta, array $element, array &$form, FormStateInterface $form_state): array {
     // If no value exists, then default to the current time.
     $date = new \DateTime();
     $default_value = $date->format('Y-m-d H:i:s');

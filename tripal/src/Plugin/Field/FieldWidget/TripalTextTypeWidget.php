@@ -25,7 +25,7 @@ class TripalTextTypeWidget extends TripalWidgetBase {
   /**
    * {@inheritdoc}
    */
-  public function formElement(FieldItemListInterface $items, $delta, array $element, array &$form, FormStateInterface $form_state) {
+  public function formElement(FieldItemListInterface $items, $delta, array $element, array &$form, FormStateInterface $form_state): array {
 
     $element['value'] = $element + [
       '#base_type' => 'textarea',
