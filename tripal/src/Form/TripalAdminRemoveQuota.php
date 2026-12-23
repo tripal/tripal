@@ -4,9 +4,10 @@ namespace Drupal\tripal\Form;
 
 use Drupal\Core\Form\ConfirmFormBase;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Messenger\MessengerTrait;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Url;
 use Drupal\user\Entity\User;
-use Drupal\Core\Messenger\MessengerTrait;
 
 class TripalAdminRemoveQuota extends ConfirmFormBase{
 
@@ -33,7 +34,7 @@ class TripalAdminRemoveQuota extends ConfirmFormBase{
    *
    * @return \Drupal\Core\Url
    */
-  public function getCancelUrl() {
+  public function getCancelUrl(): Url {
     return Url::fromRoute('tripal.files_quota');
   }
 
@@ -57,7 +58,7 @@ class TripalAdminRemoveQuota extends ConfirmFormBase{
    *
    * @return \Drupal\Core\StringTranslation\TranslatableMarkup
    */
-  public function getQuestion() {
+  public function getQuestion(): TranslatableMarkup {
     $user = User::load($this->uid);
     return t('Confirm deleting quota for @user', [
       '@user' => $user->getAccountName(),
