@@ -212,7 +212,7 @@ class ChadoIdSpace extends TripalIdSpaceBase implements ContainerFactoryPluginIn
   /**
    * {@inheritdoc}
    */
-  public function getParent($child) {
+  public function getParent($child): ?TripalTerm {
 
     // Don't get values for an ID space that isn't valid.
     if (!$this->is_valid) {
@@ -224,7 +224,7 @@ class ChadoIdSpace extends TripalIdSpaceBase implements ContainerFactoryPluginIn
   /**
    * {@inheritdoc}
    */
-  public function getChildren($parent = NULL) {
+  public function getChildren($parent = NULL): array {
 
     // Don't get values for an ID space that isn't valid.
     if (!$this->is_valid) {
@@ -279,7 +279,7 @@ class ChadoIdSpace extends TripalIdSpaceBase implements ContainerFactoryPluginIn
   /**
    * {@inheritdoc}
    */
-  public function getTerm($accession, $options = []) {
+  public function getTerm($accession, $options = []): ?TripalTerm {
 
     if (!$this->is_valid) {
       return NULL;
@@ -451,7 +451,7 @@ class ChadoIdSpace extends TripalIdSpaceBase implements ContainerFactoryPluginIn
   /**
    * {@inheritdoc}
    */
-  public function getTerms($name, $options = []) {
+  public function getTerms($name, $options = []): array {
 
     // The list of terms to return.
     $terms = [];
@@ -521,14 +521,14 @@ class ChadoIdSpace extends TripalIdSpaceBase implements ContainerFactoryPluginIn
   /**
    * {@inheritdoc}
    */
-  public function getDefaultVocabulary() {
+  public function getDefaultVocabulary(): string {
     return $this->getDefaultVocabCache();
   }
 
   /**
    * {@inheritdoc}
    */
-  public function saveTerm($term, $options = []) {
+  public function saveTerm($term, $options = []): bool {
 
     // Don't save terms that aren't valid.
     if (!$term->isValid()) {
@@ -943,14 +943,14 @@ class ChadoIdSpace extends TripalIdSpaceBase implements ContainerFactoryPluginIn
   /**
    * {@inheritdoc}
    */
-  public function removeTerm($accession) {
+  public function removeTerm($accession): bool {
     $this->messageLogger->warning('The ChadoIdSpace::removeTerm() function is currently not implemented');
   }
 
   /**
    * {@inheritdoc}
    */
-  public function getURLPrefix() {
+  public function getURLPrefix(): ?string {
     $db = $this->loadIdSpace();
     if (!$db) {
       return NULL;
@@ -961,7 +961,7 @@ class ChadoIdSpace extends TripalIdSpaceBase implements ContainerFactoryPluginIn
   /**
    * {@inheritdoc}
    */
-  public function setURLPrefix($prefix) {
+  public function setURLPrefix($prefix): bool {
 
     // Don't set a value for an ID space that isn't valid.
     if (!$this->is_valid) {
@@ -997,7 +997,7 @@ class ChadoIdSpace extends TripalIdSpaceBase implements ContainerFactoryPluginIn
   /**
    * {@inheritdoc}
    */
-  public function getDescription() {
+  public function getDescription(): ?string {
     $db = $this->loadIdSpace();
     if (!$db) {
       return NULL;
@@ -1009,7 +1009,7 @@ class ChadoIdSpace extends TripalIdSpaceBase implements ContainerFactoryPluginIn
   /**
    * {@inheritdoc}
    */
-  public function setDescription($description) {
+  public function setDescription($description): bool {
 
     // Don't set a value for an ID space that isn't valid.
     if (!$this->is_valid) {
@@ -1092,7 +1092,7 @@ class ChadoIdSpace extends TripalIdSpaceBase implements ContainerFactoryPluginIn
   /**
    * {@inheritdoc}
    */
-  public function setDefaultVocabulary($name) {
+  public function setDefaultVocabulary($name): bool {
     $retval = parent::setDefaultVocabulary($name);
     if ($retval === TRUE) {
       $this->default_vocabulary = $name;

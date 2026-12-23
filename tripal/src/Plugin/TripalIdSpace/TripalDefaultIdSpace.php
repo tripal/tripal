@@ -36,7 +36,7 @@ class TripalDefaultIdSpace extends TripalIdSpaceBase {
   /**
    * {@inheritDoc}
    */
-  public function getParent($child) {
+  public function getParent($child): ?TripalTerm {
     // Don't get values for an ID space that isn't valid.
     if (!$this->is_valid) {
       return NULL;
@@ -48,7 +48,7 @@ class TripalDefaultIdSpace extends TripalIdSpaceBase {
   /**
    * {@inheritDoc}
    */
-  public function setURLPrefix($prefix) {
+  public function setURLPrefix($prefix): bool {
     // Don't set a value for an ID space that isn't valid.
     if (!$this->is_valid) {
       return FALSE;
@@ -83,7 +83,7 @@ class TripalDefaultIdSpace extends TripalIdSpaceBase {
   /**
    * {@inheritdoc}
    */
-  public function setDefaultVocabulary($vocab) {
+  public function setDefaultVocabulary($vocab): bool {
     parent::setDefaultVocabulary($vocab);
 
     // Don't set a value for an ID space that isn't valid.
@@ -131,7 +131,7 @@ class TripalDefaultIdSpace extends TripalIdSpaceBase {
   /**
    * {@inheritDoc}
    */
-  public function getTerm($accession, $options = []) {
+  public function getTerm($accession, $options = []): ?TripalTerm {
 
     if (!$this->is_valid) {
       return NULL;
@@ -250,14 +250,14 @@ class TripalDefaultIdSpace extends TripalIdSpaceBase {
   /**
    * {@inheritDoc}
    */
-  public function removeTerm($accession) {
+  public function removeTerm($accession): bool {
     $this->messageLogger->warning('The TripalDefaultIdSpace::removeTerm() function is currently not implemented');
   }
 
   /**
    * {@inheritDoc}
    */
-  public function setDescription($description) {
+  public function setDescription($description): bool {
 
     // Don't set a value for an ID space that isn't valid.
     if (!$this->is_valid) {
@@ -293,7 +293,7 @@ class TripalDefaultIdSpace extends TripalIdSpaceBase {
   /**
    * {@inheritDoc}
    */
-  public function getURLPrefix() {
+  public function getURLPrefix(): ?string {
     $db = $this->loadIdSpace();
     return $db['urlprefix'];
   }
@@ -301,7 +301,7 @@ class TripalDefaultIdSpace extends TripalIdSpaceBase {
   /**
    * {@inheritDoc}
    */
-  public function getDescription() {
+  public function getDescription(): ?string {
     $db = $this->loadIdSpace();
     return $db['description'];
   }
@@ -309,7 +309,7 @@ class TripalDefaultIdSpace extends TripalIdSpaceBase {
   /**
    * {@inheritDoc}
    */
-  public function getChildren($parent = NULL) {
+  public function getChildren($parent = NULL): array {
 
     /** @var \Drupal\tripal\TripalVocabTerms\PluginManagers\TripalIdSpaceManager $idsmanager */
     $idsmanager = \Drupal::service('tripal.collection_plugin_manager.idspace');
@@ -389,7 +389,7 @@ class TripalDefaultIdSpace extends TripalIdSpaceBase {
   /**
    * {@inheritDoc}
    */
-  public function getDefaultVocabulary() {
+  public function getDefaultVocabulary(): string {
     $db = $this->loadIdSpace();
     return $db['default_vocab'];
   }
@@ -397,7 +397,7 @@ class TripalDefaultIdSpace extends TripalIdSpaceBase {
   /**
    * {@inheritDoc}
    */
-  public function getTerms($name, $options = []) {
+  public function getTerms($name, $options = []): array {
 
     // The list of terms to return.
     $terms = [];
@@ -481,7 +481,7 @@ class TripalDefaultIdSpace extends TripalIdSpaceBase {
   /**
    * {@inheritDoc}
    */
-  public function saveTerm($term, array $options = []) {
+  public function saveTerm($term, array $options = []): bool {
     // Don't save terms that aren't valid.
     if (!$term->isValid()) {
       $this->messageLogger->error(

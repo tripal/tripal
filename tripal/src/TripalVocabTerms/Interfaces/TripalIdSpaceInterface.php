@@ -3,6 +3,7 @@
 namespace Drupal\tripal\TripalVocabTerms\Interfaces;
 
 use Drupal\tripal\TripalVocabTerms\Interfaces\TripalCollectionPluginInterface;
+use Drupal\tripal\TripalVocabTerms\TripalTerm;
 
 /**
  * Defines an interface for tripal id space plugins.
@@ -20,7 +21,7 @@ interface TripalIdSpaceInterface extends TripalCollectionPluginInterface {
    * @return Drupal\tripal\TripalVocabTerms\TripalTerm|NULL
    *   The parent term or NULL.
    */
-  public function getParent($child);
+  public function getParent($child): ?TripalTerm;
 
   /**
    * Gets the children terms of the given term. The given term must be a valid
@@ -36,7 +37,7 @@ interface TripalIdSpaceInterface extends TripalCollectionPluginInterface {
    *   child object and the second is the a
    *   Drupal\tripal\TripalVocabTerms\TripalTerm relationship type term.
    */
-  public function getChildren($parent = NULL);
+  public function getChildren($parent = NULL): array;
 
   /**
    * Returns the term in this id space with the given accession. 
@@ -62,7 +63,7 @@ interface TripalIdSpaceInterface extends TripalCollectionPluginInterface {
    * @return Drupal\tripal\TripalVocabTerms\TripalTerm|NULL
    *   The term or NULL.
    */
-  public function getTerm($accession, $options = []);
+  public function getTerm($accession, $options = []): ?TripalTerm;
 
   /**
    * Returns terms whose names match the given arguments.
@@ -90,11 +91,11 @@ interface TripalIdSpaceInterface extends TripalCollectionPluginInterface {
    *   these attributes loaded: name, definition, accession, idSpace and
    *   vocabulary.
    */
-  public function getTerms($name, $options = []);
+  public function getTerms($name, $options = []): array;
 
   /**
    * Sets the default vocabulary of this id space to the given vocabulary name.
-   * 
+   *
    * Removes this id space from its previous default vocabulary if one is set
    * and then adds this id space to its new default vocabulary if the given name
    * is not NULL. It is still the responsibility of an implementation to
@@ -102,11 +103,11 @@ interface TripalIdSpaceInterface extends TripalCollectionPluginInterface {
    *
    * @param string name
    *   The vocabulary name.
-   *   
+   *
    * @return bool
    *   True on success or false otherwise.
    */
-  public function setDefaultVocabulary($name);
+  public function setDefaultVocabulary($name): bool;
 
   /**
    * Returns this id space's default vocabulary name or NULL if no default has
@@ -115,7 +116,7 @@ interface TripalIdSpaceInterface extends TripalCollectionPluginInterface {
    * @return string
    *   The vocabulary name.
    */
-  public function getDefaultVocabulary();
+  public function getDefaultVocabulary(): string;
 
   /**
    * Saves a term to its ID space data store.
@@ -142,15 +143,15 @@ interface TripalIdSpaceInterface extends TripalCollectionPluginInterface {
    *
    * @param TripalTerm $term
    *   The TripalTerm object to save.
-   *   
+   *
    * @param array $options
    *   An associative array of options.
    *
    * @return bool
    *   True on success or false otherwise.
    */
-  public function saveTerm(TripalTerm $term, array $options = []);
-    
+  public function saveTerm(TripalTerm $term, array $options = []): bool;
+
 
   /**
    * Removes the term with the given accession from this id space. All children
@@ -165,45 +166,44 @@ interface TripalIdSpaceInterface extends TripalCollectionPluginInterface {
    * @return bool
    *   True if the term was removed or false otherwise.
    */
-  public function removeTerm($accession);
+  public function removeTerm($accession): bool;
 
   /**
    * Returns the URL prefix of this id space.
    *
-   * @return string
+   * @return string|NULL
    *   The URL prefix.
    */
-  public function getURLPrefix();
+  public function getURLPrefix(): ?string;
 
   /**
    * Sets the URL prefix of this id space to the given URL prefix.
    *
    * @param string $prefix
    *   The URL prefix.
-   *   
+   *
    * @return bool
    *   True if the value was set or false otherwise.
    */
-  public function setURLPrefix($prefix);
-  
-  
+  public function setURLPrefix($prefix): bool;
+
   /**
    * Returns the description of this id space.
    *
-   * @return string
+   * @return string|NULL
    *   The description.
    */
-  public function getDescription();
-  
+  public function getDescription(): ?string;
+
   /**
    * Sets the description of this id space.
    *
    * @param string $description
    *   The description.
-   *   
+   *
    * @return bool
    *   True if the value was set or false otherwise.
    */
-  public function setDescription($description);
+  public function setDescription($description): bool;
 
 }
