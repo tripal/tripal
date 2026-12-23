@@ -310,7 +310,7 @@ class ChadoVocabulary extends TripalVocabularyBase implements ContainerFactoryPl
   /**
    * {@inheritdoc}
    */
-  public function getURL(){
+  public function getURL(): ?string {
     // Don't get a value for a vocabulary that isn't valid.
     if (!$this->is_valid) {
       return NULL;

@@ -180,7 +180,7 @@ class TripalDefaultVocabulary extends TripalVocabularyBase {
   /**
    * {@inheritDoc}
    */
-  public function getURL() {
+  public function getURL(): ?string {
     $cv = $this->loadVocab();
     return $cv['url'];
   }

@@ -59,10 +59,10 @@ interface TripalVocabularyInterface extends TripalCollectionPluginInterface {
   /**
    * Returns the URL of this vocabulary.
    *
-   * @return string
+   * @return string|null
    *   The URL.
    */
-  public function getURL();
+  public function getURL(): ?string;
 
   /**
    * Sets the URL of this vocabulary to the given URL.
