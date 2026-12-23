@@ -37,11 +37,8 @@ class TripalMarkupTypeItem extends TripalFieldItemBase {
 
   /**
    * {@inheritdoc}
- *
- * @return array
- *   The default field settings.
- */
-public static function defaultFieldSettings(): array {
+   */
+  public static function defaultFieldSettings(): array {
     $settings = parent::defaultFieldSettings();
 
     $settings['termIdSpace'] = 'schema';
@@ -57,9 +54,6 @@ public static function defaultFieldSettings(): array {
 
   /**
    * {@inheritdoc}
-   *
-   * @return array
-   *   The default field storage settings.
    */
   public static function defaultStorageSettings(): array {
     $settings = [
@@ -100,9 +94,6 @@ public static function defaultFieldSettings(): array {
 
   /**
    * {@inheritdoc}
-   *
-   * @return array
-   *   An array of sample field values.
    */
   public static function generateSampleValue(FieldDefinitionInterface $field_definition): array {
     $values = [];

@@ -29,20 +29,14 @@ class TripalDatetimeTypeItem extends TripalFieldItemBase {
 
   /**
    * {@inheritdoc}
- *
- * @return array
- *   The default field settings.
- */
-public static function defaultFieldSettings(): array {
+   */
+  public static function defaultFieldSettings(): array {
     $settings = [];
     return $settings + parent::defaultFieldSettings();
   }
 
   /**
    * {@inheritdoc}
-   *
-   * @return array
-   *   The default field storage settings.
    */
   public static function defaultStorageSettings(): array {
     $settings = [

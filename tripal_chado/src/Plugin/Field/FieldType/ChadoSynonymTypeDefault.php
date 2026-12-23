@@ -42,20 +42,14 @@ class ChadoSynonymTypeDefault extends ChadoFieldItemBase {
 
   /**
    * {@inheritdoc}
- *
- * @return string
- *   The name of the main display property.
- */
-public static function mainDisplayPropertyName(): string {
+   */
+  public static function mainDisplayPropertyName(): string {
     // The property to use in the entity title/url.
     return 'name';
   }
 
   /**
    * {@inheritdoc}
-   *
-   * @return array
-   *   The default field storage settings.
    */
   public static function defaultStorageSettings(): array {
     $settings = parent::defaultStorageSettings();
@@ -131,9 +125,6 @@ public static function mainDisplayPropertyName(): string {
 
   /**
    * {@inheritdoc}
-   *
-   * @return array
-   *   An array of sample field values.
    */
   public static function generateSampleValue(FieldDefinitionInterface $field_definition): array {
     $value = [];

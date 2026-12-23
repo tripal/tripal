@@ -443,9 +443,6 @@ class TripalEntityType extends ConfigEntityBundleBase implements TripalEntityTyp
 
   /**
    * {@inheritdoc}
-   *
-   * @return string|int|null
-   *   The entity ID, or NULL if it has not been assigned.
    */
   public function id(): string|int|null {
     return $this->id;

@@ -28,19 +28,13 @@ abstract class TripalFieldItemBase extends FieldItemBase implements TripalFieldI
 
   /**
    * {@inheritdoc}
- *
- * @return string
- *   The name of the main display property.
- */
-public static function mainDisplayPropertyName(): string {
+   */
+  public static function mainDisplayPropertyName(): string {
     return 'value';
   }
 
   /**
    * {@inheritdoc}
-   *
-   * @return array
-   *   The default field settings.
    */
   public static function defaultFieldSettings(): array {
     $settings = [
@@ -456,9 +450,6 @@ public static function mainDisplayPropertyName(): string {
 
   /**
    * {@inheritdoc}
-   *
-   * @return array
-   *   The field storage schema definition.
    */
   public static function schema(FieldStorageDefinitionInterface $field_definition): array {
     $schema = [];

@@ -40,9 +40,6 @@ class ChadoPhylotreeVisTypeDefault extends ChadoFieldItemBase {
 
   /**
    * {@inheritdoc}
-   *
-   * @return array
-   *   The default field storage settings.
    */
   public static function defaultStorageSettings(): array {
     $storage_settings = parent::defaultStorageSettings();

@@ -207,9 +207,6 @@ class TripalEntity extends ContentEntityBase implements TripalEntityInterface {
 
   /**
    * {@inheritdoc}
-   *
-   * @return static
-   *   The newly created Tripal entity.
    */
   public static function create(array $values = []): static {
     $entity = parent::create($values);
@@ -512,9 +509,6 @@ class TripalEntity extends ContentEntityBase implements TripalEntityInterface {
 
   /**
    * {@inheritdoc}
-   *
-   * @return int|null
-   *   The timestamp of the last modification, or NULL if not set.
    */
   public function getChangedTime(): ?int {
     return $this->get('changed')->value;
@@ -522,9 +516,6 @@ class TripalEntity extends ContentEntityBase implements TripalEntityInterface {
 
   /**
    * {@inheritdoc}
-   *
-   * @return static
-   *   The entity instance for method chaining.
    */
   public function setChangedTime($timestamp): static {
     $this->set('changed', $timestamp);
@@ -533,19 +524,13 @@ class TripalEntity extends ContentEntityBase implements TripalEntityInterface {
 
   /**
    * {@inheritdoc}
-   *
-   * @return \Drupal\user\UserInterface|null
-   *   The entity owner, or NULL if no owner exists.
    */
-  public function getOwner() {
+  public function getOwner(): ?UserInterface {
     return $this->get('uid')->entity;
   }
 
   /**
    * {@inheritdoc}
-   *
-   * @return int|null
-   *   The user ID of the entity owner, or NULL if no owner is assigned.
    */
   public function getOwnerId(): ?int {
     return $this->get('uid')->target_id;
@@ -553,9 +538,6 @@ class TripalEntity extends ContentEntityBase implements TripalEntityInterface {
 
   /**
    * {@inheritdoc}
-   *
-   * @return static
-   *   The entity instance for method chaining.
    */
   public function setOwnerId($uid): static {
     $this->set('uid', $uid);
@@ -564,9 +546,6 @@ class TripalEntity extends ContentEntityBase implements TripalEntityInterface {
 
   /**
    * {@inheritdoc}
-   *
-   * @return static
-   *   The entity instance for method chaining.
    */
   public function setOwner(UserInterface $account): static {
     $this->set('uid', $account->id());

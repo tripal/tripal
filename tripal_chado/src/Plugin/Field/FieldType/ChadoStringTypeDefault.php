@@ -53,20 +53,14 @@ class ChadoStringTypeDefault extends ChadoFieldItemBase {
 
   /**
    * {@inheritdoc}
- *
- * @return array
- *   The default field settings.
- */
-public static function defaultFieldSettings(): array {
+   */
+  public static function defaultFieldSettings(): array {
     $settings = [];
     return $settings + parent::defaultFieldSettings();
   }
 
   /**
    * {@inheritdoc}
-   *
-   * @return array
-   *   The default field storage settings.
    */
   public static function defaultStorageSettings(): array {
     $settings = parent::defaultStorageSettings();
@@ -77,9 +71,6 @@ public static function defaultFieldSettings(): array {
 
   /**
    * {@inheritdoc}
-   *
-   * @return array
-   *   An array of sample field values.
    */
   public static function generateSampleValue(FieldDefinitionInterface $field_definition): array {
     $value = [];
@@ -93,9 +84,6 @@ public static function defaultFieldSettings(): array {
 
   /**
    * {@inheritdoc}
-   *
-   * @return array
-   *   The constraints for this field item.
    */
   public function getConstraints(): array {
     $constraints = parent::getConstraints();
