@@ -181,6 +181,9 @@ RUN chmod a+x /app/tripaldocker/init_scripts/composer-init.sh \
 ## Use composer to install Drupal.
 WORKDIR /var/www
 ARG requiredcomposerpackages="drupal/core:${drupalversion} drupal/core-dev:${drupalversion} drush/drush phpspec/prophecy-phpunit drupal/field_group"
+##     NOTE: gin (now named default_admin) is now the default admin theme in Drupal 12.
+##           olvero has been moved out of drupal core.
+##           gin_toolbar is deprecated.
 ARG composerpackages="drupal/devel drupal/devel_php"
 RUN composer create-project drupal/recommended-project:${drupalversion} --stability dev --no-install drupal \
   && cd drupal \
@@ -254,10 +257,16 @@ RUN mv /app/tripaldocker/init_scripts/supervisord.conf /etc/supervisord.conf \
   && rm -rf /app
 
 ## Make global commands. Symlink for drupal9 is for backward compatibility.
+## For Drupal 11, dr links to drush so contrib modules don't have to do
+## a version test to know which command to use. Drupal 12 has no drush.
 RUN ln -s /var/www/drupal/vendor/phpunit/phpunit/phpunit /usr/local/bin/ \
-  && ln -s /var/www/drupal/vendor/drush/drush/drush /usr/local/bin/ \
-  && ln -s /var/www/drupal/vendor/bin/dr /usr/local/bin/ \
   && ln -s /var/www/drupal /var/www/drupal9
+  && if [ "${drupalversion%%.*}" = "11" ]; then \
+    ln -s /var/www/drupal/vendor/bin/drush /usr/local/bin/ \
+    && ln -s /var/www/drupal/vendor/bin/drush /usr/local/bin/dr; \
+  else \
+    ln -s /var/www/drupal/vendor/bin/dr /usr/local/bin/; \
+  fi
 
 ## Set the working directory to DRUPAL_ROOT
 WORKDIR /var/www/drupal/web
