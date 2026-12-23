@@ -298,10 +298,10 @@ class TripalImporterForm implements FormInterface {
 
     // Determine which file source was specified.
     if (array_key_exists('file_local', $importer_def) and $importer_def['file_local'] == TRUE) {
-      $file_local = trim($form_values['file_local']);
+      $file_local = trim($form_values['file_local'] ?? '');
     }
     if (array_key_exists('file_upload', $importer_def) and $importer_def['file_upload'] == TRUE) {
-      $file_upload = trim($form_values['file_upload']);
+      $file_upload = trim($form_values['file_upload'] ?? '');
       if (array_key_exists('file_upload_existing', $form_values) and $form_values['file_upload_existing']) {
         $file_existing = $form_values['file_upload_existing'];
       }
