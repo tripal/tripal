@@ -96,7 +96,10 @@ class TripalEntityListBuilder extends EntityListBuilder {
    * @see \Drupal\Core\Entity\EntityListBuilder::getDefaultOperations()
    */
   protected function getDefaultOperations(EntityInterface $entity, ?CacheableMetadata $cacheability = NULL): array {
-    if (version_compare(\Drupal::VERSION, '12.0', '>=')) {
+    // As of Drupal 12 this method includes a second cache parameter.
+    // To support testing on dev-main, check the parameter count.
+    $method = new \ReflectionMethod(EntityListBuilder::class, 'getDefaultOperations');
+    if ($method->getNumberOfRequiredParameters() >= 2) {
       $cacheability ??= new CacheableMetadata();
       $operations = parent::getDefaultOperations($entity, $cacheability);
     }
