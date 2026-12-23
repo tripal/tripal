@@ -49,6 +49,9 @@ abstract class TripalFormatterBase extends FormatterBase {
     if (is_object($first_item)) {
       $this->max_delta = $first_item->getFieldMaxDelta();
     }
+
+    // Placeholder return value.
+    return [];
   }
 
   /**
