@@ -400,10 +400,10 @@ class ChadoVocabulary extends TripalVocabularyBase implements ContainerFactoryPl
   /**
    * {@inheritdoc}
    */
-  public function setLabel($label) {
+  public function setLabel($label): bool {
     // Don't set a value for a vocabulary that isn't valid.
     if (!$this->is_valid) {
-      return False;
+      return FALSE;
     }
 
     // Note: there's no need to check the size of the label value
@@ -417,16 +417,16 @@ class ChadoVocabulary extends TripalVocabularyBase implements ContainerFactoryPl
     $num_updated = $query->execute();
     if ($num_updated != 1) {
       $this->messageLogger->error('ChadoVocabulary: The label could not be updated for the vocabulary.');
-      return False;
+      return FALSE;
     }
-    return True;
+    return TRUE;
   }
 
 
   /**
    * {@inheritdoc}
    */
-  public function getLabel() {
+  public function getLabel(): ?string {
     $cv = $this->loadVocab();
     if (!$cv) {
       return NULL;
