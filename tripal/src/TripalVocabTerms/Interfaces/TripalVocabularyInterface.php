@@ -73,7 +73,7 @@ interface TripalVocabularyInterface extends TripalCollectionPluginInterface {
    * @return bool
    *   True if the value was set or false otherwise.
    */
-  public function setURL($url);
+  public function setURL($url): bool;
 
 
   /**

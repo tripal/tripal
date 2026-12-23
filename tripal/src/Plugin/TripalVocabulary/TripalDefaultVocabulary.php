@@ -135,7 +135,7 @@ class TripalDefaultVocabulary extends TripalVocabularyBase {
   /**
    * {@inheritDoc}
    */
-  public function setURL($url) {
+  public function setURL($url): bool {
     // @todo there may be a problem in the future if we are able to
     // associate borrowed terms with a vocabulary.  If we
     // add the ID space of borrowed terms to a vocabulary then

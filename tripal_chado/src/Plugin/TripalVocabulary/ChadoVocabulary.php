@@ -339,7 +339,7 @@ class ChadoVocabulary extends TripalVocabularyBase implements ContainerFactoryPl
   /**
    * {@inheritdoc}
    */
-  public function setURL($url){
+  public function setURL($url): bool{
 
     // @todo there may be a problem in the future if we are able to
     // associate borrowed terms with a vocabulary in Chado.  If we
@@ -348,14 +348,14 @@ class ChadoVocabulary extends TripalVocabularyBase implements ContainerFactoryPl
 
     // Don't set a value for a vocabulary that isn't valid.
     if (!$this->is_valid) {
-      return False;
+      return FALSE;
     }
 
     // If we don't have any ID spaces then there is no URL.
     $id_spaces = $this->getIdSpacesCache();
     if (count($id_spaces) == 0) {
       $this->messageLogger->error('ChadoVocabulary: Cannot set the URL when no ID spaces are present for the vocabulary.');
-      return False;
+      return FALSE;
     }
 
     // This value goes to the Chado `db.url` column, so check its size
@@ -365,7 +365,7 @@ class ChadoVocabulary extends TripalVocabularyBase implements ContainerFactoryPl
           'The value provided was: @value',
           ['@size' => $this->cv_def['fields']['name']['size'],
             '@value' => $this->getName()]);
-      return False;
+      return FALSE;
     }
 
     // Update the record in the Chado `db` table for the URL for all ID spaces.
@@ -380,7 +380,7 @@ class ChadoVocabulary extends TripalVocabularyBase implements ContainerFactoryPl
         return False;
       }
     }
-    return True;
+    return TRUE;
   }
 
   /**
