@@ -265,7 +265,7 @@ class ChadoVocabulary extends TripalVocabularyBase implements ContainerFactoryPl
   /**
    * {@inheritdoc}
    */
-  public function addIdSpace($idSpace){
+  public function addIdSpace($idSpace): bool {
 
     // Get the ID collection for this idSpace and save it for future
     // reference, then add the idSpace to our list.
@@ -275,9 +275,9 @@ class ChadoVocabulary extends TripalVocabularyBase implements ContainerFactoryPl
       $id_spaces = $this->getIdSpacesCache();
       $id_spaces[] = $idSpace;
       $this->setIdSpacesCache($id_spaces);
-      return True;
+      return TRUE;
     }
-    return False;
+    return FALSE;
   }
 
 

@@ -245,7 +245,7 @@ class TripalDefaultVocabulary extends TripalVocabularyBase {
   /**
    * {@inheritDoc}
    */
-  public function addIdSpace($idSpace) {
+  public function addIdSpace($idSpace): bool {
 
     // Get the ID collection for this idSpace and if it exists
     // then add the idSpace to our list.

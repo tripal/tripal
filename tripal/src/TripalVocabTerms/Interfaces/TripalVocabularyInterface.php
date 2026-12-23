@@ -27,7 +27,7 @@ interface TripalVocabularyInterface extends TripalCollectionPluginInterface {
    * @return bool
    *   True on success or false otherwise.
    */
-  public function addIdSpace($idSpace);
+  public function addIdSpace($idSpace): bool;
 
   /**
    * Removes the id space from this vocabulary with the given collection name.
