@@ -20,7 +20,7 @@ abstract class TripalIdSpaceBase extends TripalCollectionPluginBase implements T
   /**
    * {@inheritdoc}
    */
-  public function setDefaultVocabulary($name) {
+  public function setDefaultVocabulary($name): bool {
 
     if (!is_string($name)) {
       return False;

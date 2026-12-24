@@ -11,7 +11,7 @@ class ChadoCustomTablesDeleteForm extends FormBase {
   /**
    * {@inheritdoc}
    */
-  public function getFormId() {
+  public function getFormId(): string {
     return 'chado_custom_tables_delete_form';
   }
 
@@ -20,7 +20,7 @@ class ChadoCustomTablesDeleteForm extends FormBase {
    * Just a simple form for confirming deletion of a custom table
    *
    */
-  public function buildForm(array $form, FormStateInterface $form_state, $table_id = null) {
+  public function buildForm(array $form, FormStateInterface $form_state, $table_id = null): array {
 
     $custom_tables = \Drupal::service('tripal_chado.custom_tables');
     $custom_table = $custom_tables->loadById($table_id);

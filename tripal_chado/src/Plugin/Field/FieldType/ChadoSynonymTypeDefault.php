@@ -35,7 +35,7 @@ class ChadoSynonymTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function mainPropertyName() {
+  public static function mainPropertyName(): ?string {
     // The property that indicates if this field is empty.
     return 'linker_synonym_fkey_id';
   }
@@ -43,7 +43,7 @@ class ChadoSynonymTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function mainDisplayPropertyName() {
+  public static function mainDisplayPropertyName(): string {
     // The property to use in the entity title/url.
     return 'name';
   }
@@ -51,7 +51,7 @@ class ChadoSynonymTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultStorageSettings() {
+  public static function defaultStorageSettings(): array {
     $settings = parent::defaultStorageSettings();
     $settings['storage_plugin_settings']['linker_table'] = '';
     $settings['storage_plugin_settings']['linker_fkey_column'] = '';
@@ -61,7 +61,7 @@ class ChadoSynonymTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultFieldSettings() {
+  public static function defaultFieldSettings(): array {
     $settings = parent::defaultFieldSettings();
     $settings['termIdSpace'] = 'schema';
     $settings['termAccession'] = 'alternateName';
@@ -126,7 +126,7 @@ class ChadoSynonymTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function generateSampleValue(FieldDefinitionInterface $field_definition) {
+  public static function generateSampleValue(FieldDefinitionInterface $field_definition): array {
     $value = [];
 
     $value['record_id'] = 0;
@@ -145,7 +145,7 @@ class ChadoSynonymTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function tripalTypes($field_definition) {
+  public static function tripalTypes($field_definition): array {
     $entity_type_id = $field_definition->getTargetEntityTypeId();
 
     // Get the settings for this field.
@@ -157,7 +157,7 @@ class ChadoSynonymTypeDefault extends ChadoFieldItemBase {
     // If we don't have a base table then we're not ready to specify the
     // properties for this field.
     if (!$base_table or !$linker_table) {
-      return;
+      return [];
     }
 
     // Determine the primary key of the base table.

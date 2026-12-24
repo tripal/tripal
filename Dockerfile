@@ -1,5 +1,5 @@
 ARG phpversion='8.4'
-ARG drupalversion='11.3.x'
+ARG drupalversion='11.4.x'
 ARG postgresqlversion='18'
 ARG buildplatform='linux/amd64'
 FROM --platform=${buildplatform} tripalproject/tripaldocker-drupal:drupal${drupalversion}-php${phpversion}-pgsql${postgresqlversion}
@@ -11,8 +11,8 @@ ARG drupalversion
 ARG postgresqlversion
 
 ## Now define the args only needed within the build scope.
-ARG modules='devel devel_php field_group'
-ARG tripalmodules='tripal tripal_biodb tripal_chado tripal_layout tripal_search_views'
+ARG modules="devel,devel_php,field_group"
+ARG tripalmodules='tripal,tripal_biodb,tripal_chado,tripal_layout,tripal_search_views'
 ARG chadoschema='chado'
 ARG installchado=TRUE
 ARG migratechado=FALSE
@@ -36,23 +36,33 @@ RUN service apache2 start \
   && mkdir -p /var/www/drupal/web/modules/contrib \
   && cp -R /tripal_app /var/www/drupal/web/modules/contrib/tripal \
   && rm -rf /tripal_app \
-  && allmodules="${tripalmodules} ${modules}" \
-  && vendor/bin/drush en ${allmodules} -y \
+  && allmodules="${tripalmodules},${modules}" \
+  && if [ "${drupalversion%%.*}" = "11" ]; then \
+       allmodules=$(echo "$allmodules" | tr ',' ' ') \
+       && vendor/bin/drush en $allmodules -y; \
+     else \
+       vendor/bin/dr en "$allmodules" --no-interaction; \
+     fi \
   && cd web/modules/contrib/tripal \
   && rm phpunit.xml \
   && bash set_phpunit_config.sh \
   && service postgresql stop
 
-RUN service apache2 start \
+RUN if [ "${drupalversion%%.*}" = "11" ]; then \
+      drushcmd="vendor/bin/drush"; \
+    else \
+      drushcmd="vendor/bin/dr"; \
+    fi \
+  && service apache2 start \
   && service postgresql start \
-  && drush cache:rebuild \
+  && $drushcmd cache:rebuild \
   && if [ "$installchado" = "TRUE" ] && [ "$migratechado" = "TRUE" ]; then \
-    vendor/bin/drush trp-install-chado --schema-name=${chadoschema} \
-    && vendor/bin/drush trp-prep-chado --schema-name=${chadoschema} \
-    && vendor/bin/drush trp-migrate-chado --schema-name=${chadoschema}; \
+    $drushcmd trp-install-chado --schema-name=${chadoschema} \
+    && $drushcmd trp-prep-chado --schema-name=${chadoschema} \
+    && $drushcmd trp-migrate-chado --schema-name=${chadoschema}; \
   elif [ "$installchado" = "TRUE" ]; then \
-    vendor/bin/drush trp-install-chado --schema-name=${chadoschema} \
-    && vendor/bin/drush trp-prep-chado --schema-name=${chadoschema}; \
+    $drushcmd trp-install-chado --schema-name=${chadoschema} \
+    && $drushcmd trp-prep-chado --schema-name=${chadoschema}; \
   fi \
   && service apache2 stop \
   && service postgresql stop
@@ -60,15 +70,25 @@ RUN service apache2 start \
 RUN service apache2 start \
   && service postgresql start \
   && if [ "$installchado" = "TRUE" ]; then \
-  vendor/bin/drush trp-import-types --collection_id=general_chado; \
+    if [ "${drupalversion%%.*}" = "11" ]; then \
+      vendor/bin/drush trp-import-types --collection_id=general_chado; \
+    else \
+      vendor/bin/dr trp-import-types --collection_id=general_chado; \
+    fi \
   fi \
   && curl https://qlty.sh | sh || true \
   && service apache2 stop \
   && service postgresql stop
 
+# @todo Tripal devtools and olivero dark switch omitted on Drupal 12 until migrated.
 RUN service postgresql start \
   && cd /var/www/drupal \
-  && drush theme:enable olivero \
-  && composer require tripal/tripal:4.x-dev tripal/tripal_devtools:4.x-dev drupal/olivero_dark_switch:1.0.x-dev --dev --with-all-dependencies \
-  && drush en tripal_devtools olivero_dark_switch --yes \
+  && if [ "${drupalversion%%.*}" = "11" ]; then \
+      vendor/bin/drush theme:enable olivero \
+      && composer require tripal/tripal:4.x-dev tripal/tripal_devtools:4.x-dev drupal/olivero_dark_switch:1.0.x-dev --dev --with-all-dependencies \
+      && vendor/bin/drush en tripal_devtools olivero_dark_switch --yes; \
+    else \
+      vendor/bin/dr en olivero \
+      && vendor/bin/dr config:set system.theme default olivero --no-interaction; \
+    fi \
   && service postgresql stop

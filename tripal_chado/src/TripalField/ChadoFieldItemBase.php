@@ -46,7 +46,7 @@ abstract class ChadoFieldItemBase extends TripalFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultStorageSettings() {
+  public static function defaultStorageSettings(): array {
     $settings = parent::defaultStorageSettings();
     $settings['storage_plugin_id'] = 'chado_storage';
     $settings['storage_plugin_settings']['base_table'] = '';
@@ -56,6 +56,9 @@ abstract class ChadoFieldItemBase extends TripalFieldItemBase {
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   The field storage settings form.
    */
   public function storageSettingsForm(array &$form, FormStateInterface $form_state, $has_data) {
     $elements = [];

@@ -54,7 +54,7 @@ class ChadoStringTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultFieldSettings() {
+  public static function defaultFieldSettings(): array {
     $settings = [];
     return $settings + parent::defaultFieldSettings();
   }
@@ -62,7 +62,7 @@ class ChadoStringTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultStorageSettings() {
+  public static function defaultStorageSettings(): array {
     $settings = parent::defaultStorageSettings();
     $settings['max_length'] = 255;
     $settings['storage_plugin_settings']['base_column'] = '';
@@ -72,7 +72,7 @@ class ChadoStringTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function generateSampleValue(FieldDefinitionInterface $field_definition) {
+  public static function generateSampleValue(FieldDefinitionInterface $field_definition): array {
     $value = [];
 
     $random = new Random();
@@ -85,7 +85,7 @@ class ChadoStringTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public function getConstraints() {
+  public function getConstraints(): array {
     $constraints = parent::getConstraints();
     // @todo this next line looks like a bug
     if ($max_length = $this->getSetting('max_length')) {
@@ -110,13 +110,13 @@ class ChadoStringTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function tripalTypes($field_definition) {
+  public static function tripalTypes($field_definition): array {
 
     $entity_type_id = $field_definition->getTargetEntityTypeId();
     $settings = $field_definition->getSetting('storage_plugin_settings');
     $base_table = $settings['base_table'];
     if (!$base_table) {
-      return;
+      return [];
     }
 
     // Get the base table columns needed for this field.

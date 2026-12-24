@@ -116,7 +116,7 @@ class ChadoEmbeddedEntityFormatter extends ChadoFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition) {
+  public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition): static {
     return new static(
       $plugin_id,
       $plugin_definition,
@@ -134,7 +134,7 @@ class ChadoEmbeddedEntityFormatter extends ChadoFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultSettings() {
+  public static function defaultSettings(): array {
     return [
       'view_mode' => 'default',
       'link' => FALSE,
@@ -144,7 +144,7 @@ class ChadoEmbeddedEntityFormatter extends ChadoFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public function settingsForm(array $form, FormStateInterface $form_state) {
+  public function settingsForm(array $form, FormStateInterface $form_state): array {
     $elements['view_mode'] = [
       '#type' => 'select',
       '#options' => $this->entityDisplayRepository->getViewModeOptions('tripal_entity'),
@@ -159,7 +159,7 @@ class ChadoEmbeddedEntityFormatter extends ChadoFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public function settingsSummary() {
+  public function settingsSummary(): array {
     $summary = [];
 
     $view_modes = $this->entityDisplayRepository->getViewModeOptions('tripal_entity');
@@ -172,7 +172,7 @@ class ChadoEmbeddedEntityFormatter extends ChadoFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public function viewElements(FieldItemListInterface $items, $langcode) {
+  public function viewElements(FieldItemListInterface $items, $langcode): array {
     parent::viewElements($items, $langcode);
     $view_mode = $this->getSetting('view_mode');
     $elements = [];

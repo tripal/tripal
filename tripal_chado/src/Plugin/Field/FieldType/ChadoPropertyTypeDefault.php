@@ -35,7 +35,7 @@ class ChadoPropertyTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function mainPropertyName() {
+  public static function mainPropertyName(): ?string {
     // The property that indicates if this field is empty.
     return 'value';
   }
@@ -43,7 +43,7 @@ class ChadoPropertyTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function mainDisplayPropertyName() {
+  public static function mainDisplayPropertyName(): string {
     // The property to use in the entity title/url.
     return 'value';
   }
@@ -51,7 +51,7 @@ class ChadoPropertyTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultStorageSettings() {
+  public static function defaultStorageSettings(): array {
     $settings = parent::defaultStorageSettings();
     $settings['storage_plugin_settings']['prop_table'] = '';
     return $settings;
@@ -60,7 +60,7 @@ class ChadoPropertyTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultFieldSettings() {
+  public static function defaultFieldSettings(): array {
     $settings = parent::defaultFieldSettings();
     // If this field needs to set a fixed value, set this to TRUE.
     // It indicates to the publishing step to include this field.
@@ -73,7 +73,7 @@ class ChadoPropertyTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function generateSampleValue(FieldDefinitionInterface $field_definition) {
+  public static function generateSampleValue(FieldDefinitionInterface $field_definition): array {
     $value = [];
 
     $random = new Random();
@@ -91,7 +91,7 @@ class ChadoPropertyTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function tripalTypes($field_definition) {
+  public static function tripalTypes($field_definition): array {
 
     // Create variables for easy access to settings.
     $entity_type_id = $field_definition->getTargetEntityTypeId();
@@ -102,7 +102,7 @@ class ChadoPropertyTypeDefault extends ChadoFieldItemBase {
     // If we don't have a base table then we're not ready to specify the
     // properties for this field.
     if (!$base_table) {
-      return;
+      return [];
     }
 
     // Get the base table columns needed for this field.
@@ -175,7 +175,7 @@ class ChadoPropertyTypeDefault extends ChadoFieldItemBase {
    *
    * @see \Drupal\tripal\TripalField\TripalFieldItemBase::tripalValuesTemplate()
    */
-  public function tripalValuesTemplate($field_definition, $default_value = NULL) {
+  public function tripalValuesTemplate($field_definition, $default_value = NULL): array {
     $prop_values = parent::tripalValuesTemplate($field_definition, $default_value);
 
     $settings = $field_definition->getSettings();

@@ -33,7 +33,7 @@ class ChadoSequenceChecksumTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function mainPropertyName() {
+  public static function mainPropertyName(): ?string {
     // The property that indicates if this field is empty.
     return 'md5checksum';
   }
@@ -41,7 +41,7 @@ class ChadoSequenceChecksumTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function mainDisplayPropertyName() {
+  public static function mainDisplayPropertyName(): string {
     // The property to use in the entity title/url.
     return 'md5checksum';
   }
@@ -49,7 +49,7 @@ class ChadoSequenceChecksumTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultFieldSettings() {
+  public static function defaultFieldSettings(): array {
     $settings = parent::defaultFieldSettings();
     $settings['termIdSpace'] = 'data';
     $settings['termAccession'] = '2190';
@@ -60,7 +60,7 @@ class ChadoSequenceChecksumTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultStorageSettings() {
+  public static function defaultStorageSettings(): array {
     $settings = parent::defaultStorageSettings();
     $settings['storage_plugin_settings']['base_table'] = 'feature';
     return $settings;
@@ -69,7 +69,7 @@ class ChadoSequenceChecksumTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function generateSampleValue(FieldDefinitionInterface $field_definition) {
+  public static function generateSampleValue(FieldDefinitionInterface $field_definition): array {
     $value = [];
 
     $value['record_id'] = 0;
@@ -82,7 +82,7 @@ class ChadoSequenceChecksumTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function tripalTypes($field_definition) {
+  public static function tripalTypes($field_definition): array {
     $entity_type_id = $field_definition->getTargetEntityTypeId();
 
     // Get the property terms by using the Chado table columns they map to.

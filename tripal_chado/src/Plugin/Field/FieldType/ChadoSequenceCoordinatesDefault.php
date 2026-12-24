@@ -35,7 +35,7 @@ class ChadoSequenceCoordinatesDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function mainPropertyName() {
+  public static function mainPropertyName(): ?string {
     // The property that indicates if this field is empty.
     return 'sequence_coordinates';
   }
@@ -43,7 +43,7 @@ class ChadoSequenceCoordinatesDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function mainDisplayPropertyName() {
+  public static function mainDisplayPropertyName(): string {
     // The property to use in the entity title/url.
     return 'sequence_coordinates';
   }
@@ -51,7 +51,7 @@ class ChadoSequenceCoordinatesDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultFieldSettings() {
+  public static function defaultFieldSettings(): array {
     $settings = parent::defaultFieldSettings();
     $settings['termIdSpace'] = 'data';
     $settings['termAccession'] = '2012';
@@ -61,7 +61,7 @@ class ChadoSequenceCoordinatesDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultStorageSettings() {
+  public static function defaultStorageSettings(): array {
     $settings = parent::defaultStorageSettings();
     $settings['storage_plugin_settings']['base_table'] = 'feature';
     return $settings;
@@ -70,7 +70,7 @@ class ChadoSequenceCoordinatesDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function generateSampleValue(FieldDefinitionInterface $field_definition) {
+  public static function generateSampleValue(FieldDefinitionInterface $field_definition): array {
     $value = [];
 
     $value['record_id'] = 0;
@@ -94,7 +94,7 @@ class ChadoSequenceCoordinatesDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function tripalTypes($field_definition) {
+  public static function tripalTypes($field_definition): array {
 
     // Create variables for easy access to settings.
     $entity_type_id = $field_definition->getTargetEntityTypeId();
@@ -105,7 +105,7 @@ class ChadoSequenceCoordinatesDefault extends ChadoFieldItemBase {
     // If we don't have a base table then we're not ready to specify the
     // properties for this field.
     if (!$base_table) {
-      return;
+      return [];
     }
 
     // Get the property terms by using the Chado table columns they map to.

@@ -35,7 +35,7 @@ class ChadoAssayFormatterDefault extends ChadoFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultSettings() {
+  public static function defaultSettings(): array {
     $settings = parent::defaultSettings();
     $settings['token_string'] = '[name]';
     return $settings;
@@ -44,7 +44,7 @@ class ChadoAssayFormatterDefault extends ChadoFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public function viewElements(FieldItemListInterface $items, $langcode) {
+  public function viewElements(FieldItemListInterface $items, $langcode): array {
     parent::viewElements($items, $langcode);
     $list = [];
     $token_string = $this->getSetting('token_string');

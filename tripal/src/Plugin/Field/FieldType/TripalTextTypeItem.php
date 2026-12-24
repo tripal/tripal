@@ -32,7 +32,7 @@ class TripalTextTypeItem extends TripalFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultFieldSettings() {
+  public static function defaultFieldSettings(): array {
     $settings = [];
     return $settings + parent::defaultFieldSettings();
   }
@@ -40,7 +40,7 @@ class TripalTextTypeItem extends TripalFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultStorageSettings() {
+  public static function defaultStorageSettings(): array {
     $settings = [
       'storage_plugin_id' => 'drupal_sql_storage',
     ];
@@ -50,7 +50,7 @@ class TripalTextTypeItem extends TripalFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function generateSampleValue(FieldDefinitionInterface $field_definition) {
+  public static function generateSampleValue(FieldDefinitionInterface $field_definition): array {
     $value = [];
 
     $random = new Random();
@@ -63,7 +63,7 @@ class TripalTextTypeItem extends TripalFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function tripalTypes($field_definition) {
+  public static function tripalTypes($field_definition): array {
     $entity_type_id = $field_definition->getTargetEntityTypeId();
     $storage_settings = $field_definition->getSettings();
     $termIdSpace = $storage_settings['termIdSpace'];

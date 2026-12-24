@@ -40,7 +40,7 @@ abstract class TripalFormatterBase extends FormatterBase {
    *
    * Retrieves and stores the value of max_delta specific to this field.
    */
-  public function viewElements(FieldItemListInterface $items, $langcode) {
+  public function viewElements(FieldItemListInterface $items, $langcode): array {
     // Obtain the field type object from the first item.
     /** @var ?Drupal\tripal_chado\Plugin\Field\FieldType\ChadoXxxxxTypeDefault */
     $first_item = $items->first();
@@ -49,6 +49,9 @@ abstract class TripalFormatterBase extends FormatterBase {
     if (is_object($first_item)) {
       $this->max_delta = $first_item->getFieldMaxDelta();
     }
+
+    // Placeholder return value.
+    return [];
   }
 
   /**

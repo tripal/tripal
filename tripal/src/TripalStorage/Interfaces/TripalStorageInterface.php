@@ -71,7 +71,7 @@ interface TripalStorageInterface extends PluginInspectionInterface {
    * @return bool
    *   Returns true if no errors were encountered and false otherwise.
    */
-  public function addFieldDefinition(string $field_name, object $field_definition);
+  public function addFieldDefinition(string $field_name, object $field_definition): bool;
 
   /**
    * Retrieves the stored field definition of a given field.
@@ -99,7 +99,7 @@ interface TripalStorageInterface extends PluginInspectionInterface {
    * @return array
    *   Array of \Drupal\tripal\Base\StoragePropertyTypeBase objects.
    */
-  public function getStoredTypes();
+  public function getStoredTypes(): array;
 
   /**
    * Returns a list of property types that should not be stored in Drupal.
@@ -113,7 +113,7 @@ interface TripalStorageInterface extends PluginInspectionInterface {
    * @return array
    *   Array of \Drupal\tripal\Base\StoragePropertyTypeBase objects.
    */
-  public function getNonStoredTypes();
+  public function getNonStoredTypes(): array;
 
   /**
    * Returns a list of property values for stored types.
@@ -222,7 +222,7 @@ interface TripalStorageInterface extends PluginInspectionInterface {
    *   same format as the $values argument but with all value objects set
    *   where values were found.
    */
-  public function findValues($values);
+  public function findValues($values): array;
 
   /**
    * Performs validation checks on values.
@@ -233,7 +233,7 @@ interface TripalStorageInterface extends PluginInspectionInterface {
    * @return array
    *   An array of \Symfony\Component\Validator\ConstraintViolation objects.
    */
-  public function validateValues($values);
+  public function validateValues($values): array;
 
   /**
    * Marks which properties should be stored in the Drupal field tables.
@@ -284,7 +284,7 @@ interface TripalStorageInterface extends PluginInspectionInterface {
    *   A new form array definition containing the form elements to add
    *   to the publish form.
    */
-  public function publishForm($form, FormStateInterface &$form_state);
+  public function publishForm($form, FormStateInterface &$form_state): array;
 
   /**
    * Handles validation of the publish form elements.

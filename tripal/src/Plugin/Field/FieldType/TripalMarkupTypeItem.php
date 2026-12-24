@@ -38,7 +38,7 @@ class TripalMarkupTypeItem extends TripalFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultFieldSettings() {
+  public static function defaultFieldSettings(): array {
     $settings = parent::defaultFieldSettings();
 
     $settings['termIdSpace'] = 'schema';
@@ -55,7 +55,7 @@ class TripalMarkupTypeItem extends TripalFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultStorageSettings() {
+  public static function defaultStorageSettings(): array {
     $settings = [
       'storage_plugin_id' => 'drupal_sql_storage',
     ];
@@ -84,7 +84,7 @@ class TripalMarkupTypeItem extends TripalFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function tripalTypes($field_definition) {
+  public static function tripalTypes($field_definition): array {
     $entity_type_id = $field_definition->getTargetEntityTypeId();
 
     return [
@@ -95,7 +95,7 @@ class TripalMarkupTypeItem extends TripalFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function generateSampleValue(FieldDefinitionInterface $field_definition) {
+  public static function generateSampleValue(FieldDefinitionInterface $field_definition): array {
     $values = [];
 
     $values[] = [

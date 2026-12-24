@@ -24,7 +24,7 @@ class ChadoPubWidgetDefault extends ChadoWidgetBase {
   /**
    * {@inheritdoc}
    */
-  public function formElement(FieldItemListInterface $items, $delta, array $element, array &$form, FormStateInterface $form_state) {
+  public function formElement(FieldItemListInterface $items, $delta, array $element, array &$form, FormStateInterface $form_state): array {
 
     // Get the field settings.
     $field_definition = $items[$delta]->getFieldDefinition();
@@ -109,7 +109,7 @@ class ChadoPubWidgetDefault extends ChadoWidgetBase {
   /**
    * {@inheritDoc}
    */
-  public function massageFormValues(array $values, array $form, FormStateInterface $form_state) {
+  public function massageFormValues(array $values, array $form, FormStateInterface $form_state): array {
     $values = $this->genericSelectMassageFormValues('pub_id', $values);
     return $this->massageLinkingFormValues('pub_id', $values, $form_state);
   }
@@ -117,21 +117,21 @@ class ChadoPubWidgetDefault extends ChadoWidgetBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultSettings() {
+  public static function defaultSettings(): array {
     return self::defaultSelectSettings() + parent::defaultSettings();
   }
 
   /**
    * {@inheritdoc}
    */
-  public function settingsForm(array $form, FormStateInterface $form_state) {
+  public function settingsForm(array $form, FormStateInterface $form_state): array {
     return $this->selectSettingsForm($form, $form_state) + parent::settingsForm($form, $form_state);
   }
 
   /**
    * {@inheritdoc}
    */
-  public function settingsSummary() {
+  public function settingsSummary(): array {
     return $this->selectSettingsSummary() + parent::settingsSummary();
   }
 }

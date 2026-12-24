@@ -35,7 +35,7 @@ class ChadoOrganismFormatterDefault extends ChadoFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultSettings() {
+  public static function defaultSettings(): array {
     $settings = parent::defaultSettings();
     $settings['token_string'] = '<i>[genus] [species]</i> [infratype_abbrev] <i>[infraname]</i>';
     return $settings;
@@ -44,7 +44,7 @@ class ChadoOrganismFormatterDefault extends ChadoFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public function viewElements(FieldItemListInterface $items, $langcode) {
+  public function viewElements(FieldItemListInterface $items, $langcode): array {
     parent::viewElements($items, $langcode);
     $list = [];
     $token_string = $this->getSetting('token_string');

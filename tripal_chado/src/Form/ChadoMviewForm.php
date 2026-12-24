@@ -14,7 +14,7 @@ class ChadoMviewForm extends FormBase {
   /**
    * {@inheritdoc}
    */
-  public function getFormId() {
+  public function getFormId(): string {
     return 'chado_mview_form';
   }
 
@@ -22,7 +22,7 @@ class ChadoMviewForm extends FormBase {
   /**
    * A Form to Create/Edit a Custom table.
    */
-  public function buildForm(array $form, FormStateInterface $form_state, $mview_id = null) {
+  public function buildForm(array $form, FormStateInterface $form_state, $mview_id = null): array {
 
     $chado = \Drupal::service('tripal_chado.database');
 

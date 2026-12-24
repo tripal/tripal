@@ -23,7 +23,7 @@ class ChadoIntegerFormatterDefault extends DefaultTripalIntegerTypeFormatter {
   /**
    * {@inheritDoc}
    */
-  public function viewElements(FieldItemListInterface $items, $langcode) {
+  public function viewElements(FieldItemListInterface $items, $langcode): array {
     return parent::viewElements($items, $langcode);
   }
 }

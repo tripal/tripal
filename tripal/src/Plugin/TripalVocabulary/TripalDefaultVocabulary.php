@@ -60,7 +60,7 @@ class TripalDefaultVocabulary extends TripalVocabularyBase {
   /**
    * {@inheritDoc}
    */
-  public function getIdSpaceNames() {
+  public function getIdSpaceNames(): array {
     $cv = $this->loadVocab();
     $idspaces = unserialize($cv['idspaces']);
     return $idspaces;
@@ -69,7 +69,7 @@ class TripalDefaultVocabulary extends TripalVocabularyBase {
   /**
    * {@inheritDoc}
    */
-  public function getLabel() {
+  public function getLabel(): ?string {
     $cv = $this->loadVocab();
     return $cv['label'];
   }
@@ -77,7 +77,7 @@ class TripalDefaultVocabulary extends TripalVocabularyBase {
   /**
    * {@inheritDoc}
    */
-  public function recordExists() {
+  public function recordExists(): bool {
     $cv = $this->loadVocab();
     if ($cv and $cv['name'] == $this->getName()) {
       return TRUE;
@@ -88,7 +88,7 @@ class TripalDefaultVocabulary extends TripalVocabularyBase {
   /**
    * {@inheritDoc}
    */
-  public function isValid() {
+  public function isValid(): bool {
 
     // Make sure the name of this collection does not exceeed the allowed
     // size in Chado.
@@ -128,14 +128,15 @@ class TripalDefaultVocabulary extends TripalVocabularyBase {
   /**
    * {@inheritdoc}
    */
-  public function getTerms($name, $exact = TRUE) {
+  public function getTerms($name, $exact = TRUE): array {
     $this->messageLogger->warning('The TripalDefaultVocabulary::getTerms() function is currently not implemented');
+    return [];
   }
 
   /**
    * {@inheritDoc}
    */
-  public function setURL($url) {
+  public function setURL($url): bool {
     // @todo there may be a problem in the future if we are able to
     // associate borrowed terms with a vocabulary.  If we
     // add the ID space of borrowed terms to a vocabulary then
@@ -180,7 +181,7 @@ class TripalDefaultVocabulary extends TripalVocabularyBase {
   /**
    * {@inheritDoc}
    */
-  public function getURL() {
+  public function getURL(): ?string {
     $cv = $this->loadVocab();
     return $cv['url'];
   }
@@ -188,7 +189,7 @@ class TripalDefaultVocabulary extends TripalVocabularyBase {
   /**
    * {@inheritDoc}
    */
-  public function setLabel($label) {
+  public function setLabel($label): bool {
     // Don't set a value for a vocabulary that isn't valid.
     if (!$this->is_valid) {
       return FALSE;
@@ -244,7 +245,7 @@ class TripalDefaultVocabulary extends TripalVocabularyBase {
   /**
    * {@inheritDoc}
    */
-  public function addIdSpace($idSpace) {
+  public function addIdSpace($idSpace): bool {
 
     // Get the ID collection for this idSpace and if it exists
     // then add the idSpace to our list.
@@ -266,9 +267,11 @@ class TripalDefaultVocabulary extends TripalVocabularyBase {
   /**
    * {@inheritDoc}
    */
-  public function removeIdSpace($idSpace) {
+  public function removeIdSpace($idSpace): bool {
     $idspaces = $this->getIdSpaceNames();
+    $found = FALSE;
     if (in_array($idSpace, $idspaces)) {
+      $found = TRUE;
       $idspaces = array_diff($idspaces, [$idSpace]);
       $conn = \Drupal::service('database');
       $update = $conn->update('tripal_terms_vocabs');
@@ -276,6 +279,7 @@ class TripalDefaultVocabulary extends TripalVocabularyBase {
       $update = $update->condition('name', $this->getName(), '=');
       $update->execute();
     }
+    return $found;
   }
 
 }

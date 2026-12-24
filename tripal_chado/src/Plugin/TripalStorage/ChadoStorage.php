@@ -108,8 +108,8 @@ class ChadoStorage extends TripalStorageBase implements TripalStorageInterface {
    *
    * @{inheritdoc}
    */
-  public function addFieldDefinition(string $field_name, object $field_definition) {
-    parent::addFieldDefinition($field_name, $field_definition);
+  public function addFieldDefinition(string $field_name, object $field_definition): bool {
+    $result = parent::addFieldDefinition($field_name, $field_definition);
 
     // Now check if the field debugger should be enabled for this
     // particular field.
@@ -121,6 +121,7 @@ class ChadoStorage extends TripalStorageBase implements TripalStorageInterface {
         ['drupal_set_message' => TRUE, 'logger' => FALSE]
       );
     }
+    return $result;
   }
 
   /**
@@ -128,7 +129,7 @@ class ChadoStorage extends TripalStorageBase implements TripalStorageInterface {
    *
    * @see \Drupal\tripal\TripalStorage\Interfaces\TripalStorageInterface::getStoredTypes()
    */
-  public function getStoredTypes() {
+  public function getStoredTypes(): array {
     return $this->getStoredTypesFilter(TRUE);
   }
 
@@ -137,7 +138,7 @@ class ChadoStorage extends TripalStorageBase implements TripalStorageInterface {
    *
    * @see \Drupal\tripal\TripalStorage\Interfaces\TripalStorageInterface::getNonStoredTypes()
    */
-  public function getNonStoredTypes() {
+  public function getNonStoredTypes(): array {
     return $this->getStoredTypesFilter(FALSE);
   }
 
@@ -418,7 +419,7 @@ class ChadoStorage extends TripalStorageBase implements TripalStorageInterface {
    *     basis, key is table name. If present, these override global_max_delta.
    *   - inhibit = Publish no records if the number exceeds max_delta.
    */
-  public function findValues($values, array $main_property_names = [], array $record_ids = [], array $options = []) {
+  public function findValues($values, array $main_property_names = [], array $record_ids = [], array $options = []): array {
 
     // Setup field debugging.
     $this->field_debugger->printHeader('Find');
@@ -1405,7 +1406,7 @@ class ChadoStorage extends TripalStorageBase implements TripalStorageInterface {
   /**
    * {@inheritDoc}
    */
-  public function validateValues($values) {
+  public function validateValues($values): array {
 
     $this->field_debugger->printHeader('Validate');
     $this->field_debugger->summarizeChadoStorage($this, 'At the beginning of ChadoStorage::validateValues');
@@ -1428,7 +1429,7 @@ class ChadoStorage extends TripalStorageBase implements TripalStorageInterface {
    *
    * @see \Drupal\tripal\TripalStorage\Interfaces\TripalStorageInterface::publishForm()
    */
-  public function publishForm($form, FormStateInterface &$form_state) {
+  public function publishForm($form, FormStateInterface &$form_state): array {
 
     $chado_schemas = [];
     $chado = \Drupal::service('tripal_chado.database');

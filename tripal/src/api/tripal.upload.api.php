@@ -153,9 +153,9 @@ function tripal_file_upload($type, $filename, $action = NULL, $chunk = 0) {
   $user = \Drupal::currentUser();
   $uid = $user->id();
 
-  $module = \Drupal::request()->get('module', '');
-  $file_size = \Drupal::request()->get('file_size', '');
-  $chunk_size = \Drupal::request()->get('chunk_size', '');
+  $module = \Drupal::request()->query->get('module', '');
+  $file_size = \Drupal::request()->query->get('file_size', '');
+  $chunk_size = \Drupal::request()->query->get('chunk_size', '');
 
   // This will create the user's directory if it does not exist yet.
   if (!tripal_is_user_files_dir_writeable($uid)) {

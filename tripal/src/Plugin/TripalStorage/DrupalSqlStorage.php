@@ -60,7 +60,7 @@ class DrupalSqlStorage extends TripalStorageBase implements TripalStorageInterfa
   /**
    * {@inheritDoc}
    */
-  public function findValues($values) {
+  public function findValues($values): array {
     /** @todo implement this function properly **/
     return $values;
   }
@@ -86,7 +86,7 @@ class DrupalSqlStorage extends TripalStorageBase implements TripalStorageInterfa
   /**
    * {@inheritDoc}
    */
-  public function validateValues($values) {
+  public function validateValues($values): array {
     // No need to do anything here.  This is handled by the
     // default SQL storage provided by Drupal.
     $violations = [];
@@ -96,7 +96,7 @@ class DrupalSqlStorage extends TripalStorageBase implements TripalStorageInterfa
   /**
    * {@inheritDoc}
    */
-  public function getStoredTypes() {
+  public function getStoredTypes(): array {
 
     // All types are stored for this storage backend.
     // Thus we can return all of them!
@@ -106,7 +106,7 @@ class DrupalSqlStorage extends TripalStorageBase implements TripalStorageInterfa
   /**
    * {@inheritDoc}
    */
-  public function getNonStoredTypes() {
+  public function getNonStoredTypes(): array {
 
     // All types are stored for this storage backend.
     // Thus this function returns nothing.

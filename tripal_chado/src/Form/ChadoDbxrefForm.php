@@ -27,7 +27,7 @@ class ChadoDbxrefForm extends FormBase {
   /**
    * {@inheritdoc}
    */
-  public static function create(ContainerInterface $container) {
+  public static function create(ContainerInterface $container): static {
     return new static(
       $container->get('tripal_chado.chado_buddy')
     );
@@ -46,7 +46,7 @@ class ChadoDbxrefForm extends FormBase {
   /**
    * {@inheritdoc}
    */
-  public function getFormId() {
+  public function getFormId(): string {
     return 'chado_dbxref_form';
   }
 

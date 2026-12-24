@@ -78,7 +78,7 @@ class TripalEntityPublishForm extends FormBase {
    *
    * @return static
    */
-  public static function create(ContainerInterface $container) {
+  public static function create(ContainerInterface $container): static {
     return new static(
       $container->get('database'),
       $container->get('state'),
@@ -114,7 +114,7 @@ class TripalEntityPublishForm extends FormBase {
   /**
    * {@inheritdoc}
    */
-  public function getFormId() {
+  public function getFormId(): string {
     return 'content_bio_data_publish_form';
   }
 
@@ -126,7 +126,7 @@ class TripalEntityPublishForm extends FormBase {
    * @param Drupal\Core\Form\FormStateInterface $form_state
    *   The form state object.
    */
-  public function buildForm(array $form, FormStateInterface $form_state) {
+  public function buildForm(array $form, FormStateInterface $form_state): array {
     $bundles = [];
     $datastores = [];
     $publish_form_defaults = $this->state->get('tripal_publish_form_defaults', []);

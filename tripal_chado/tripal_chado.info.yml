@@ -1,8 +1,8 @@
 name: 'Tripal Chado'
 type: 'module'
 description: 'Chado integration for Tripal.'
-core_version_requirement: '^10.6 || ^11.3'
-php: 8.2
+core_version_requirement: '^11.4 || ^12.0'
+php: 8.3
 package: 'Tripal'
 version: '4.0.alpha5'
 dependencies:

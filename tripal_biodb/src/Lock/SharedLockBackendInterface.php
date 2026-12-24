@@ -50,7 +50,7 @@ interface SharedLockBackendInterface extends LockBackendInterface, LockInfoInter
     $timeout = 30.0,
     string $owner = '',
     ?int $pid = NULL,
-  );
+  ): bool;
 
   /**
    * Acquires a shared lock.

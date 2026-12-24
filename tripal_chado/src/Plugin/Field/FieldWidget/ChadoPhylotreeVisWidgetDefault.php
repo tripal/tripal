@@ -27,7 +27,7 @@ class ChadoPhylotreeVisWidgetDefault extends ChadoWidgetBase {
   /**
    * {@inheritdoc}
    */
-  public function formElement(FieldItemListInterface $items, $delta, array $element, array &$form, FormStateInterface $form_state) {
+  public function formElement(FieldItemListInterface $items, $delta, array $element, array &$form, FormStateInterface $form_state): array {
 
     // Get the field settings.
     $field_definition = $items[$delta]->getFieldDefinition();
@@ -362,7 +362,7 @@ class ChadoPhylotreeVisWidgetDefault extends ChadoWidgetBase {
   /**
    * {@inheritDoc}
    */
-  public function massageFormValues(array $values, array $form, FormStateInterface $form_state) {
+  public function massageFormValues(array $values, array $form, FormStateInterface $form_state): array {
 
     // Convert the individual formatter settings from the widget form
     // into a single json string. Delta is hardcoded as zero because

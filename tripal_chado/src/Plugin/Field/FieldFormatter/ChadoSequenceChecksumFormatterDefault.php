@@ -24,7 +24,7 @@ class ChadoSequenceChecksumFormatterDefault extends ChadoFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultSettings() {
+  public static function defaultSettings(): array {
     $settings = parent::defaultSettings();
     $settings['case_setting'] = '0';
     return $settings;
@@ -33,7 +33,7 @@ class ChadoSequenceChecksumFormatterDefault extends ChadoFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public function viewElements(FieldItemListInterface $items, $langcode) {
+  public function viewElements(FieldItemListInterface $items, $langcode): array {
     $elements = [];
     $case_setting = $this->getSetting('case_setting');
     foreach($items as $delta => $item) {
@@ -58,7 +58,7 @@ class ChadoSequenceChecksumFormatterDefault extends ChadoFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public function settingsForm(array $form, FormStateInterface $form_state) {
+  public function settingsForm(array $form, FormStateInterface $form_state): array {
     $form = parent::settingsForm($form, $form_state);
 
     $form['case_setting'] = [
@@ -76,7 +76,7 @@ class ChadoSequenceChecksumFormatterDefault extends ChadoFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public function settingsSummary() {
+  public function settingsSummary(): array {
     $summary = parent::settingsSummary();
     $summary[] = $this->t('Set display format');
     return $summary;

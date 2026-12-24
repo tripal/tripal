@@ -19,14 +19,14 @@ class TripalImporterForm implements FormInterface {
   /**
    * {@inheritdoc}
    */
-  public function getFormID() {
+  public function getFormID(): string {
     return 'tripal_admin_form_tripalimporter';
   }
 
   /**
    * {@inheritdoc}
    */
-  public function buildForm(array $form, FormStateInterface $form_state, $plugin_id = NULL, $param_1 = NULL) {
+  public function buildForm(array $form, FormStateInterface $form_state, $plugin_id = NULL, $param_1 = NULL): array {
 
     if (!$plugin_id) {
       return $form;
@@ -241,16 +241,16 @@ class TripalImporterForm implements FormInterface {
 
     // Get the form values for the file.
     if (array_key_exists('file_local', $importer_def) and $importer_def['file_local'] == TRUE) {
-      $file_local = trim($form_values['file_local']);
+      $file_local = trim($form_values['file_local'] ?? '');
     }
     if (array_key_exists('file_upload', $importer_def) and $importer_def['file_upload'] == TRUE) {
-      $file_upload = trim($form_values['file_upload']);
+      $file_upload = trim($form_values['file_upload'] ?? '');
       if (array_key_exists('file_upload_existing', $form_values) and $form_values['file_upload_existing']) {
         $file_existing = trim($form_values['file_upload_existing']);
       }
     }
     if (array_key_exists('file_remote', $importer_def) and $importer_def['file_remote'] == TRUE) {
-      $file_remote = trim($form_values['file_remote']);
+      $file_remote = trim($form_values['file_remote'] ?? '');
     }
 
     // Sumbit a job for this loader.
@@ -298,16 +298,16 @@ class TripalImporterForm implements FormInterface {
 
     // Determine which file source was specified.
     if (array_key_exists('file_local', $importer_def) and $importer_def['file_local'] == TRUE) {
-      $file_local = trim($form_values['file_local']);
+      $file_local = trim($form_values['file_local'] ?? '');
     }
     if (array_key_exists('file_upload', $importer_def) and $importer_def['file_upload'] == TRUE) {
-      $file_upload = trim($form_values['file_upload']);
+      $file_upload = trim($form_values['file_upload'] ?? '');
       if (array_key_exists('file_upload_existing', $form_values) and $form_values['file_upload_existing']) {
         $file_existing = $form_values['file_upload_existing'];
       }
     }
     if (array_key_exists('file_remote', $importer_def) and $importer_def['file_remote'] == TRUE) {
-      $file_remote = trim($form_values['file_remote']);
+      $file_remote = trim($form_values['file_remote'] ?? '');
     }
 
     // How many methods were specified for the source of the file?

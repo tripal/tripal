@@ -42,7 +42,7 @@ class TripalStorageManager extends DefaultPluginManager {
   /**
    * {@inheritdoc}
    */
-  public function getInstance(array $options) {
+  public function getInstance(array $options): object|false {
     $plugin_id = $options['plugin_id'];
     return $this->createInstance($plugin_id, $options);
   }

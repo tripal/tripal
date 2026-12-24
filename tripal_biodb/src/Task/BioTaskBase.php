@@ -166,7 +166,7 @@ abstract class BioTaskBase implements BioTaskInterface {
    * @return string
    *   The name of the class that should be used.
    */
-  public function getTripalDbxClass($class) {
+  public function getTripalDbxClass($class): string {
     static $classes = [
       'Connection' => TripalDbxConnection::class,
     ];

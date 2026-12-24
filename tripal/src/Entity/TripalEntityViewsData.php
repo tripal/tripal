@@ -12,8 +12,11 @@ class TripalEntityViewsData extends EntityViewsData implements EntityViewsDataIn
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   The Views data for Tripal Content entities.
    */
-  public function getViewsData() {
+  public function getViewsData(): array {
     $data = parent::getViewsData();
 
     $data['tripal_entity']['table']['base'] = array(

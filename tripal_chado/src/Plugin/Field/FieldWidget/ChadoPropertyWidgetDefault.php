@@ -25,7 +25,7 @@ class ChadoPropertyWidgetDefault extends ChadoWidgetBase {
   /**
    * {@inheritdoc}
    */
-  public function formElement(FieldItemListInterface $items, $delta, array $element, array &$form, FormStateInterface $form_state) {
+  public function formElement(FieldItemListInterface $items, $delta, array $element, array &$form, FormStateInterface $form_state): array {
 
     // Get the field settings.
     $field_definition = $items[$delta]->getFieldDefinition();
@@ -113,7 +113,7 @@ class ChadoPropertyWidgetDefault extends ChadoWidgetBase {
   /**
    * {@inheritDoc}
    */
-  public function massageFormValues(array $values, array $form, FormStateInterface $form_state) {
+  public function massageFormValues(array $values, array $form, FormStateInterface $form_state): array {
 
     // The text_format element returns an item consisting of both a value and a
     // format. We only want to keep the format.
@@ -140,7 +140,7 @@ class ChadoPropertyWidgetDefault extends ChadoWidgetBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultSettings() {
+  public static function defaultSettings(): array {
     return [
       'filter_format' => 'basic_html',
       'num_rows' => 3,
@@ -150,7 +150,7 @@ class ChadoPropertyWidgetDefault extends ChadoWidgetBase {
   /**
    * {@inheritdoc}
    */
-  public function settingsForm(array $form, FormStateInterface $form_state) {
+  public function settingsForm(array $form, FormStateInterface $form_state): array {
 
     // Get all the filter formats available for the current site.
     $options = [];
@@ -188,7 +188,7 @@ class ChadoPropertyWidgetDefault extends ChadoWidgetBase {
   /**
    * {@inheritdoc}
    */
-  public function settingsSummary() {
+  public function settingsSummary(): array {
     $summary = [];
 
     $format = $this->getSetting('filter_format');
