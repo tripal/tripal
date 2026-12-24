@@ -195,7 +195,7 @@ RUN composer create-project drupal/recommended-project:${drupalversion} --stabil
   && if [ "${drupalversion%%.*}" = "11" ]; then \
        composerpackages="$composerpackages drupal/gin_toolbar drupal/gin"; \
      else \
-       composerpackages="$composerpackages drupal/olivero;" \
+       composerpackages="$composerpackages drupal/olivero"; \
      fi \
   && packages="${requiredcomposerpackages} ${composerpackages}" \
   && composer require --dev $packages \
