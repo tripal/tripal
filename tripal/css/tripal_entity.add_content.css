@@ -3,7 +3,8 @@
 #tripal-entity-add-content .admin-item .admin-item__title {
   display: none;
 }
-#block-gin-content #tripal-entity-add-content .admin-item .admin-item__title {
+:is(#block-gin-content, #block-default-admin-content)
+#tripal-entity-add-content .admin-item .admin-item__title {
   display: contents;
 }
 
@@ -20,15 +21,17 @@ html.gin--dark-mode #tripal-entity-add-content #category-General .admin-item .ad
   color: var(--tripalcontent-category1-solid-dark);
 }
 /** -- Arrow icon */
-#block-gin-content #tripal-entity-add-content #category-General .admin-item .admin-item__link::before {
+:is(#block-gin-content, #block-default-admin-content)
+#tripal-entity-add-content #category-General .admin-item .admin-item__link::before {
   background: var(--tripalcontent-category1-solid);
 }
 html.gin--dark-mode #tripal-entity-add-content #category-General .admin-item .admin-item__link::before {
   background: var(--tripalcontent-category1-solid-dark);
 }
 /** -- Hover effect */
-#block-gin-content #tripal-entity-add-content #category-General .admin-item .admin-item__link:hover,
-#block-gin-content #tripal-entity-add-content #category-General .admin-item .admin-item__link:focus {
+:is(#block-gin-content, #block-default-admin-content)
+#tripal-entity-add-content #category-General .admin-item .admin-item__link:hover,
+#tripal-entity-add-content #category-General .admin-item .admin-item__link:focus {
   background: var(--tripalcontent-category1-soft);
 }
 #tripal-entity-add-content #category-General .admin-item .admin-item__link:hover~.admin-item__description,
@@ -60,7 +63,8 @@ html.gin--dark-mode #tripal-entity-add-content #category-Germplasm .admin-item .
 }
 
 /** -- Arrow icon */
-#block-gin-content #tripal-entity-add-content #category-Germplasm .admin-item .admin-item__link::before {
+:is(#block-gin-content, #block-default-admin-content)
+#tripal-entity-add-content #category-Germplasm .admin-item .admin-item__link::before {
   background: var(--tripalcontent-category2-solid);
 }
 
@@ -69,8 +73,9 @@ html.gin--dark-mode #tripal-entity-add-content #category-Germplasm .admin-item .
 }
 
 /** -- Hover effect */
-#block-gin-content #tripal-entity-add-content #category-Germplasm .admin-item .admin-item__link:hover,
-#block-gin-content #tripal-entity-add-content #category-Germplasm .admin-item .admin-item__link:focus {
+:is(#block-gin-content, #block-default-admin-content)
+#tripal-entity-add-content #category-Germplasm .admin-item .admin-item__link:hover,
+#tripal-entity-add-content #category-Germplasm .admin-item .admin-item__link:focus {
   background: var(--tripalcontent-category2-soft);
 }
 
@@ -104,7 +109,8 @@ html.gin--dark-mode #tripal-entity-add-content #category-Genomic .admin-item .ad
 }
 
 /** -- Arrow icon */
-#block-gin-content #tripal-entity-add-content #category-Genomic .admin-item .admin-item__link::before {
+:is(#block-gin-content, #block-default-admin-content)
+#tripal-entity-add-content #category-Genomic .admin-item .admin-item__link::before {
   background: var(--tripalcontent-category3-solid);
 }
 
@@ -113,8 +119,9 @@ html.gin--dark-mode #tripal-entity-add-content #category-Genomic .admin-item .ad
 }
 
 /** -- Hover effect */
-#block-gin-content #tripal-entity-add-content #category-Genomic .admin-item .admin-item__link:hover,
-#block-gin-content #tripal-entity-add-content #category-Genomic .admin-item .admin-item__link:focus {
+:is(#block-gin-content, #block-default-admin-content)
+#tripal-entity-add-content #category-Genomic .admin-item .admin-item__link:hover,
+#tripal-entity-add-content #category-Genomic .admin-item .admin-item__link:focus {
   background: var(--tripalcontent-category3-soft);
 }
 
@@ -148,7 +155,8 @@ html.gin--dark-mode #tripal-entity-add-content #category-Genetic .admin-item .ad
 }
 
 /** -- Arrow icon */
-#block-gin-content #tripal-entity-add-content #category-Genetic .admin-item .admin-item__link::before {
+:is(#block-gin-content, #block-default-admin-content)
+#tripal-entity-add-content #category-Genetic .admin-item .admin-item__link::before {
   background: var(--tripalcontent-category4-solid);
 }
 
@@ -157,8 +165,9 @@ html.gin--dark-mode #tripal-entity-add-content #category-Genetic .admin-item .ad
 }
 
 /** -- Hover effect */
-#block-gin-content #tripal-entity-add-content #category-Genetic .admin-item .admin-item__link:hover,
-#block-gin-content #tripal-entity-add-content #category-Genetic .admin-item .admin-item__link:focus {
+:is(#block-gin-content, #block-default-admin-content)
+#tripal-entity-add-content #category-Genetic .admin-item .admin-item__link:hover,
+#tripal-entity-add-content #category-Genetic .admin-item .admin-item__link:focus {
   background: var(--tripalcontent-category4-soft);
 }
 
@@ -192,7 +201,8 @@ html.gin--dark-mode #tripal-entity-add-content #category-Expression .admin-item 
 }
 
 /** -- Arrow icon */
-#block-gin-content #tripal-entity-add-content #category-Expression .admin-item .admin-item__link::before {
+:is(#block-gin-content, #block-default-admin-content)
+#tripal-entity-add-content #category-Expression .admin-item .admin-item__link::before {
   background: var(--tripalcontent-category5-solid);
 }
 
@@ -201,8 +211,9 @@ html.gin--dark-mode #tripal-entity-add-content #category-Expression .admin-item 
 }
 
 /** -- Hover effect */
-#block-gin-content #tripal-entity-add-content #category-Expression .admin-item .admin-item__link:hover,
-#block-gin-content #tripal-entity-add-content #category-Expression .admin-item .admin-item__link:focus {
+:is(#block-gin-content, #block-default-admin-content)
+#tripal-entity-add-content #category-Expression .admin-item .admin-item__link:hover,
+#tripal-entity-add-content #category-Expression .admin-item .admin-item__link:focus {
   background: var(--tripalcontent-category5-soft);
 }
 
