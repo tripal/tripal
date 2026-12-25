@@ -35,8 +35,11 @@ abstract class TripalFieldItemBase extends FieldItemBase implements TripalFieldI
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   The default field settings.
    */
-  public static function defaultFieldSettings(): array {
+  public static function defaultFieldSettings() {
     $settings = [
       'termIdSpace' => '',
       'termAccession' => '',
