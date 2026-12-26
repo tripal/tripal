@@ -56,8 +56,8 @@ class ChadoCheckTermsAgainstYamlTest extends ChadoTestKernelBase {
    * {@inheritdoc}
    */
   protected function setUp(): void {
-    if (version_compare(\Drupal::VERSION, 12.0) > 0) {
-      $this->markTestSkipped('Legacy drush tests only apply to Drupal 11.x');
+    if (version_compare(\Drupal::VERSION, '11.5-dev', '>=')) {
+      $this->markTestSkipped('Legacy drush tests only apply to Drupal <=11.4');
     }
 
     parent::setUp();
