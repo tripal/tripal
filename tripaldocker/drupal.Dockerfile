@@ -175,8 +175,16 @@ ENV COMPOSER_ALLOW_SUPERUSER=1
 
 ## Install composer and Drush.
 WORKDIR /var/www
+
 RUN chmod a+x /app/tripaldocker/init_scripts/composer-init.sh \
   && /app/tripaldocker/init_scripts/composer-init.sh
+
+## As of Drupal 12.0.0, Drupal core release packages will no longer include tests,
+## including the core/tests/bootstrap.php file. For local development to install
+## core from source, we need to do the following:
+RUN if [ "${drupalversion%%.*}" -ge "12" ]; then \
+      composer config --global preferred-install.drupal/core source; \
+    fi
 
 ## Use composer to install Drupal.
 WORKDIR /var/www
@@ -192,11 +200,13 @@ RUN composer create-project drupal/recommended-project:${drupalversion} --stabil
   && composer config --no-plugins allow-plugins.drupal/core-project-message true \
   && composer config --no-plugins allow-plugins.dealerdirect/phpcodesniffer-composer-installer true \
   && rm composer.lock \
-  && if [ "${drupalversion%%.*}" = "11" ]; then \
-       composerpackages="$composerpackages drupal/gin_toolbar drupal/gin"; \
-     else \
-       composerpackages="$composerpackages drupal/olivero;" \
-     fi \
+
+  && case "$drupalversion" in \
+    11.4*) \
+      composerpackages="$composerpackages drupal/gin_toolbar drupal/gin" ;; \
+    *) \
+      composerpackages="$composerpackages drupal/olivero" ;; \
+  esac \
   && packages="${requiredcomposerpackages} ${composerpackages}" \
   && composer require --dev $packages \
   && composer install
@@ -226,22 +236,25 @@ RUN cd /var/www/drupal \
   && service postgresql stop
 
 ## Handle Admin theme
-RUN if [ "${drupalversion%%.*}" = "11" ]; then \
-      cd /var/www/drupal \
-      && service apache2 start \
-      && service postgresql start \
-      && /var/www/drupal/vendor/drush/drush/drush theme:enable gin --yes \
-      && /var/www/drupal/vendor/drush/drush/drush config-set system.theme admin gin --yes \
-      && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings enable_darkmode auto --yes \
-      && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings preset_accent_color neutral --yes \
-      && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings preset_focus_color dark --yes \
-      && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings classic_toolbar new --yes \
-      && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings secondary_toolbar_frontend 1 --yes \
-      && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings layout_density small --yes \
-      && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings show_user_theme_settings 1 --yes \
-      && service apache2 stop \
-      && service postgresql stop; \
-    fi
+RUN case "$drupalversion" in \
+  11.4*) \
+    cd /var/www/drupal \
+    && service apache2 start \
+    && service postgresql start \
+    && /var/www/drupal/vendor/drush/drush/drush theme:enable gin --yes \
+    && /var/www/drupal/vendor/drush/drush/drush config-set system.theme admin gin --yes \
+    && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings enable_darkmode auto --yes \
+    && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings preset_accent_color neutral --yes \
+    && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings preset_focus_color dark --yes \
+    && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings classic_toolbar new --yes \
+    && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings secondary_toolbar_frontend 1 --yes \
+    && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings layout_density small --yes \
+    && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings show_user_theme_settings 1 --yes \
+    && service apache2 stop \
+    && service postgresql stop ;; \
+  *) \
+    : ;; \
+esac
 
 ############# Scripts #########################################################
 
@@ -257,16 +270,17 @@ RUN mv /app/tripaldocker/init_scripts/supervisord.conf /etc/supervisord.conf \
   && rm -rf /app
 
 ## Make global commands. Symlink for drupal9 is for backward compatibility.
-## For Drupal 11, dr links to drush so contrib modules don't have to do
-## a version test to know which command to use. Drupal 12 has no drush.
+## For Drupal 11.4, dr links to drush so contrib modules don't have to do
+## a version test to know which command to use. Drupal 11.5+ has no drush.
 RUN ln -s /var/www/drupal/vendor/phpunit/phpunit/phpunit /usr/local/bin/ \
-  && ln -s /var/www/drupal /var/www/drupal9
-  && if [ "${drupalversion%%.*}" = "11" ]; then \
-    ln -s /var/www/drupal/vendor/bin/drush /usr/local/bin/ \
-    && ln -s /var/www/drupal/vendor/bin/drush /usr/local/bin/dr; \
-  else \
-    ln -s /var/www/drupal/vendor/bin/dr /usr/local/bin/; \
-  fi
+  && ln -s /var/www/drupal /var/www/drupal9 \
+  && case "$drupalversion" in \
+    11.4*) \
+      ln -s /var/www/drupal/vendor/bin/drush /usr/local/bin/ \
+      && ln -s /var/www/drupal/vendor/bin/drush /usr/local/bin/dr ;; \
+    *) \
+      ln -s /var/www/drupal/vendor/bin/dr /usr/local/bin/ ;; \
+  esac
 
 ## Set the working directory to DRUPAL_ROOT
 WORKDIR /var/www/drupal/web
