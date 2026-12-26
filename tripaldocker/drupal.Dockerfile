@@ -251,7 +251,7 @@ RUN case "$drupalversion" in \
     && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings layout_density small --yes \
     && /var/www/drupal/vendor/drush/drush/drush config-set gin.settings show_user_theme_settings 1 --yes \
     && service apache2 stop \
-    && service postgresql stop; \
+    && service postgresql stop ;; \
   *) \
     : ;; \
 esac
