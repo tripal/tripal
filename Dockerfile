@@ -53,14 +53,20 @@ RUN service apache2 start \
 # or to dr for all later drupal versions.
 RUN service apache2 start \
   && service postgresql start \
-  && /usr/local/bin/dr cache:rebuild \
+  && case "$drupalversion" in \
+    11.4*) \
+      drushcmd=vendor/bin/drush ;; \
+    *) \
+      drushcmd=vendor/bin/dr ;; \
+  esac \
+  && $drushcmd cache:rebuild \
   && if [ "$installchado" = "TRUE" ] && [ "$migratechado" = "TRUE" ]; then \
-    /usr/local/bin/dr trp-install-chado --schema-name=${chadoschema} \
-    && /usr/local/bin/dr trp-prep-chado --schema-name=${chadoschema} \
-    && /usr/local/bin/dr trp-migrate-chado --schema-name=${chadoschema}; \
+    $drushcmd trp-install-chado --schema-name=${chadoschema} \
+    && $drushcmd trp-prep-chado --schema-name=${chadoschema} \
+    && $drushcmd trp-migrate-chado --schema-name=${chadoschema}; \
   elif [ "$installchado" = "TRUE" ]; then \
-    /usr/local/bin/dr trp-install-chado --schema-name=${chadoschema} \
-    && /usr/local/bin/dr trp-prep-chado --schema-name=${chadoschema}; \
+    $drushcmd trp-install-chado --schema-name=${chadoschema} \
+    && $drushcmd trp-prep-chado --schema-name=${chadoschema}; \
   fi \
   && service apache2 stop \
   && service postgresql stop
@@ -68,7 +74,12 @@ RUN service apache2 start \
 RUN service apache2 start \
   && service postgresql start \
   && if [ "$installchado" = "TRUE" ]; then \
-    /usr/local/bin/dr trp-import-types --collection_id=general_chado; \
+    case "$drupalversion" in \
+      11.4*) \
+        vendor/bin/drush trp-import-types --collection_id=general_chado ;; \
+      *) \
+        vendor/bin/dr trp-import-types --collection_id=general_chado ;; \
+    esac \
   fi \
   && curl https://qlty.sh | sh || true \
   && service apache2 stop \
