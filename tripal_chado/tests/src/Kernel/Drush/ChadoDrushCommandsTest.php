@@ -111,11 +111,11 @@ class ChadoDrushCommandsTest extends ChadoTestKernelBase {
    * {@inheritdoc}
    */
   protected function setUp(): void {
+    parent::setUp();
+
     if (version_compare(\Drupal::VERSION, '11.5-dev', '>=')) {
       $this->markTestSkipped('Legacy drush tests only apply to Drupal <=11.4');
     }
-
-    parent::setUp();
 
     // Initialize services.
     $this->drupal_connection = \Drupal::database();
