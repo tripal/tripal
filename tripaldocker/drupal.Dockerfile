@@ -187,7 +187,7 @@ RUN case "$drupalversion" in \
       : ;; \
     *) \
       composer config --global preferred-install.drupal/core source ;; \
-  esac \
+  esac
 
 ## Use composer to install Drupal.
 WORKDIR /var/www
