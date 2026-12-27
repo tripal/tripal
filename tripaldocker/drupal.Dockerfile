@@ -179,12 +179,15 @@ WORKDIR /var/www
 RUN chmod a+x /app/tripaldocker/init_scripts/composer-init.sh \
   && /app/tripaldocker/init_scripts/composer-init.sh
 
-## As of Drupal 12.0.0, Drupal core release packages will no longer include tests,
+## As of Drupal 11.5.0, Drupal core release packages will no longer include tests,
 ## including the core/tests/bootstrap.php file. For local development to install
 ## core from source, we need to do the following:
-RUN if [ "${drupalversion%%.*}" -ge "12" ]; then \
-      composer config --global preferred-install.drupal/core source; \
-    fi
+RUN case "$drupalversion" in \
+    11.4*) \
+      : ;; \
+    *) \
+      composer config --global preferred-install.drupal/core source ;; \
+  esac \
 
 ## Use composer to install Drupal.
 WORKDIR /var/www
