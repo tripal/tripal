@@ -28,8 +28,11 @@ abstract class TripalFieldItemBase extends FieldItemBase implements TripalFieldI
 
   /**
    * {@inheritdoc}
+   *
+   * @return string
+   *   The name of the main displayed property.
    */
-  public static function mainDisplayPropertyName(): string {
+  public static function mainDisplayPropertyName() {
     return 'value';
   }
 
