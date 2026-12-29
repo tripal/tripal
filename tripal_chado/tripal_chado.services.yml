@@ -3,6 +3,8 @@ services:
   tripal_chado.database:
     class: 'Drupal\tripal_chado\Database\ChadoConnection'
     arguments: ['']
+  'Drupal\tripal_chado\Database\ChadoConnection':
+    alias: 'tripal_chado.database'
   tripal_chado.hooks:
     class: 'Drupal\tripal_chado\Hook\TripalChadoHooks'
   tripal_chado.rebuild_service:
@@ -31,6 +33,8 @@ services:
     arguments:
       - '@database'
       - '@tripal_chado.database'
+  'Drupal\tripal_chado\Services\ChadoMviewsManager':
+    alias: 'tripal_chado.materialized_views'
   tripal_chado.terms_init:
     class: 'Drupal\tripal_chado\Services\ChadoTermsInit'
   tripal_chado.phylotree:
@@ -41,16 +45,26 @@ services:
     class: 'Drupal\tripal_chado\Task\ChadoCloner'
   tripal_chado.installer:
     class: 'Drupal\tripal_chado\Task\ChadoInstaller'
+  'Drupal\tripal_chado\Task\ChadoInstaller':
+    alias: 'tripal_chado.installer'
   tripal_chado.integrator:
     class: 'Drupal\tripal_chado\Task\ChadoIntegrator'
+  'Drupal\tripal_chado\Task\ChadoIntegrator':
+    alias: 'tripal_chado.integrator'
   tripal_chado.renamer:
     class: 'Drupal\tripal_chado\Task\ChadoRenamer'
   tripal_chado.remover:
     class: 'Drupal\tripal_chado\Task\ChadoRemover'
+  'Drupal\tripal_chado\Task\ChadoRemover':
+    alias: 'tripal_chado.remover'
   tripal_chado.preparer:
     class: 'Drupal\tripal_chado\Task\ChadoPreparer'
+  'Drupal\tripal_chado\Task\ChadoPreparer':
+    alias: 'tripal_chado.preparer'
   tripal_chado.apply_migrations:
     class: 'Drupal\tripal_chado\Task\ChadoApplyMigrations'
+  'Drupal\tripal_chado\Task\ChadoApplyMigrations':
+    alias: 'tripal_chado.apply_migrations'
   tripal_chado.chado_buddy:
     class: 'Drupal\tripal_chado\ChadoBuddy\PluginManagers\ChadoBuddyPluginManager'
     parent: 'default_plugin_manager'
