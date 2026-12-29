@@ -40,7 +40,7 @@ layouts:
         children:
           - "organism_pub"
       - id: organism_details_table
-        type: field_group_table
+        type: tripal_field_group_table
         label: "Details Table"
         weight: 0
         show_empty: false
@@ -53,7 +53,7 @@ layouts:
           - "organism_common_name"
           - "organism_comment"
       - id: organism_properties_table
-        type: field_group_table
+        type: tripal_field_group_table
         label: "Properties Table"
         weight: 0
         show_empty: false
@@ -113,7 +113,7 @@ layouts:
         children:
           - "analysis_project"
       - id: analysis_details_table
-        type: field_group_table
+        type: tripal_field_group_table
         label: "Summary table"
         weight: 0
         show_empty: false
@@ -124,7 +124,7 @@ layouts:
           - "analysis_software"
           - "analysis_description"
       - id: analysis_source_details_table
-        type: field_group_table
+        type: tripal_field_group_table
         label: "Data Source Table"
         weight: 0
         show_empty: false
@@ -133,7 +133,7 @@ layouts:
           - "analysis_source_uri"
           - "analysis_source_version"
       - id: analysis_properties_table
-        type: field_group_table
+        type: tripal_field_group_table
         label: "Properties Table"
         weight: 0
         show_empty: false
