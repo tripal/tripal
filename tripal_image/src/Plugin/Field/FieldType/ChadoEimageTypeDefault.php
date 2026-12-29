@@ -48,39 +48,15 @@ class ChadoEimageTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function mainPropertyName() {
+  public static function mainPropertyName(): string {
     // The property that indicates if this field is empty.
     return self::$object_id;
   }
 
-#                                          Table "chado.eimage"
-#   Column    |          Type          | Collation | Nullable |                  Default
-#-------------+------------------------+-----------+----------+-------------------------------------------
-# eimage_id   | bigint                 |           | not null | nextval('eimage_eimage_id_seq'::regclass)
-# eimage_data | text                   |           |          |
-# eimage_type | character varying(255) |           | not null |
-# image_uri   | character varying(255) |           |          |
-#COMMENT ON COLUMN eimage.eimage_data IS 'We expect images in eimage_data (e.g. JPEGs) to be uuencoded.';
-#COMMENT ON COLUMN eimage.eimage_type IS 'Describes the type of data in eimage_data.';
-#    -   name: 'eimage'
-#        columns:
-#            -   name: 'eimage_id'
-#                term_id: 'data:2968'
-#                term_name: 'Image'
-#            -   name: 'eimage_data'
-#                term_id: 'IAO:0000101'
-#                term_name: 'image'
-#            -   name: 'eimage_type'
-#                term_id: 'IAO:0000098'
-#                term_name: 'data format specification'
-#            -   name: 'image_uri'
-#                term_id: 'data:1047'
-#                term_name: 'URI'
-
   /**
    * {@inheritdoc}
    */
-  public static function mainDisplayPropertyName() {
+  public static function mainDisplayPropertyName(): string {
     // The property to use in the entity title/url.
     return 'eimage_type';
   }
@@ -88,7 +64,7 @@ class ChadoEimageTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultStorageSettings() {
+  public static function defaultStorageSettings(): array {
     $storage_settings = parent::defaultStorageSettings();
     $storage_settings['storage_plugin_settings']['object_table'] = self::$object_table;
     return $storage_settings;
@@ -97,7 +73,7 @@ class ChadoEimageTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultFieldSettings() {
+  public static function defaultFieldSettings(): array {
     $field_settings = parent::defaultFieldSettings();
     // CV Term is 'EDAM:Image'.
     $field_settings['termIdSpace'] = 'data';
@@ -131,7 +107,7 @@ class ChadoEimageTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function tripalTypes($field_definition) {
+  public static function tripalTypes($field_definition): array {
 
     // Create a variable for easy access to settings.
     $storage_settings = $field_definition->getSetting('storage_plugin_settings');
@@ -140,7 +116,7 @@ class ChadoEimageTypeDefault extends ChadoFieldItemBase {
     // If we don't have a base table then we're not ready to specify the
     // properties for this field.
     if (!$base_table) {
-      return;
+      return [];
     }
 
     // Get the various tables and columns needed for this field. We will
@@ -309,7 +285,7 @@ class ChadoEimageTypeDefault extends ChadoFieldItemBase {
    *
    * @see \Drupal\tripal_chado\TripalField\ChadoFieldItemBase::isCompatible()
    */
-  public function isCompatible(TripalEntityType $entity_type) : bool {
+  public function isCompatible(TripalEntityType $entity_type): bool {
     $compatible = TRUE;
 
     // Get the base table for the content type.

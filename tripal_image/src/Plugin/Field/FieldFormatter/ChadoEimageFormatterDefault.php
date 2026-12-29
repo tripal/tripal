@@ -2,15 +2,15 @@
 
 namespace Drupal\tripal_image\Plugin\Field\FieldFormatter;
 
-use Drupal\Component\Render\FormattableMarkup;
-use Drupal\Core\DependencyInjection\ContainerFactoryPluginInterface;
+#use Drupal\Component\Render\FormattableMarkup;
+#use Drupal\Core\DependencyInjection\ContainerFactoryPluginInterface;
 use Drupal\Core\Field\FieldItemListInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Pager\PagerManagerInterface;
 use Drupal\Core\Render\Markup;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Url;
-use Drupal\image\Entity\ImageStyle;
+#use Drupal\image\Entity\ImageStyle;
 use Drupal\tripal\TripalField\Attribute\TripalFieldFormatter;
 use Drupal\tripal_chado\TripalField\ChadoFormatterBase;
 use Symfony\Component\DependencyInjection\ContainerInterface;
@@ -33,14 +33,42 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 )]
 class ChadoEimageFormatterDefault extends ChadoFormatterBase {
 
-  protected $pagerManager;
+  /**
+   * The drupal pager manager interface.
+   *
+   * @var Drupal\Core\Pager\PagerManagerInterface
+   */
+  protected PagerManagerInterface $pagerManager;
 
-  public function __construct($plugin_id, $plugin_definition, $field_definition, $settings, $label, $view_mode, $third_party_settings, PagerManagerInterface $pager_manager) {
+  /**
+   * Constructs a FormatterBase object.
+   *
+   * @param string $plugin_id
+   *   The plugin ID for the formatter.
+   * @param mixed $plugin_definition
+   *   The plugin implementation definition.
+   * @param \Drupal\Core\Field\FieldDefinitionInterface $field_definition
+   *   The definition of the field to which the formatter is associated.
+   * @param array $settings
+   *   The formatter settings.
+   * @param string $label
+   *   The formatter label display setting.
+   * @param string $view_mode
+   *   The view mode.
+   * @param array $third_party_settings
+   *   Any third party settings.
+   * @param Drupal\Core\Pager\PagerManagerInterface $pager_manager
+   *   The drupal pager manager interface.
+   */
+  public function __construct($plugin_id, $plugin_definition, FieldDefinitionInterface $field_definition, array $settings, $label, $view_mode, array $third_party_settings, PagerManagerInterface $pager_manager) {
     parent::__construct($plugin_id, $plugin_definition, $field_definition, $settings, $label, $view_mode, $third_party_settings);
     $this->pagerManager = $pager_manager;
   }
 
-  public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition) {
+  /**
+   * {@inheritdoc}
+   */
+  public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition): static {
     return new static(
       $plugin_id,
       $plugin_definition,
@@ -56,7 +84,7 @@ class ChadoEimageFormatterDefault extends ChadoFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultSettings() {
+  public static function defaultSettings(): array {
     $settings = parent::defaultSettings();
     $settings['token_string'] = '<strong>[name]</strong>: [value]';
     $settings['tripal_image_disable_link_to_entity'] = FALSE;
@@ -70,7 +98,7 @@ class ChadoEimageFormatterDefault extends ChadoFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public function viewElements(FieldItemListInterface $items, $langcode) {
+  public function viewElements(FieldItemListInterface $items, $langcode): array {
     $elements = [];
 
     $list = [];
@@ -80,7 +108,7 @@ class ChadoEimageFormatterDefault extends ChadoFormatterBase {
     $items_per_page = $this->getSetting('tripal_image_items_per_page');
     $regex_pattern = $this->getSetting('tripal_image_thumbnail_regex_pattern');
     $regex_replacement = $this->getSetting('tripal_image_thumbnail_regex_replacement');
-    $lookup_manager = \Drupal::service('tripal.tripal_entity.lookup');
+#    $lookup_manager = \Drupal::service('tripal.tripal_entity.lookup');
     $url_generator = \Drupal::service('file_url_generator');
 
     // Attach css for this field.
@@ -215,7 +243,7 @@ class ChadoEimageFormatterDefault extends ChadoFormatterBase {
       if ($items_per_page > 0) {
         $pager = $this->pagerManager->createPager($total_items, $items_per_page);
         $current_page = $pager->getCurrentPage();
-        // Slice the values for the current page
+        // Slice the values for the current page.
         $paged_list = array_slice($list, $current_page * $items_per_page, $items_per_page);
       }
       $elements[0] = [
@@ -243,10 +271,10 @@ class ChadoEimageFormatterDefault extends ChadoFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public function settingsForm(array $form, FormStateInterface $form_state) {
+  public function settingsForm(array $form, FormStateInterface $form_state): array {
     $form = parent::settingsForm($form, $form_state);
 
-   $form['tripal_image_disable_link_to_entity'] = [
+    $form['tripal_image_disable_link_to_entity'] = [
       '#type' => 'checkbox',
       '#title' => $this->t('Disable link from image thumbnail to entity'),
       '#description' => $this->t('If this is enabled, an image thumbnail will link to the full resolution of the image and not to an entity page for that image.'),
@@ -254,7 +282,7 @@ class ChadoEimageFormatterDefault extends ChadoFormatterBase {
       '#required' => FALSE,
     ];
 
-   $form['tripal_image_max_thumbnail_height'] = [
+    $form['tripal_image_max_thumbnail_height'] = [
       '#type' => 'textfield',
       '#title' => $this->t('Maximum height of a thumbnail image'),
       '#description' => $this->t('Specify a maximum height to use for displaying an image in this field, for example "200px". The image is clickable to view at full resolution.'),
@@ -262,7 +290,7 @@ class ChadoEimageFormatterDefault extends ChadoFormatterBase {
       '#required' => FALSE,
     ];
 
-   $form['tripal_image_thumbnail_regex_pattern'] = [
+    $form['tripal_image_thumbnail_regex_pattern'] = [
       '#type' => 'textfield',
       '#title' => $this->t('Pattern to modify an image URL to retrieve a thumbnail image'),
       '#description' => $this->t('Specify a combination of pattern and replacement to generate a thumbnail URL from an image URL. For example, substitute "image" with "thumbnail". Do not include regex delimiter characters, e.g. use "image" not "/image/".'),
@@ -270,7 +298,7 @@ class ChadoEimageFormatterDefault extends ChadoFormatterBase {
       '#required' => FALSE,
     ];
 
-   $form['tripal_image_thumbnail_regex_replacement'] = [
+    $form['tripal_image_thumbnail_regex_replacement'] = [
       '#type' => 'textfield',
       '#title' => $this->t('Replacement to modify an image URL to retrieve a thumbnail image'),
       '#description' => $this->t('The replacement for the matched pattern.'),
@@ -278,7 +306,7 @@ class ChadoEimageFormatterDefault extends ChadoFormatterBase {
       '#required' => FALSE,
     ];
 
-   $form['tripal_image_items_per_page'] = [
+    $form['tripal_image_items_per_page'] = [
       '#type' => 'number',
       '#title' => $this->t('The maximum number of items to display at one time'),
       '#description' => $this->t('If there are more than the specified number of items, a pager is used to display a subset. Enter a value of 0 to disable the pager and always display all items.'),
@@ -293,7 +321,7 @@ class ChadoEimageFormatterDefault extends ChadoFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public function settingsSummary() {
+  public function settingsSummary(): array {
     $summary = [];
     // Don't start with parent::settingsSummary() because we want
     // to exclude the "Set display format" element.

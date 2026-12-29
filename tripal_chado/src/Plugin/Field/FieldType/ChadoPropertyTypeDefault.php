@@ -264,6 +264,7 @@ class ChadoPropertyTypeDefault extends ChadoFieldItemBase {
     // If the property table exists, and has a foreign key to the base table,
     // then this content type is compatible.
     $prop_def = self::getChadoTableDef($base_table . 'prop', $schema);
+dpm($prop_def, "CPI5 isCompatible table $base_table");//;;;
     if ($prop_def) {
       if (array_key_exists($base_table, $prop_def['foreign keys'])) {
         $compatible = TRUE;

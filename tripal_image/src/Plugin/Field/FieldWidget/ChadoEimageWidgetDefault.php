@@ -31,7 +31,7 @@ class ChadoEimageWidgetDefault extends ChadoWidgetBase {
     $storage_settings = $field_definition->getSetting('storage_plugin_settings');
     $linker_fkey_column = $storage_settings['linker_fkey_column']
       ?? $storage_settings['base_column'] ?? 'eimage_id';
-    $property_definitions = $items[$delta]->getFieldDefinition()->getFieldStorageDefinition()->getPropertyDefinitions();
+#    $property_definitions = $items[$delta]->getFieldDefinition()->getFieldStorageDefinition()->getPropertyDefinitions();
     $field_name = $items->getFieldDefinition()->get('field_name');
 
     $item_vals = $items[$delta]->getValue();
@@ -90,7 +90,7 @@ class ChadoEimageWidgetDefault extends ChadoWidgetBase {
       '#default_value' => $eimage_id,
     ];
 
-    // Create a select element specific to this content type
+    // Create a select element specific to this content type.
     $options = [
       'base_table' => 'eimage',
       'column_name' => 'eimage_id',
@@ -188,7 +188,7 @@ class ChadoEimageWidgetDefault extends ChadoWidgetBase {
     // Handle items that were removed with the "Remove" button.
     $this->handleRemove($values, $form, $form_state, $field_name, $retained_records);
 
-    // Reset the weights
+    // Reset the weights.
     $i = 0;
     foreach ($values as $delta => $value) {
       $values[$delta]['_weight'] = $i;
@@ -198,7 +198,7 @@ class ChadoEimageWidgetDefault extends ChadoWidgetBase {
   }
 
   /**
-   * Handle items removed using the "Remove" button
+   * Handle items removed using the "Remove" button.
    *
    * If there were any values in the initial values that are not
    * present in the current form state, then an existing record
@@ -215,7 +215,7 @@ class ChadoEimageWidgetDefault extends ChadoWidgetBase {
    * @param string $field_name
    *   The machine name of this field.
    * @param array $retained_records
-   *   Records in the form state at the time of massaging
+   *   Records in the form state at the time of massaging.
    *
    * @return void
    *   Changes are made to the $values array
@@ -258,7 +258,8 @@ class ChadoEimageWidgetDefault extends ChadoWidgetBase {
     $element_value = $element['#value'];
     if ($element_value != '') {
       try {
-        $decoded = convert_uudecode($element_value);
+        // Just validating, do not save decoded result.
+        convert_uudecode($element_value);
       }
       catch (\Exception $e) {
         $valid = FALSE;
@@ -279,7 +280,7 @@ class ChadoEimageWidgetDefault extends ChadoWidgetBase {
    *   The form state object.
    */
   public function validateEimageType($element, FormStateInterface $form_state) {
-    $valid = TRUE;
+#    $valid = TRUE;
     $element_parents = $element['#parents'];
     $element_value = $element['#value'];
     $values = $form_state->getValues();
@@ -291,7 +292,7 @@ class ChadoEimageWidgetDefault extends ChadoWidgetBase {
     }
     // Type has a not null constraint, add a default if necessary.
     if ($image_uri != '' && $element_value == '') {
-      $form_state->setValueForElement($element,  'uri');
+      $form_state->setValueForElement($element, 'uri');
     }
   }
 
@@ -313,7 +314,7 @@ class ChadoEimageWidgetDefault extends ChadoWidgetBase {
           $form_state->setErrorByName(implode('][', $element_parents),
             $this->t('URI does not point to an existing image file'));
         }
-        else if (!is_readable($path)) {
+        elseif (!is_readable($path)) {
           $form_state->setErrorByName(implode('][', $element_parents),
             $this->t('Image file is not readable'));
         }
