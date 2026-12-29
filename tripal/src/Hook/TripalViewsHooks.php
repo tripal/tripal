@@ -36,6 +36,19 @@ class TripalViewsHooks {
   }
 
   /**
+   * Implements hook_views_pre_render().
+   *
+   * Adds custom css library defined by Tripal to Drupal views.
+   */
+  #[Hook('views_pre_render')]
+  public function viewsPreRender(ViewExecutable $view) {
+    // Only applies to views with base table 'tripal_entity'.
+    if ($view->storage->get('base_table') === 'tripal_entity') {
+      $view->element['#attached']['library'][] = 'tripal/tripal-entity-views';
+    }
+  }
+
+  /**
    * Implements hook_ENTITY_TYPE_presave().
    *
    * A new views 'class' setting was introduced in Drupal 11.2, but it has
