@@ -88,6 +88,8 @@ vars:
   version: '1.x'
   js:
     js/tripal.vars.js: {}
+  dependencies:
+    - 'core/drupalSettings'
 
 tripal-field-ui:
   version: '1.x'
