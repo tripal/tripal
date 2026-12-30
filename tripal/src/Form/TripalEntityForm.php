@@ -3,6 +3,7 @@
 namespace Drupal\tripal\Form;
 
 use Drupal\Core\Entity\ContentEntityForm;
+use Drupal\Core\Entity\ContentEntityInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Messenger\MessengerTrait;
 use Drupal\Component\Serialization\Json;
@@ -48,7 +49,7 @@ class TripalEntityForm extends ContentEntityForm {
   /**
    * {@inheritdoc}
    */
-  public static function create(ContainerInterface $container) {
+  public static function create(ContainerInterface $container): static {
     return new static(
       $container->get('entity.repository'),
       $container->get('entity_type.bundle.info'),
@@ -60,7 +61,7 @@ class TripalEntityForm extends ContentEntityForm {
   /**
    * {@inheritdoc}
    */
-  public function buildForm(array $form, FormStateInterface $form_state) {
+  public function buildForm(array $form, FormStateInterface $form_state): array {
     /* @var $entity \Drupal\tripal\Entity\TripalEntity */
     $form = parent::buildForm($form, $form_state);
     $entity = $this->entity;
@@ -196,7 +197,7 @@ class TripalEntityForm extends ContentEntityForm {
   /**
    * {@inheritdoc}
    */
-  public function validateForm(array &$form, FormStateInterface $form_state) {
+  public function validateForm(array &$form, FormStateInterface $form_state): ContentEntityInterface {
 
     // Ensure that the URL alias provided is valid.
     // Drupals Drupal\Core\Render\Element\Url::validateUrl() does a fair amount
@@ -210,7 +211,7 @@ class TripalEntityForm extends ContentEntityForm {
       }
     }
 
-    parent::validateForm($form, $form_state);
+    return parent::validateForm($form, $form_state);
   }
 
   /**
@@ -263,7 +264,7 @@ class TripalEntityForm extends ContentEntityForm {
   /**
    * {@inheritdoc}
    */
-  public function save(array $form, FormStateInterface $form_state) {
+  public function save(array $form, FormStateInterface $form_state): int {
     $values = $form_state->getValues();
     $bundle = $this->entity->getType();
     $bundle_entity = \Drupal\tripal\Entity\TripalEntityType::load($bundle);
@@ -332,6 +333,8 @@ class TripalEntityForm extends ContentEntityForm {
     if (!$exception_caught) {
       $form_state->setRedirect('entity.tripal_entity.canonical', ['tripal_entity' => $this->entity->id()]);
     }
+
+    return is_int($status) ? $status : 0;
   }
 
   /**
@@ -339,7 +342,7 @@ class TripalEntityForm extends ContentEntityForm {
    * {@inheritDoc}
    * @see \Drupal\Core\Entity\EntityForm::actions()
    */
-  protected function actions(array $form, FormStateInterface $form_state) {
+  protected function actions(array $form, FormStateInterface $form_state): array {
     $actions = parent::actions($form, $form_state);
     if (!$this->entity->isNew() && $this->entity->hasLinkTemplate('unpublish-form')) {
       $route_info = $this->entity->toUrl('canonical');

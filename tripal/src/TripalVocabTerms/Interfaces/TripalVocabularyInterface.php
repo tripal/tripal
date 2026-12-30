@@ -15,7 +15,7 @@ interface TripalVocabularyInterface extends TripalCollectionPluginInterface {
    * @return array
    *   An array of id space collection name strings.
    */
-  public function getIdSpaceNames();
+  public function getIdSpaceNames(): array;
 
   /**
    * Adds the id space with the given collection name to this vocabulary. The
@@ -27,7 +27,7 @@ interface TripalVocabularyInterface extends TripalCollectionPluginInterface {
    * @return bool
    *   True on success or false otherwise.
    */
-  public function addIdSpace($idSpace);
+  public function addIdSpace($idSpace): bool;
 
   /**
    * Removes the id space from this vocabulary with the given collection name.
@@ -38,7 +38,7 @@ interface TripalVocabularyInterface extends TripalCollectionPluginInterface {
    * @return bool
    *   True on success or false otherwise.
    */
-  public function removeIdSpace($idspace);
+  public function removeIdSpace($idspace): bool;
 
   /**
    * Returns the terms in this vocabulary whose names match the given name.
@@ -54,15 +54,15 @@ interface TripalVocabularyInterface extends TripalCollectionPluginInterface {
    * @return array
    *   Array of matching Drupal\tripal\TripalVocabTerms\TripalTerm instances.
    */
-  public function getTerms($name,$exact = True);
+  public function getTerms($name, $exact = TRUE): array;
 
   /**
    * Returns the URL of this vocabulary.
    *
-   * @return string
+   * @return string|null
    *   The URL.
    */
-  public function getURL();
+  public function getURL(): ?string;
 
   /**
    * Sets the URL of this vocabulary to the given URL.
@@ -73,7 +73,7 @@ interface TripalVocabularyInterface extends TripalCollectionPluginInterface {
    * @return bool
    *   True if the value was set or false otherwise.
    */
-  public function setURL($url);
+  public function setURL($url): bool;
 
 
   /**
@@ -99,12 +99,9 @@ interface TripalVocabularyInterface extends TripalCollectionPluginInterface {
    *   The name of the vocabulary.
    *
    * @return bool
-   *   True on success or false otherwise.
-   *
-   * @return bool
    *   True if the value was set or false otherwise.
    */
-  public function setLabel($label);
+  public function setLabel($label): bool;
 
 
   /**
@@ -117,6 +114,6 @@ interface TripalVocabularyInterface extends TripalCollectionPluginInterface {
    * @return string $label
    *   The name of the vocabulary.
    */
-  public function getLabel();
+  public function getLabel(): ?string;
 
 }

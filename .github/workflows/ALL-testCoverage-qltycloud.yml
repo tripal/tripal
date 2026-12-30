@@ -17,15 +17,15 @@ jobs:
 
     steps:
       - name: 'Checkout Repository'
-        uses: 'actions/checkout@v6'
-      - name: Run Automated testing + report coverage
-        uses: tripal/test-tripal-action@v1.9
+        uses: 'actions/checkout@v7'
+      - name: 'Run Automated testing + report coverage'
+        uses: 'tripal/test-tripal-action@v1.10'
         with:
           directory-name: 'tripal'
           modules: ''
           build-image: TRUE
           dockerfile: 'Dockerfile'
-          php-version: 8.5
-          pgsql-version: 18
-          drupal-version: 11.4.x
+          php-version: '8.5'
+          pgsql-version: '18'
+          drupal-version: '11.4.x'
           qltycloud-reporter-id: ${{ secrets.QLTY_COVERAGE_TOKEN }}

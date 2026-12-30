@@ -120,7 +120,7 @@ class PersistentDatabaseSharedLockBackend extends PersistentDatabaseLockBackend 
     $timeout = self::DEFAULT_LOCK_TIMEOUT,
     string $owner = '',
     ?int $pid = NULL,
-  ) {
+  ): bool {
     // Make sure it is not shared.
     $shared_locks = $this->state->get(static::STATE_KEY_SHARED, []);
     if (!empty($shared_locks[$name]) && !$this->lockMayBeAvailable($name)) {
@@ -342,7 +342,7 @@ class PersistentDatabaseSharedLockBackend extends PersistentDatabaseLockBackend 
   /**
    * {@inheritdoc}
    */
-  public function lockMayBeAvailable($name) {
+  public function lockMayBeAvailable($name): bool {
     $available = parent::lockMayBeAvailable($name);
 
     // Try cleaning shared locks.

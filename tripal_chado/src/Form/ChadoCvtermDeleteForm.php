@@ -26,7 +26,7 @@ class ChadoCvtermDeleteForm extends FormBase {
   /**
    * {@inheritdoc}
    */
-  public static function create(ContainerInterface $container) {
+  public static function create(ContainerInterface $container): static {
     return new static(
       $container->get('tripal_chado.database'),
       $container->get('tripal_chado.chado_buddy'),
@@ -47,7 +47,7 @@ class ChadoCvtermDeleteForm extends FormBase {
   /**
    * {@inheritdoc}
    */
-  public function getFormId() {
+  public function getFormId(): string {
     return 'chado_cvterm_delete_form';
   }
 
@@ -61,7 +61,7 @@ class ChadoCvtermDeleteForm extends FormBase {
    * @param int $cvterm_id
    *   The cvterm primary key.
    */
-  public function buildForm(array $form, FormStateInterface $form_state, $cvterm_id = NULL) {
+  public function buildForm(array $form, FormStateInterface $form_state, $cvterm_id = NULL): array {
 
     // Get values of the CV term.
     $cvterm_records = $this->cvterm_buddy->getCvterm(['cvterm.cvterm_id' => $cvterm_id]);

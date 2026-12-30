@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\Group;
 class ChadoDatetimeTypeDefaultTest extends UnitTestCase {
 
   /**
-   * TripalTypes() returns null when base_table is empty.
+   * TripalTypes() returns an empty array when base_table is empty.
    */
   public function testTripalTypesReturnsNullWithoutBaseTable(): void {
     $field_def = $this->createMock(FieldDefinitionInterface::class);
@@ -33,7 +33,7 @@ class ChadoDatetimeTypeDefaultTest extends UnitTestCase {
 
     $result = ChadoDatetimeTypeDefault::tripalTypes($field_def);
 
-    $this->assertNull($result);
+    $this->assertSame([], $result);
   }
 
   /**

@@ -62,6 +62,10 @@ class TripalDrushCommandsTest extends TripalTestKernelBase {
   protected function setUp(): void {
     parent::setUp();
 
+    if (version_compare(\Drupal::VERSION, '11.5-dev', '>=')) {
+      $this->markTestSkipped('Legacy drush tests only apply to Drupal <=11.4');
+    }
+
     // Install items required for these tests.
     $this->installEntitySchema('user');
     $this->installSchema('tripal', ['tripal_jobs']);

@@ -25,7 +25,7 @@ class ChadoPropertyStringWidgetDefault extends ChadoWidgetBase {
   /**
    * {@inheritdoc}
    */
-  public function formElement(FieldItemListInterface $items, $delta, array $element, array &$form, FormStateInterface $form_state) {
+  public function formElement(FieldItemListInterface $items, $delta, array $element, array &$form, FormStateInterface $form_state): array {
 
     // Get the field settings.
     $field_definition = $items[$delta]->getFieldDefinition();
@@ -93,7 +93,7 @@ class ChadoPropertyStringWidgetDefault extends ChadoWidgetBase {
   /**
    * {@inheritDoc}
    */
-  public function massageFormValues(array $values, array $form, FormStateInterface $form_state) {
+  public function massageFormValues(array $values, array $form, FormStateInterface $form_state): array {
 
     // Look up the rank term
     $storage = \Drupal::entityTypeManager()->getStorage('chado_term_mapping');

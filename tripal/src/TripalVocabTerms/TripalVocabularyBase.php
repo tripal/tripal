@@ -20,7 +20,7 @@ abstract class TripalVocabularyBase extends TripalCollectionPluginBase implement
   /**
    * {@inheritdoc}
    */
-  public function getTerms($name,$exact = True) {
+  public function getTerms($name, $exact = TRUE): array {
     $names = [];
 
     $manager = \Drupal::service('tripal.collection_plugin_manager.idspace');

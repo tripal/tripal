@@ -33,7 +33,7 @@ class ChadoUnitTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function mainPropertyName() {
+  public static function mainPropertyName(): ?string {
     // The property that indicates if this field is empty.
     return 'unittype_id';
   }
@@ -41,7 +41,7 @@ class ChadoUnitTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function mainDisplayPropertyName() {
+  public static function mainDisplayPropertyName(): string {
     // The property to use in the entity title/url.
     return 'cv_name';
   }
@@ -49,7 +49,7 @@ class ChadoUnitTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultFieldSettings() {
+  public static function defaultFieldSettings(): array {
     $settings = parent::defaultFieldSettings();
     $settings['termIdSpace'] = 'UO';
     $settings['termAccession'] = '0000000';
@@ -59,7 +59,7 @@ class ChadoUnitTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultStorageSettings() {
+  public static function defaultStorageSettings(): array {
     $settings = parent::defaultStorageSettings();
     return $settings;
   }
@@ -67,7 +67,7 @@ class ChadoUnitTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function generateSampleValue(FieldDefinitionInterface $field_definition) {
+  public static function generateSampleValue(FieldDefinitionInterface $field_definition): array {
     $value = [];
 
     // Choose a random cvterm.
@@ -87,14 +87,14 @@ class ChadoUnitTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function tripalTypes($field_definition) {
+  public static function tripalTypes($field_definition): array {
 
     $entity_type_id = $field_definition->getTargetEntityTypeId();
 
     $field_settings = $field_definition->getSetting('storage_plugin_settings');
     $base_table = $field_settings['base_table'];
     if (!$base_table) {
-      return;
+      return [];
     }
 
     $chado = \Drupal::service('tripal_chado.database');

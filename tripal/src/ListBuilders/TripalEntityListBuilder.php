@@ -2,6 +2,7 @@
 
 namespace Drupal\tripal\ListBuilders;
 
+use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Entity\EntityListBuilder;
 use Drupal\Core\Link;
@@ -24,7 +25,7 @@ class TripalEntityListBuilder extends EntityListBuilder {
   /**
    * {@inheritdoc}
    */
-  public function buildHeader() {
+  public function buildHeader(): array {
     $header['title'] = $this->t('Title');
     $header['type'] = $this->t('Type');
     $header['term'] = $this->t('Term');
@@ -41,7 +42,7 @@ class TripalEntityListBuilder extends EntityListBuilder {
   /**
    * {@inheritdoc}
    */
-  public function buildRow(EntityInterface $entity) {
+  public function buildRow(EntityInterface $entity): array {
 
     $type_name = $entity->getType();
     $bundle = \Drupal\tripal\Entity\TripalEntityType::load($type_name);
@@ -69,7 +70,7 @@ class TripalEntityListBuilder extends EntityListBuilder {
   /**
    * {@inheritdoc}
    */
-  public function load() {
+  public function load(): array {
     // Using the session helps speed up this listing by telling TripalEntity not
     // to load ALL the fields.
     if (\Drupal::request()->hasSession()) {
@@ -91,10 +92,20 @@ class TripalEntityListBuilder extends EntityListBuilder {
 
   /**
    * {@inheritDoc}
+   *
    * @see \Drupal\Core\Entity\EntityListBuilder::getDefaultOperations()
    */
-  protected function getDefaultOperations(EntityInterface $entity) {
-    $operations = parent::getDefaultOperations($entity);
+  protected function getDefaultOperations(EntityInterface $entity, ?CacheableMetadata $cacheability = NULL): array {
+    // As of Drupal 12 this method includes a second cache parameter.
+    // To support testing on dev-main, check the parameter count.
+    $method = new \ReflectionMethod(EntityListBuilder::class, 'getDefaultOperations');
+    if ($method->getNumberOfRequiredParameters() >= 2) {
+      $cacheability ??= new CacheableMetadata();
+      $operations = parent::getDefaultOperations($entity, $cacheability);
+    }
+    else {
+      $operations = parent::getDefaultOperations($entity);
+    }
 
     if ($entity->access('unpublish') && $entity->hasLinkTemplate('unpublish-form')) {
       $operations['unpublish'] = [

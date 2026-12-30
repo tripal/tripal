@@ -39,6 +39,9 @@ abstract class TripalFormatterBase extends FormatterBase {
    * {@inheritdoc}
    *
    * Retrieves and stores the value of max_delta specific to this field.
+   *
+   * @return array
+   *   Empty placeholder array for function signature compatibility.
    */
   public function viewElements(FieldItemListInterface $items, $langcode) {
     // Obtain the field type object from the first item.
@@ -49,6 +52,9 @@ abstract class TripalFormatterBase extends FormatterBase {
     if (is_object($first_item)) {
       $this->max_delta = $first_item->getFieldMaxDelta();
     }
+
+    // Placeholder return value.
+    return [];
   }
 
   /**

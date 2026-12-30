@@ -15,56 +15,38 @@ jobs:
       fail-fast: false
       matrix:
         php-version:
-          - '8.2'
           - '8.3'
           - '8.4'
           - '8.5'
         pgsql-version:
-          - '14'
-          - '18'
+          - '16'
+          - '19'
         drupal-version:
-          - '10.6.x'
-          - '11.3.x'
           - '11.4.x'
-          - '11.x-dev'
+          - '11.5.x'
+          - '12.0.x'
+          - 'dev-main'
         exclude:
-          # Only Drupal 11.3+ supports PHP 8.5
-          - php-version: '8.5'
-            drupal-version: '10.6.x'
-          # Drupal 11+ requires PHP 8.3+
-          - php-version: '8.2'
-            drupal-version: '11.3.x'
-          - php-version: '8.2'
-            drupal-version: '11.4.x'
-          - php-version: '8.2'
-            drupal-version: '11.x-dev'
-          # Drupal 11.x is the bleeding edge so only run it on the latest php.
-          - php-version: '8.2'
-            drupal-version: '11.x-dev'
+         # Drupal 12.x requires pgsql 18+
+          - pgsql-version: '16'
+            drupal-version: '12.0.x'
+          - pgsql-version: '16'
+            drupal-version: 'dev-main'
+          # Drupal 12.x requires PHP 8.5+
           - php-version: '8.3'
-            drupal-version: '11.x-dev'
+            drupal-version: '12.0.x'
+          - php-version: '8.3'
+            drupal-version: 'dev-main'
           - php-version: '8.4'
-            drupal-version: '11.x-dev'
-          # Drupal 11+ requires PostgreSQL 16+
-          - pgsql-version: '14'
-            drupal-version: '11.3.x'
-          - pgsql-version: '14'
-            drupal-version: '11.4.x'
-          - pgsql-version: '14'
-            drupal-version: '11.x-dev'
-          # Drupal 11.x is the bleeding edge so only run it on the latest postgreSQL.
+            drupal-version: '12.0.x'
           - php-version: '8.4'
-            pgsql-version: '14'
-            drupal-version: '11.x-dev'
-          - php-version: '8.5'
-            pgsql-version: '14'
-            drupal-version: '11.x-dev'
+            drupal-version: 'dev-main'
     steps:
       # Check out the repo
       - name: 'Checkout Repository'
-        uses: 'actions/checkout@v6'
+        uses: 'actions/checkout@v7'
       - name: 'Run Automated testing'
-        uses: 'tripal/test-tripal-action@v1.9'
+        uses: 'tripal/test-tripal-action@v1.10'
         with:
           directory-name: 'tripal'
           modules: ''

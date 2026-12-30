@@ -236,7 +236,7 @@ class ChadoSchema extends TripalDbxSchema {
   /**
    * {@inheritdoc}
    */
-  public function createTableSql($name, $table) {
+  public function createTableSql($name, $table): array {
     $statements = parent::createTableSql($name, $table);
 
     // Create any specified foreign keys in the postgresql database.

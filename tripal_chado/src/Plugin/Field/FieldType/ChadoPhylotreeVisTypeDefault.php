@@ -41,7 +41,7 @@ class ChadoPhylotreeVisTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultStorageSettings() {
+  public static function defaultStorageSettings(): array {
     $storage_settings = parent::defaultStorageSettings();
     $storage_settings['storage_plugin_settings']['base_table'] = 'phylotree';
     $storage_settings['storage_plugin_settings']['base_column'] = 'phylotree_id';
@@ -51,7 +51,7 @@ class ChadoPhylotreeVisTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultFieldSettings() {
+  public static function defaultFieldSettings(): array {
     $field_settings = parent::defaultFieldSettings();
     // CV Term is 'EDAM:Phylogenetic tree rendering'.
     $field_settings['termIdSpace'] = 'operation';
@@ -63,7 +63,7 @@ class ChadoPhylotreeVisTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function tripalTypes($field_definition) {
+  public static function tripalTypes($field_definition): array {
 
     $chado = \Drupal::service('tripal_chado.database');
     $schema = $chado->schema();
@@ -141,7 +141,7 @@ class ChadoPhylotreeVisTypeDefault extends ChadoFieldItemBase {
    *
    * @see \Drupal\tripal\TripalField\TripalFieldItemBase::tripalValuesTemplate()
    */
-  public function tripalValuesTemplate($field_definition, $default_value = NULL) {
+  public function tripalValuesTemplate($field_definition, $default_value = NULL): array {
     $prop_values = parent::tripalValuesTemplate($field_definition, $default_value);
     $term_parts = explode(':', self::$formatter_settings_term, 2);
     $cvterm_instance = \Drupal::service('tripal_chado.chado_buddy')->createInstance('chado_cvterm_buddy', []);

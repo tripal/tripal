@@ -14,7 +14,7 @@ class TripalEntityTypeListBuilder extends ConfigEntityListBuilder {
   /**
    * {@inheritdoc}
    */
-  public function buildHeader() {
+  public function buildHeader(): array {
     $header['type-category'] = $this->t('Category');
     $header['type-label'] = $this->t('Label');
     $header['type-id'] = $this->t('Machine name');
@@ -25,7 +25,7 @@ class TripalEntityTypeListBuilder extends ConfigEntityListBuilder {
   /**
    * {@inheritdoc}
    */
-  public function buildRow(EntityInterface $entity) {
+  public function buildRow(EntityInterface $entity): array {
     $data = [];
 
     // Category.
@@ -62,7 +62,7 @@ class TripalEntityTypeListBuilder extends ConfigEntityListBuilder {
   /**
    * {@inheritdoc}
    */
-  public function render() {
+  public function render(): array {
     $build = parent::render();
 
     $build['table']['#attributes']['class'][] = 'tripal-entity-type-list';

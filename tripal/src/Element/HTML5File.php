@@ -3,14 +3,14 @@
 namespace Drupal\tripal\Element;
 
 use Drupal\Core\Form\FormStateInterface;
-use Drupal\Core\Render\Element\FormElement;
+use Drupal\Core\Render\Attribute\FormElement;
+use Drupal\Core\Render\Element\FormElementBase;
 
 /**
  * Provides an HTML5 file upload form element.
- *
- * @FormElement("html5_file")
  */
-class HTML5File extends FormElement {
+#[FormElement('html5_file')]
+class HTML5File extends FormElementBase {
 
   /**
    * {@inheritdoc}

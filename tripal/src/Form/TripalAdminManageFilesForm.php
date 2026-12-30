@@ -16,7 +16,7 @@ class TripalAdminManageFilesForm implements FormInterface{
    *
    * @return string
    */
-  public function getFormId() {
+  public function getFormId(): string {
     return 'tripal_admin_manage_files_form';
   }
 
@@ -28,7 +28,7 @@ class TripalAdminManageFilesForm implements FormInterface{
    *
    * @return array
    */
-  public function buildForm(array $form, FormStateInterface $form_state) {
+  public function buildForm(array $form, FormStateInterface $form_state): array {
     $settings = Drupal::config('tripal.settings');
     $default_max_size = $settings->get('files.max_size');
 

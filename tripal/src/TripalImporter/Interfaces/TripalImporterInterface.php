@@ -80,6 +80,6 @@ interface TripalImporterInterface extends PluginInspectionInterface  {
    *   An arrya definition containing the form elements for selecting an
    *   analysis.
    */
-  public function addAnalysis($form, &$form_state);
+  public function addAnalysis($form, &$form_state): array;
 
 }
