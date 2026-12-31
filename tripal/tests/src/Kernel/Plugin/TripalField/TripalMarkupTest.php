@@ -301,7 +301,7 @@ class TripalMarkupTest extends TripalTestKernelBase {
     // Retrieve the field settings form.
     $field_type_plugin = $entity->get('field_instructions')->first();
     $form = [];
-    $form_state = $this->getMockBuilder('Drupal\Core\Form\FormStateInterface')->getMock();
+    $form_state = $this->createStub('Drupal\Core\Form\FormStateInterface');
     $elements = $field_type_plugin->fieldSettingsForm($form, $form_state);
 
     // Confirm the markup element I expect is there.

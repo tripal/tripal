@@ -69,13 +69,13 @@ class ChadoCheckTermsAgainstYamlTest extends ChadoTestKernelBase {
     ChadoTermMapping::refreshMapping('config/install/tripal.tripal_content_terms.chado_content_terms');
 
     // Create a mock output to access output.
-    $mock_output = $this->createMock(OutputInterface::class);
+    $mock_output = $this->createStub(OutputInterface::class);
     $mock_output->method('writeln')
       ->willReturnCallback(function ($message, $options) {
           $this->log_output .= $message . "\n";
           return NULL;
       });
-    $mock_input = $this->createMock(InputInterface::class);
+    $mock_input = $this->createStub(InputInterface::class);
 
     // An instance of the ChadoCheckTermsAgainstYaml drush command class.
     $this->drush_command = new ChadoCheckTermsAgainstYaml(

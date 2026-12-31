@@ -137,8 +137,7 @@ class ChadoDrushCommandsTest extends ChadoTestKernelBase {
     $this->test_schema = $this->chado_connection->getSchemaName();
 
     // Create a mock logger to access log output.
-    $mock_logger = $this->getMockBuilder(LoggerInterface::class)
-      ->getMock();
+    $mock_logger = $this->createStub(LoggerInterface::class);
     $mock_logger->method('notice')
       ->willReturnCallback(function ($message, $options) {
           $this->log_output .= $message . "\n";
@@ -151,7 +150,7 @@ class ChadoDrushCommandsTest extends ChadoTestKernelBase {
       });
 
     // Create a mock output to access output.
-    $mock_output = $this->createMock(OutputInterface::class);
+    $mock_output = $this->createStub(OutputInterface::class);
     $mock_output->method('writeln')
       ->willReturnCallback(function ($message, $options) {
           $this->log_output .= $message . "\n";

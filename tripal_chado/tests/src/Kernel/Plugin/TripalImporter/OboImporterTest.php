@@ -129,9 +129,7 @@ class OboImporterTest extends ChadoTestKernelBase {
     $this->user = $this->setUpCurrentUser($permissions);
 
     // Create a mocked logger to access error messages from the Tripal logger.
-    $mock_logger = $this->getMockBuilder(TripalLogger::class)
-      ->onlyMethods(['warning', 'error'])
-      ->getMock();
+    $mock_logger = $this->createStub(TripalLogger::class);
     $mock_logger->method('warning')
       ->willReturnCallback(function ($message, $context, $options) {
         $this->mock_messages[] = str_replace(array_keys($context), $context, $message);
