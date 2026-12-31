@@ -84,12 +84,8 @@ class TripalContentViewAccessTest extends TripalTestKernelBase {
     $access_handler = new TripalContentViewAccessHandler([], 'tripal_content_views_access', ['module' => 'tripal']);
     $account = $this->createMock(AccountInterface::class);
 
-    $executable = $this->getMockBuilder('Drupal\views\ViewExecutable')
-      ->disableOriginalConstructor()
-      ->getMock();
-    $display = $this->getMockBuilder('Drupal\views\Plugin\views\display\DisplayPluginBase')
-      ->disableOriginalConstructor()
-      ->getMock();
+    $executable = $this->createStub('Drupal\views\ViewExecutable');
+    $display = $this->createStub('Drupal\views\Plugin\views\display\DisplayPluginBase');
     $options = [
       'content_types' => [
         'all' => 'ALL Existing Content Types',
@@ -140,12 +136,8 @@ class TripalContentViewAccessTest extends TripalTestKernelBase {
     // 1. Create the access handler and build the form.
     $access_handler = new TripalContentViewAccessHandler([], 'tripal_content_views_access', []);
 
-    $executable = $this->getMockBuilder('Drupal\views\ViewExecutable')
-      ->disableOriginalConstructor()
-      ->getMock();
-    $display = $this->getMockBuilder('Drupal\views\Plugin\views\display\DisplayPluginBase')
-      ->disableOriginalConstructor()
-      ->getMock();
+    $executable = $this->createStub('Drupal\views\ViewExecutable');
+    $display = $this->createStub('Drupal\views\Plugin\views\display\DisplayPluginBase');
     $options = [
       'content_types' => [
         'all' => 'ALL Existing Content Types',
@@ -196,12 +188,8 @@ class TripalContentViewAccessTest extends TripalTestKernelBase {
     // 1. Create the access handler and build the form.
     $access_handler = new TripalContentViewAccessHandler([], 'tripal_content_views_access', []);
 
-    $executable = $this->getMockBuilder('Drupal\views\ViewExecutable')
-      ->disableOriginalConstructor()
-      ->getMock();
-    $display = $this->getMockBuilder('Drupal\views\Plugin\views\display\DisplayPluginBase')
-      ->disableOriginalConstructor()
-      ->getMock();
+    $executable = $this->createStub('Drupal\views\ViewExecutable');
+    $display = $this->createStub('Drupal\views\Plugin\views\display\DisplayPluginBase');
     $options = [
       'content_types' => [
         'all' => 'ALL Existing Content Types',
