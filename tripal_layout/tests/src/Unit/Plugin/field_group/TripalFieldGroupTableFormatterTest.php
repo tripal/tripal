@@ -49,8 +49,8 @@ class TripalFieldGroupTableFormatterTest extends UnitTestCase {
   protected function setUp(): void {
     parent::setUp();
 
-    $this->moduleHandler = $this->createMock(ModuleHandlerInterface::class);
-    $this->entityFieldManager = $this->createMock(EntityFieldManagerInterface::class);
+    $this->moduleHandler = $this->createStub(ModuleHandlerInterface::class);
+    $this->entityFieldManager = $this->createStub(EntityFieldManagerInterface::class);
 
     $this->group = (object) [
       'label' => 'Test Group',
@@ -58,7 +58,7 @@ class TripalFieldGroupTableFormatterTest extends UnitTestCase {
     ];
 
     // Create a mock t() as settingsForm and settingsSummary calls that.
-    $translation = $this->createMock(TranslationInterface::class);
+    $translation = $this->createStub(TranslationInterface::class);
     $translation->method('translate')
       ->willReturnCallback(
         fn ($string, array $args = []) => strtr($string, $args)
