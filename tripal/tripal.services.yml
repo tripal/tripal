@@ -73,7 +73,7 @@ services:
     arguments:
       - '@entity_type.manager'
       - '@entity_field.manager'
-      - '@cache.static'
+      - '@cache.memory'
   tripal.publish:
     class: 'Drupal\tripal\Services\TripalPublish'
   tripal.backend_publish:

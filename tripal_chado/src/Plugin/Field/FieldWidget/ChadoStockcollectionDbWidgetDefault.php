@@ -24,7 +24,7 @@ class ChadoStockcollectionDbWidgetDefault extends ChadoWidgetBase {
   /**
    * {@inheritdoc}
    */
-  public function formElement(FieldItemListInterface $items, $delta, array $element, array &$form, FormStateInterface $form_state) {
+  public function formElement(FieldItemListInterface $items, $delta, array $element, array &$form, FormStateInterface $form_state): array {
 
     // Get the field settings.
     $field_definition = $items[$delta]->getFieldDefinition();
@@ -97,7 +97,7 @@ class ChadoStockcollectionDbWidgetDefault extends ChadoWidgetBase {
   /**
    * {@inheritDoc}
    */
-  public function massageFormValues(array $values, array $form, FormStateInterface $form_state) {
+  public function massageFormValues(array $values, array $form, FormStateInterface $form_state): array {
 
     $values = $this->genericSelectMassageFormValues('db_id', $values);
     return $this->massageLinkingFormValues('db_id', $values, $form_state);
@@ -106,7 +106,7 @@ class ChadoStockcollectionDbWidgetDefault extends ChadoWidgetBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultSettings() {
+  public static function defaultSettings(): array {
     $default_settings = self::defaultSelectSettings();
     $default_settings['match_limit'] = 20;
     $default_settings['widget_select_limit'] = 20;
@@ -116,14 +116,14 @@ class ChadoStockcollectionDbWidgetDefault extends ChadoWidgetBase {
   /**
    * {@inheritdoc}
    */
-  public function settingsForm(array $form, FormStateInterface $form_state) {
+  public function settingsForm(array $form, FormStateInterface $form_state): array {
     return $this->selectSettingsForm($form, $form_state) + parent::settingsForm($form, $form_state);
   }
 
   /**
    * {@inheritdoc}
    */
-  public function settingsSummary() {
+  public function settingsSummary(): array {
     return $this->selectSettingsSummary() + parent::settingsSummary();
   }
 

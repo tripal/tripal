@@ -11,7 +11,7 @@ class ChadoMviewDeleteForm extends FormBase {
   /**
    * {@inheritdoc}
    */
-  public function getFormId() {
+  public function getFormId(): string {
     return 'chado_mviews_delete_form';
   }
 
@@ -20,7 +20,7 @@ class ChadoMviewDeleteForm extends FormBase {
    * Just a simple form for confirming deletion of a custom table
    *
    */
-  public function buildForm(array $form, FormStateInterface $form_state, $mview_id = null) {
+  public function buildForm(array $form, FormStateInterface $form_state, $mview_id = null): array {
 
     $mviews = \Drupal::service('tripal_chado.materialized_views');
     $mview = $mviews->loadById($mview_id);

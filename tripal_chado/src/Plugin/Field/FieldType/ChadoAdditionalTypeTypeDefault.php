@@ -38,7 +38,7 @@ class ChadoAdditionalTypeTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function mainPropertyName() {
+  public static function mainPropertyName(): ?string {
     // The property that indicates if this field is empty.
     return 'type_id';
   }
@@ -46,7 +46,7 @@ class ChadoAdditionalTypeTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function mainDisplayPropertyName() {
+  public static function mainDisplayPropertyName(): string {
     // The property to use in the entity title/url.
     return 'term_name';
   }
@@ -54,7 +54,7 @@ class ChadoAdditionalTypeTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultFieldSettings() {
+  public static function defaultFieldSettings(): array {
     $settings = parent::defaultFieldSettings();
     // If this field needs to set a fixed value, set this to TRUE.
     // It indicates to the publishing step to include this field.
@@ -67,7 +67,7 @@ class ChadoAdditionalTypeTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultStorageSettings() {
+  public static function defaultStorageSettings(): array {
     $settings = parent::defaultStorageSettings();
     $settings['storage_plugin_settings']['type_table'] = '';
     $settings['storage_plugin_settings']['type_column'] = '';
@@ -77,7 +77,7 @@ class ChadoAdditionalTypeTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function generateSampleValue(FieldDefinitionInterface $field_definition) {
+  public static function generateSampleValue(FieldDefinitionInterface $field_definition): array {
     $value = [];
 
     // Get the Chado table and column this field maps to.
@@ -111,7 +111,7 @@ class ChadoAdditionalTypeTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function tripalTypes($field_definition) {
+  public static function tripalTypes($field_definition): array {
     $entity_type_id = $field_definition->getTargetEntityTypeId();
 
     // Get the Chado table and column this field maps to.
@@ -128,7 +128,7 @@ class ChadoAdditionalTypeTypeDefault extends ChadoFieldItemBase {
     // If we don't have a base table then we're not ready to specify the
     // properties for this field.
     if (!$base_table or !$type_table) {
-      return;
+      return [];
     }
 
     // Get the connecting information about the base table and the
@@ -218,7 +218,7 @@ class ChadoAdditionalTypeTypeDefault extends ChadoFieldItemBase {
    *
    * @see \Drupal\tripal\TripalField\TripalFieldItemBase::tripalValuesTemplate()
    */
-  public function tripalValuesTemplate($field_definition, $default_value = NULL) {
+  public function tripalValuesTemplate($field_definition, $default_value = NULL): array {
     $prop_values = parent::tripalValuesTemplate($field_definition, $default_value);
 
     // The type value is an ontology term ID.  This isn't searchable that way
@@ -363,7 +363,7 @@ class ChadoAdditionalTypeTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public function fieldSettingsForm(array $form, FormStateInterface $form_state) {
+  public function fieldSettingsForm(array $form, FormStateInterface $form_state): array {
     $elements = parent::fieldSettingsForm($form, $form_state);
 
     // We add a checkbox to allow specifying that this field will be used

@@ -4,6 +4,7 @@ namespace Drupal\tripal\Form;
 
 use Drupal\Core\Entity\ContentEntityDeleteForm;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 
 /**
  * Provides a form for unpublishing Tripal Content entities.
@@ -19,7 +20,7 @@ class TripalEntityUnpublishForm extends ContentEntityDeleteForm {
   /**
    * {@inheritdoc}
    */
-  public function getQuestion() {
+  public function getQuestion(): TranslatableMarkup {
     return $this->t('Are you sure you want to unpublish %name?',
       ['%name' => $this->entity->label()]);
   }
@@ -27,14 +28,14 @@ class TripalEntityUnpublishForm extends ContentEntityDeleteForm {
   /**
    * {@inheritdoc}
    */
-  public function getConfirmText() {
+  public function getConfirmText(): TranslatableMarkup {
     return $this->t('Unpublish');
   }
 
   /**
    * {@inheritdoc}
    */
-  public function getDescription() {
+  public function getDescription(): TranslatableMarkup {
     return $this->t('Unpublishing will remove this page from the site but the data '
       . 'will be retained in the database and you can republish it again later if desired.');
   }
@@ -42,7 +43,7 @@ class TripalEntityUnpublishForm extends ContentEntityDeleteForm {
   /**
    * Similar to the parent::getDeleteMessage() but custom for unpublishing.
    */
-  protected function getUnpublishMessage() {
+  protected function getUnpublishMessage(): TranslatableMarkup {
     $entity = $this->getEntity();
     return $this->t('The @entity-type %label has been unpublished.', [
       '@entity-type' => $entity->getEntityType()->getSingularLabel(),

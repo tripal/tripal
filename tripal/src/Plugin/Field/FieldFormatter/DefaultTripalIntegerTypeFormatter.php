@@ -24,7 +24,7 @@ class DefaultTripalIntegerTypeFormatter extends TripalFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultSettings() {
+  public static function defaultSettings(): array {
     $settings = parent::defaultSettings();
     $settings['field_prefix'] = '';
     $settings['field_suffix'] = '';
@@ -37,7 +37,7 @@ class DefaultTripalIntegerTypeFormatter extends TripalFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public function viewElements(FieldItemListInterface $items, $langcode) {
+  public function viewElements(FieldItemListInterface $items, $langcode): array {
     $elements = [];
     $field_prefix = $this->getSetting('field_prefix');
     $field_suffix = $this->getSetting('field_suffix');
@@ -66,7 +66,7 @@ class DefaultTripalIntegerTypeFormatter extends TripalFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public function settingsForm(array $form, FormStateInterface $form_state) {
+  public function settingsForm(array $form, FormStateInterface $form_state): array {
     $form = parent::settingsForm($form, $form_state);
 
     $form['field_prefix'] = [
@@ -116,7 +116,7 @@ class DefaultTripalIntegerTypeFormatter extends TripalFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public function settingsSummary() {
+  public function settingsSummary(): array {
     $summary = parent::settingsSummary();
     $summary[] = $this->t('Set display format');
     return $summary;

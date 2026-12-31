@@ -5,6 +5,7 @@ namespace Drupal\tripal\Routing;
 use Drupal\Core\Entity\EntityTypeInterface;
 use Drupal\Core\Entity\Routing\AdminHtmlRouteProvider;
 use Symfony\Component\Routing\Route;
+use Symfony\Component\Routing\RouteCollection;
 
 /**
  * Provides routes for Tripal Content entities.
@@ -17,7 +18,7 @@ class TripalEntityHtmlRouteProvider extends AdminHtmlRouteProvider {
   /**
    * {@inheritdoc}
    */
-  public function getRoutes(EntityTypeInterface $entity_type) {
+  public function getRoutes(EntityTypeInterface $entity_type): RouteCollection|array {
     $collection = parent::getRoutes($entity_type);
 
     $entity_type_id = $entity_type->id();

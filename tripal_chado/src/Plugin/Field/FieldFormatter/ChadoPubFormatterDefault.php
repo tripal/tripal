@@ -38,7 +38,7 @@ class ChadoPubFormatterDefault extends ChadoFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultSettings() {
+  public static function defaultSettings(): array {
     $settings = parent::defaultSettings();
     // uniquename is generally the citation and has a not null constraint
     $settings['token_string'] = '[uniquename]';
@@ -48,7 +48,7 @@ class ChadoPubFormatterDefault extends ChadoFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public function viewElements(FieldItemListInterface $items, $langcode) {
+  public function viewElements(FieldItemListInterface $items, $langcode): array {
     parent::viewElements($items, $langcode);
     $list = [];
     $token_string = $this->getSetting('token_string');

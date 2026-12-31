@@ -24,7 +24,7 @@ class ChadoSequenceFormatterDefault extends ChadoFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultSettings() {
+  public static function defaultSettings(): array {
     $settings = parent::defaultSettings();
     $settings['wrap_setting'] = 50;
     return $settings;
@@ -33,7 +33,7 @@ class ChadoSequenceFormatterDefault extends ChadoFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public function viewElements(FieldItemListInterface $items, $langcode) {
+  public function viewElements(FieldItemListInterface $items, $langcode): array {
     $elements = [];
     $elements['#attached']['library'][] = 'tripal_chado/tripal_chado.field.ChadoSequenceFormatterDefault';
     $wrap_setting = $this->getSetting('wrap_setting');
@@ -57,7 +57,7 @@ class ChadoSequenceFormatterDefault extends ChadoFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public function settingsForm(array $form, FormStateInterface $form_state) {
+  public function settingsForm(array $form, FormStateInterface $form_state): array {
     $form = parent::settingsForm($form, $form_state);
 
     $form['wrap_setting'] = [
@@ -75,7 +75,7 @@ class ChadoSequenceFormatterDefault extends ChadoFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public function settingsSummary() {
+  public function settingsSummary(): array {
     $summary = parent::settingsSummary();
     $summary[] = $this->t('Set display format');
     return $summary;

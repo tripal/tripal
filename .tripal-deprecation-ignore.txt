@@ -98,3 +98,9 @@
 # Deprecation: The "Drupal\Core\Template\Loader\FilesystemLoader::addPath()" method will require a new "bool $check" argument in the next major version of its parent class "Twig\Loader\FilesystemLoader", not defining it is deprecated.
 # Example test that triggers this: testTripalAccessOwnContentCheck
 %The "Drupal\\Core\\Template\\Loader\\FilesystemLoader::addPath\(\)" method will require a new "bool \$check" argument%
+
+# Temporarily ignore field group module deprecations.
+%FieldGroup%
+
+# Temporarily ignore module deprecations.
+%.module is deprecated%

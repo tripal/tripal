@@ -106,7 +106,7 @@ class ChadoVocabulary extends TripalVocabularyBase implements ContainerFactoryPl
   /**
    * {@inheritdoc}
    */
-  public function isValid() {
+  public function isValid(): bool {
 
     // Make sure the name of this collection does not exceeed the allowed size in Chado.
     $name = $this->getName();
@@ -126,7 +126,7 @@ class ChadoVocabulary extends TripalVocabularyBase implements ContainerFactoryPl
   /**
    * {@inheritdoc}
    */
-  public function recordExists() {
+  public function recordExists(): bool {
    $cv = $this->loadVocab(TRUE);
    if ($cv and $cv['name'] == $this->getName()) {
       return True;
@@ -206,7 +206,7 @@ class ChadoVocabulary extends TripalVocabularyBase implements ContainerFactoryPl
   /**
    * {@inheritdoc}
    */
-  public function getIdSpaceNames(){
+  public function getIdSpaceNames(): array {
     return $this->getIdSpacesCache();
   }
 
@@ -265,7 +265,7 @@ class ChadoVocabulary extends TripalVocabularyBase implements ContainerFactoryPl
   /**
    * {@inheritdoc}
    */
-  public function addIdSpace($idSpace){
+  public function addIdSpace($idSpace): bool {
 
     // Get the ID collection for this idSpace and save it for future
     // reference, then add the idSpace to our list.
@@ -275,25 +275,25 @@ class ChadoVocabulary extends TripalVocabularyBase implements ContainerFactoryPl
       $id_spaces = $this->getIdSpacesCache();
       $id_spaces[] = $idSpace;
       $this->setIdSpacesCache($id_spaces);
-      return True;
+      return TRUE;
     }
-    return False;
+    return FALSE;
   }
 
 
   /**
    * {@inheritdoc}
    */
-  public function removeIdSpace($idSpace){
+  public function removeIdSpace($idSpace): bool {
     $id_spaces = $this->getIdSpacesCache();
     $new_ids = [];
-    $found = False;
+    $found = FALSE;
     foreach ($id_spaces as $name) {
       if ($name != $idSpace) {
         $new_ids[] = $name;
       }
       else {
-        $found = True;
+        $found = TRUE;
       }
     }
     $this->setIdSpacesCache($new_ids);
@@ -303,14 +303,15 @@ class ChadoVocabulary extends TripalVocabularyBase implements ContainerFactoryPl
   /**
    * {@inheritdoc}
    */
-  public function getTerms($name, $exact = True){
+  public function getTerms($name, $exact = TRUE): array {
     $this->messageLogger->warning('The ChadoVocabulary::getTerms() function is currently not implemented');
+    return [];
   }
 
   /**
    * {@inheritdoc}
    */
-  public function getURL(){
+  public function getURL(): ?string {
     // Don't get a value for a vocabulary that isn't valid.
     if (!$this->is_valid) {
       return NULL;
@@ -339,7 +340,7 @@ class ChadoVocabulary extends TripalVocabularyBase implements ContainerFactoryPl
   /**
    * {@inheritdoc}
    */
-  public function setURL($url){
+  public function setURL($url): bool{
 
     // @todo there may be a problem in the future if we are able to
     // associate borrowed terms with a vocabulary in Chado.  If we
@@ -348,14 +349,14 @@ class ChadoVocabulary extends TripalVocabularyBase implements ContainerFactoryPl
 
     // Don't set a value for a vocabulary that isn't valid.
     if (!$this->is_valid) {
-      return False;
+      return FALSE;
     }
 
     // If we don't have any ID spaces then there is no URL.
     $id_spaces = $this->getIdSpacesCache();
     if (count($id_spaces) == 0) {
       $this->messageLogger->error('ChadoVocabulary: Cannot set the URL when no ID spaces are present for the vocabulary.');
-      return False;
+      return FALSE;
     }
 
     // This value goes to the Chado `db.url` column, so check its size
@@ -365,7 +366,7 @@ class ChadoVocabulary extends TripalVocabularyBase implements ContainerFactoryPl
           'The value provided was: @value',
           ['@size' => $this->cv_def['fields']['name']['size'],
             '@value' => $this->getName()]);
-      return False;
+      return FALSE;
     }
 
     // Update the record in the Chado `db` table for the URL for all ID spaces.
@@ -380,7 +381,7 @@ class ChadoVocabulary extends TripalVocabularyBase implements ContainerFactoryPl
         return False;
       }
     }
-    return True;
+    return TRUE;
   }
 
   /**
@@ -400,10 +401,10 @@ class ChadoVocabulary extends TripalVocabularyBase implements ContainerFactoryPl
   /**
    * {@inheritdoc}
    */
-  public function setLabel($label) {
+  public function setLabel($label): bool {
     // Don't set a value for a vocabulary that isn't valid.
     if (!$this->is_valid) {
-      return False;
+      return FALSE;
     }
 
     // Note: there's no need to check the size of the label value
@@ -417,16 +418,16 @@ class ChadoVocabulary extends TripalVocabularyBase implements ContainerFactoryPl
     $num_updated = $query->execute();
     if ($num_updated != 1) {
       $this->messageLogger->error('ChadoVocabulary: The label could not be updated for the vocabulary.');
-      return False;
+      return FALSE;
     }
-    return True;
+    return TRUE;
   }
 
 
   /**
    * {@inheritdoc}
    */
-  public function getLabel() {
+  public function getLabel(): ?string {
     $cv = $this->loadVocab();
     if (!$cv) {
       return NULL;

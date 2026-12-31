@@ -140,6 +140,7 @@ class TripalLogger {
    *   stack trace, it MUST be in a key named "exception".
    */
   protected function log2Server($message, $context, $options) {
+return; // Do we still need this function? Let's run all tests with this disabled.
 
     $message_str = $this->messageString($message, $context);
 

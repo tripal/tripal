@@ -11,7 +11,7 @@ class TripalContentFieldsForm implements FormInterface {
    * {@inheritDoc}
    * @see \Drupal\Core\Form\FormInterface::getFormId()
    */
-  public function getFormId() {
+  public function getFormId(): string {
     return 'tripal_content_fields_form';
   }
 
@@ -23,7 +23,7 @@ class TripalContentFieldsForm implements FormInterface {
     array $form,
     FormStateInterface $form_state,
     ?TripalEntityType $tripal_entity_type = NULL,
-  ) {
+  ): array {
 
     /** @var \Drupal\tripal\Services\TripalFieldCollection $tripal_fields **/
     $tripal_field_collection = \Drupal::service('tripal.tripalfield_collection');

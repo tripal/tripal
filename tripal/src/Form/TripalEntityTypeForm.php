@@ -471,7 +471,7 @@ class TripalEntityTypeForm extends EntityForm {
   /**
    * {@inheritdoc}
    */
-  public function save(array $form, FormStateInterface $form_state) {
+  public function save(array $form, FormStateInterface $form_state): int {
 
     // Grab the entity associated with this form for easier access to create/update it.
     $tripal_entity_type = $this->entity;
@@ -514,6 +514,8 @@ class TripalEntityTypeForm extends EntityForm {
         ]));
     }
     $form_state->setRedirectUrl($tripal_entity_type->toUrl('collection'));
+
+    return $status;
   }
 
 }
