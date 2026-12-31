@@ -113,7 +113,7 @@ class ChadoCommandsTest extends ChadoTestKernelBase {
   public function testInstallChado(): void {
     $command = new InstallChadoCommand(
       $this->container->get('config.factory'),
-      $this->createMock(ChadoInstaller::class),
+      $this->createStub(ChadoInstaller::class),
     );
     $this->assertCommand($command, [
       '--schema-name' => 'test_chado',
@@ -213,7 +213,7 @@ class ChadoCommandsTest extends ChadoTestKernelBase {
   public function testSetDefaultChado(): void {
     $command = new SetDefaultChadoCommand(
       $this->container->get('config.factory'),
-      $this->createMock(TripalDbx::class),
+      $this->createStub(TripalDbx::class),
     );
     $this->assertCommand(
       $command,
@@ -298,8 +298,8 @@ class ChadoCommandsTest extends ChadoTestKernelBase {
     $command = new ImportPublicationCommand(
       $this->container->get('config.factory'),
       $this->container->get('entity_type.manager'),
-      $this->createMock(TripalImporterManager::class),
-      $this->createMock(TripalPubLibraryManager::class),
+      $this->createStub(TripalImporterManager::class),
+      $this->createStub(TripalPubLibraryManager::class),
     );
     $tester = new CommandTester($command);
     $status = $tester->execute([]);
@@ -319,7 +319,7 @@ class ChadoCommandsTest extends ChadoTestKernelBase {
   public function testPublishChado(): void {
     $command = new PublishChadoCommand(
       $this->container->get('config.factory'),
-      $this->createMock(TripalBackendPublishManager::class),
+      $this->createStub(TripalBackendPublishManager::class),
     );
     $this->assertMissingBundle($command);
   }
@@ -333,7 +333,7 @@ class ChadoCommandsTest extends ChadoTestKernelBase {
   public function testUnpublishChado(): void {
     $command = new UnpublishChadoCommand(
       $this->container->get('config.factory'),
-      $this->createMock(TripalBackendPublishManager::class),
+      $this->createStub(TripalBackendPublishManager::class),
     );
     $this->assertMissingBundle($command);
   }
