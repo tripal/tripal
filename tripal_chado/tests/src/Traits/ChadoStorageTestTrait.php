@@ -694,7 +694,7 @@ trait ChadoStorageTestTrait {
     foreach ($this->fields as $field_name => $field_details) {
 
       // We also need a FieldConfig object for *Values() methods.
-      $fieldConfig_mock = $this->createMock(\Drupal\field\Entity\FieldConfig::class);
+      $fieldConfig_mock = $this->createStub(\Drupal\field\Entity\FieldConfig::class);
       $fieldConfig_mock->method('getSettings')
         ->willReturn([
             'storage_plugin_id' => 'chado_storage',
