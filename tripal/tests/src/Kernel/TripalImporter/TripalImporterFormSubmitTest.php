@@ -401,9 +401,11 @@ class TripalImporterFormSubmitTest extends TripalTestKernelBase {
       ->willReturn($this->form);
     $this->mock_plugin->method('addAnalysis')
       ->willReturn($this->analysis_form);
+    $this->mock_plugin->expects($this->atLeast(1))
+      ->method('form');
 
     // Mock Plugin Manager.
-    $manager = $this->createMock(TripalImporterManager::class);
+    $manager = $this->createStub(TripalImporterManager::class);
     $manager->method('createInstance')
       ->willReturn($this->mock_plugin);
     $manager->method('getDefinitions')
