@@ -156,9 +156,9 @@ class PopulateMviewCommandTest extends ChadoTestKernelBase {
    *   No return value.
    */
   public function testPopulateMviewValidation(): void {
-    $dbx = $this->createMock(TripalDbx::class);
+    $dbx = $this->createStub(TripalDbx::class);
     $dbx->method('schemaExists')->willReturn(TRUE);
-    $manager = $this->createMock(ChadoMviewsManager::class);
+    $manager = $this->createStub(ChadoMviewsManager::class);
     $command = new PopulateMviewCommand(
       $this->container->get('config.factory'),
       $dbx,
