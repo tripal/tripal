@@ -10,11 +10,16 @@ use Drupal\tripal\TripalVocabTerms\Interfaces\TripalIdSpaceInterface;
 use Drupal\tripal\TripalVocabTerms\TripalTerm;
 use Drupal\Tests\tripal\Kernel\TripalTestKernelBase;
 use Drupal\tripal\TripalStorage\StoragePropertyTypeBase;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Tests for Tripal Storage Base class.
+ *
+ * AllowMockObjectsWithoutExpectations is used for the
+ * TripalStorageBase mock, because it calls the real addFieldDefinition()
+ * and getFieldDefinition() methods, no expectation is appropriate.
  *
  * @group tripal
  * @group tripal-storage
@@ -22,6 +27,7 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 #[Group('tripal')]
 #[Group('tripal-storage')]
 #[RunTestsInSeparateProcesses]
+#[AllowMockObjectsWithoutExpectations]
 class TripalStorageTest extends TripalTestKernelBase {
 
   /**
@@ -134,7 +140,7 @@ class TripalStorageTest extends TripalTestKernelBase {
 
     // We also need a FieldConfig object for each field.
     foreach ($fields as $field_name => $placeholder) {
-      $fields[$field_name] = $this->createMock(FieldConfig::class);
+      $fields[$field_name] = $this->createStub(FieldConfig::class);
       $fields[$field_name]->method('getLabel')
         ->willReturn($field_name);
 
