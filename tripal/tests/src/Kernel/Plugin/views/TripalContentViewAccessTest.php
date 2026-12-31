@@ -48,7 +48,7 @@ class TripalContentViewAccessTest extends TripalTestKernelBase {
     $this->prepareEnvironment(['TripalEntity']);
 
     // A mock term to return.
-    $mock_term = $this->createMock(TripalTerm::class);
+    $mock_term = $this->createStub(TripalTerm::class);
     $mock_term->method('getName')
       ->willReturn('organism');
     $mock_term->method('getIdSpace')

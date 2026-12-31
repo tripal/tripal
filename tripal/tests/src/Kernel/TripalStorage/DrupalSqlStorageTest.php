@@ -50,9 +50,9 @@ class DrupalSqlStorageTest extends TripalTestKernelBase {
 
     // We need a term for property types so we will create a generic mocked one
     // here which will be pulled from the container any time a term is needed.
-    $this->mock_term = $this->createMock(TripalTerm::class);
+    $this->mock_term = $this->createStub(TripalTerm::class);
     // Create a mock ID space to return our mock term when asked.
-    $mock_idspace = $this->createMock(TripalIdSpaceInterface::class);
+    $mock_idspace = $this->createStub(TripalIdSpaceInterface::class);
     $mock_idspace->method('getTerm')
       ->willReturn($this->mock_term);
     // Create a mock Tripal ID Space service to return our mock idspace

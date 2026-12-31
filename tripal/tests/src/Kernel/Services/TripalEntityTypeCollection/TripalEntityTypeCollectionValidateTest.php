@@ -64,7 +64,7 @@ class TripalEntityTypeCollectionValidateTest extends TripalTestKernelBase {
     // We need a term for property types so we will create a generic mocked one
     // which will be pulled from the container any time a term is requested.
     // -- valid organism term.
-    $mock_term = $this->createMock(TripalTerm::class);
+    $mock_term = $this->createStub(TripalTerm::class);
     $mock_term->method('getName')
       ->willReturn('organism');
     $mock_term->method('getIdSpace')
@@ -77,7 +77,7 @@ class TripalEntityTypeCollectionValidateTest extends TripalTestKernelBase {
       ->willReturn(TRUE);
     $this->mock_terms['organism'] = $mock_term;
     // Invalid term with missing name.
-    $mock_term = $this->createMock(TripalTerm::class);
+    $mock_term = $this->createStub(TripalTerm::class);
     $mock_term->method('getName')
       ->willReturn('');
     $mock_term->method('getIdSpace')
@@ -91,7 +91,7 @@ class TripalEntityTypeCollectionValidateTest extends TripalTestKernelBase {
     $this->mock_terms['invalidTerm'] = $mock_term;
 
     // Create a mock ID space to return our mock term when asked.
-    $this->mock_idspace = $this->createMock(TripalIdSpaceInterface::class);
+    $this->mock_idspace = $this->createStub(TripalIdSpaceInterface::class);
     $this->mock_idspace->method('getTerm')
       ->willReturnCallback(function ($accession) {
         if (array_key_exists($accession, $this->mock_terms)) {

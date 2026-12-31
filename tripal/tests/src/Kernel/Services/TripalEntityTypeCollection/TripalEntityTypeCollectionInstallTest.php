@@ -113,11 +113,11 @@ class TripalEntityTypeCollectionInstallTest extends TripalTestKernelBase {
     $mock_idspace_service->method('loadCollection')
       ->willReturnCallback(function ($id_space) {
 
-        $mock_idspace = $this->createMock(TripalIdSpaceInterface::class);
+        $mock_idspace = $this->createStub(TripalIdSpaceInterface::class);
         $mock_idspace->method('getTerm')
           ->willReturnCallback(function ($accession) {
 
-            $mock_term = $this->createMock(TripalTerm::class);
+            $mock_term = $this->createStub(TripalTerm::class);
             $mock_term->method('getName')
               ->willReturn('Generic Fairy');
             $mock_term->method('getIdSpace')
