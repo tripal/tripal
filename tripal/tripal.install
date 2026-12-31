@@ -6,6 +6,7 @@
 
 use Drupal\Core\Database\ConnectionNotDefinedException;
 use Drupal\Core\Database\Database;
+use Drupal\Core\Extension\Requirement\RequirementSeverity;
 use Drupal\Core\Hook\Attribute\LegacyRequirementsHook;
 use Drupal\user\Entity\Role;
 
@@ -144,14 +145,14 @@ function tripal_requirements($phase) {
     $checks['tripal_no_per_table_prefix'] = [
       'title' => t('Database table prefixes'),
       'description' => t('Current Tripal version is not compatible with per-table prefixing. You may edit your site settings.php and remove per-table prefixing and just set $database array key "prefix" to a string value (which can be empty). Note: you may ignore this warning if you only use this module on database connections without per-table prefixes.'),
-      'severity' => REQUIREMENT_WARNING,
+      'severity' => RequirementSeverity::Warning,
     ];
   }
   else {
     $checks['tripal_no_per_table_prefix'] = [
       'title' => t('Database table prefixes'),
       'description' => t('Current Tripal version is not compatible with per-table prefixing. Your settings are not showing the use of per-table prefixing.'),
-      'severity' => REQUIREMENT_OK,
+      'severity' => RequirementSeverity::OK,
     ];
   }
 

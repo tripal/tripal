@@ -2,6 +2,7 @@
 
 namespace Drupal\tripal\ListBuilders;
 
+use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Entity\EntityListBuilder;
 use Drupal\Core\Link;
@@ -91,10 +92,17 @@ class TripalEntityListBuilder extends EntityListBuilder {
 
   /**
    * {@inheritDoc}
+   *
    * @see \Drupal\Core\Entity\EntityListBuilder::getDefaultOperations()
    */
-  protected function getDefaultOperations(EntityInterface $entity) {
-    $operations = parent::getDefaultOperations($entity);
+  protected function getDefaultOperations(EntityInterface $entity, ?CacheableMetadata $cacheability = NULL) {
+    if (version_compare(\Drupal::VERSION, '12.0', '>=')) {
+      $cacheability ??= new CacheableMetadata();
+      $operations = parent::getDefaultOperations($entity, $cacheability);
+    }
+    else {
+      $operations = parent::getDefaultOperations($entity);
+    }
 
     if ($entity->access('unpublish') && $entity->hasLinkTemplate('unpublish-form')) {
       $operations['unpublish'] = [
