@@ -10,6 +10,7 @@ use Drupal\Tests\tripal\Kernel\TripalTestKernelBase;
 use Drupal\tripal\TripalDBX\TripalDbxConnection;
 use Drupal\tripal\TripalDBX\TripalDbxSchema;
 use Prophecy\Prophecy\ObjectProphecy;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
@@ -18,6 +19,9 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * Tests for Tripal DBX schema on a real database.
  *
  * @see https://api.drupal.org/api/drupal/core!lib!Drupal!Core!Database!Schema.php/class/Schema/9.2.x
+ *
+ * AllowMockObjectsWithoutExpectations is used for the mock objects without
+ * expectations created in the function getTripalDbxSchemaMock().
  *
  * @coversDefaultClass \Drupal\tripal\TripalDBX\TripalDbxSchema
  *
@@ -81,6 +85,7 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 #[CoversMethod(TripalDbxSchema::class, 'dropSchema')]
 #[Group('tripal-dbx')]
 #[RunTestsInSeparateProcesses]
+#[AllowMockObjectsWithoutExpectations]
 class SchemaTest extends TripalTestKernelBase {
 
   /**
@@ -322,6 +327,9 @@ class SchemaTest extends TripalTestKernelBase {
       ->onlyMethods(['findVersion', 'getAvailableInstances'])
       ->setConstructorArgs([$sch_1])
       ->getMock();
+    $tdbx->expects($this->once())
+      ->method('findVersion');
+
     $scmock = $this->getTripalDbxSchemaMock($tdbx);
     $schema_name = $scmock->getSchemaName();
     $this->assertEquals($sch_1, $schema_name, 'Schema name set.');
