@@ -83,8 +83,8 @@ class ImportPublicationCommandTest extends ChadoTestKernelBase {
     return new ImportPublicationCommand(
       $this->container->get('config.factory'),
       $this->container->get('entity_type.manager'),
-      $importers ?? $this->createMock(TripalImporterManager::class),
-      $library ?? $this->createMock(TripalPubLibraryManager::class),
+      $importers ?? $this->createStub(TripalImporterManager::class),
+      $library ?? $this->createStub(TripalPubLibraryManager::class),
     );
   }
 
