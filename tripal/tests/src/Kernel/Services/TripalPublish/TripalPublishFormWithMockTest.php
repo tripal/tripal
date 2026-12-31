@@ -103,12 +103,12 @@ class TripalPublishFormWithMockTest extends TripalTestKernelBase {
     ];
 
     // Create a mock datastore.
-    $mock_plugin = $this->createMock(TripalStorageBase::class);
+    $mock_plugin = $this->createStub(TripalStorageBase::class);
     $mock_plugin->method('publishForm')
       ->willReturn($this->expected_form);
 
     // Create a mock version of the plugin manager to return our mock plugin.
-    $manager = $this->createMock(TripalStorageManager::class);
+    $manager = $this->createStub(TripalStorageManager::class);
     $manager->method('getInstance')
       ->willReturn($mock_plugin);
     $manager->method('getDefinitions')
