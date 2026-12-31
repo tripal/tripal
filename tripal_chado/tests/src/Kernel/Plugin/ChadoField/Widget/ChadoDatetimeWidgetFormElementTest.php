@@ -70,11 +70,14 @@ class ChadoDatetimeWidgetFormElementTest extends ChadoTestKernelBase {
    * Builds a mock FieldItemListInterface returning the given item values.
    */
   private function buildItems(array $item_values): FieldItemListInterface {
-    $item = $this->createMock(FieldItemInterface::class);
+    $item = $this->createStub(FieldItemInterface::class);
     $item->method('getValue')->willReturn($item_values);
 
     $items = $this->createMock(FieldItemListInterface::class);
     $items->method('offsetGet')->with(0)->willReturn($item);
+    $items->expects($this->once())
+      ->method('offsetGet');
+
 
     return $items;
   }
