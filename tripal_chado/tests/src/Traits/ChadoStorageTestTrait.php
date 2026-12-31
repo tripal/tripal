@@ -159,7 +159,7 @@ trait ChadoStorageTestTrait {
     $mock_idspace->method('getTerm')
       ->willReturn($this->mock_term);
     // Create a mock Tripal ID Space service to return our mock idspace when asked.
-    $mock_idspace_service = $this->createMock(\Drupal\tripal\TripalVocabTerms\PluginManagers\TripalIdSpaceManager::class);
+    $mock_idspace_service = $this->createStub(\Drupal\tripal\TripalVocabTerms\PluginManagers\TripalIdSpaceManager::class);
     $mock_idspace_service->method('loadCollection')
       ->willReturn($mock_idspace);
     $container->set('tripal.collection_plugin_manager.idspace', $mock_idspace_service);

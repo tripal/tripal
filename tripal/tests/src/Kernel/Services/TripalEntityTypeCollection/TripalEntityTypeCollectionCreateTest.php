@@ -90,7 +90,7 @@ class TripalEntityTypeCollectionCreateTest extends TripalTestKernelBase {
         }
       });
     // Create mock Tripal ID Space service to return our mock idspace.
-    $mock_idspace_service = $this->createMock(TripalIdSpaceManager::class);
+    $mock_idspace_service = $this->createStub(TripalIdSpaceManager::class);
     $mock_idspace_service->method('loadCollection')
       ->willReturnCallback(function ($id_space) {
         if ($id_space == 'mock') {
