@@ -689,9 +689,7 @@ class TripalImporterBaseTest extends TripalTestKernelBase {
 
     // We need to mock the logger to test the progress reporting.
     $container = \Drupal::getContainer();
-    $mock_logger = $this->getMockBuilder(\Drupal\tripal\Services\TripalLogger::class)
-      ->onlyMethods(['notice'])
-      ->getMock();
+    $mock_logger = $this->createStub(\Drupal\tripal\Services\TripalLogger::class);
     $mock_logger->method('notice')
       ->willReturnCallback(function($message, $context, $options) {
           print str_replace(array_keys($context), $context, $message);

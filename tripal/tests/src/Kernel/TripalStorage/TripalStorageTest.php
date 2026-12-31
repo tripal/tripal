@@ -78,9 +78,7 @@ class TripalStorageTest extends TripalTestKernelBase {
     // error_log so we want to mock TripalLogger to ensure all errors are
     // printed to the screen.
     // We only need to mock the error method. Other methods will not be mocked.
-    $mock_logger = $this->getMockBuilder(TripalLogger::class)
-      ->onlyMethods(['error'])
-      ->getMock();
+    $mock_logger = $this->createStub(TripalLogger::class);
     $mock_logger->method('error')
       ->willReturnCallback(function ($message, $context, $options) {
           print 'ERROR: ' . str_replace(array_keys($context), $context, $message);

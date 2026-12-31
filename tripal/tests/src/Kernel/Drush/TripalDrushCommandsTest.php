@@ -76,8 +76,7 @@ class TripalDrushCommandsTest extends TripalTestKernelBase {
     $this->username = \Drupal::currentUser()->getAccountName();
 
     // Create a mock logger to access log output.
-    $mock_logger = $this->getMockBuilder(LoggerInterface::class)
-      ->getMock();
+    $mock_logger = $this->createStub(LoggerInterface::class);
     $mock_logger->method('notice')
       ->willReturnCallback(function ($message, $options) {
           $this->log_output .= $message . "\n";

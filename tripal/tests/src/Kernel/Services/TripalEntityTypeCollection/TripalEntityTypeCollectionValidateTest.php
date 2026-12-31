@@ -114,9 +114,7 @@ class TripalEntityTypeCollectionValidateTest extends TripalTestKernelBase {
       });
     $container->set('tripal.collection_plugin_manager.idspace', $mock_idspace_service);
 
-    $mock_logger = $this->getMockBuilder(TripalLogger::class)
-      ->onlyMethods(['error'])
-      ->getMock();
+    $mock_logger = $this->createStub(TripalLogger::class);
     $mock_logger->method('error')
       ->willReturnCallback(function ($message, $context, $options) {
         print str_replace(array_keys($context), $context, $message);
