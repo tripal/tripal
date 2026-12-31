@@ -46,12 +46,12 @@ class TripalRealTypeWidgetTest extends UnitTestCase {
    * Tests that formElement() returns the expected textfield structure.
    */
   public function testFormElementStructure(): void {
-    $item = $this->createMock(FieldItemInterface::class);
+    $item = $this->createStub(FieldItemInterface::class);
     $items = $this->createMock(FieldItemListInterface::class);
     $items->method('offsetGet')->with(0)->willReturn($item);
 
     $form = [];
-    $result = $this->widget->formElement($items, 0, [], $form, $this->createMock(FormStateInterface::class));
+    $result = $this->widget->formElement($items, 0, [], $form, $this->createStub(FormStateInterface::class));
 
     $this->assertArrayHasKey('value', $result);
     $this->assertSame('textfield', $result['value']['#type']);

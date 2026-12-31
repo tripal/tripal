@@ -71,10 +71,8 @@ class DefaultTripalRealTypeFormatterTest extends UnitTestCase {
     // FieldItemList inherits getIterator() from ItemList, which returns
     // new \ArrayIterator($this->list). We bypass the constructor and inject
     // our item mocks into that protected property directly.
-    $field_item_list = $this->getMockBuilder(FieldItemList::class)
-      ->disableOriginalConstructor()
-      ->onlyMethods([])
-      ->getMock();
+    $reflection = new \ReflectionClass(FieldItemList::class);
+    $field_item_list = $reflection->newInstanceWithoutConstructor();
 
     (new \ReflectionProperty(ItemList::class, 'list'))
       ->setValue($field_item_list, $item_mocks);
@@ -279,7 +277,7 @@ class DefaultTripalRealTypeFormatterTest extends UnitTestCase {
    * The settings form (via settingsForm) gets built correctly.
    */
   public function testSettingsFormBuild(): void {
-    $form_state = $this->createMock(FormStateInterface::class);
+    $form_state = $this->createStub(FormStateInterface::class);
     $form = $this->formatter->settingsForm([], $form_state);
 
     // Check that all expected keys are present.
