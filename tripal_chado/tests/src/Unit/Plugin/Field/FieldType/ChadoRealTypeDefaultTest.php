@@ -69,7 +69,7 @@ class ChadoRealTypeDefaultTest extends UnitTestCase {
    * value is a floating point value between -5000 and 5000.
    */
   public function testGenerateSampleValue(): void {
-    $field_def = $this->createMock(FieldDefinitionInterface::class);
+    $field_def = $this->createStub(FieldDefinitionInterface::class);
 
     $result = ChadoRealTypeDefault::generateSampleValue($field_def);
     $this->assertIsArray($result);
