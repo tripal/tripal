@@ -34,7 +34,7 @@ class TripalCitationTypeItem extends TripalFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultFieldSettings() {
+  public static function defaultFieldSettings(): array {
     $settings = [];
     return $settings + parent::defaultFieldSettings();
   }
@@ -42,7 +42,7 @@ class TripalCitationTypeItem extends TripalFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultStorageSettings() {
+  public static function defaultStorageSettings(): array {
     $settings = [
       'storage_plugin_id' => 'drupal_sql_storage',
     ];
@@ -52,7 +52,7 @@ class TripalCitationTypeItem extends TripalFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function generateSampleValue(FieldDefinitionInterface $field_definition) {
+  public static function generateSampleValue(FieldDefinitionInterface $field_definition): array {
     $value = [];
 
     $value['record_id'] = 0;
@@ -64,7 +64,7 @@ class TripalCitationTypeItem extends TripalFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function tripalTypes($field_definition) {
+  public static function tripalTypes($field_definition): array {
 
     // Use the field settings to extract the information we need to make
     // generic fields.
@@ -87,7 +87,7 @@ class TripalCitationTypeItem extends TripalFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public function getConstraints() {
+  public function getConstraints(): array {
     $constraints = parent::getConstraints();
     return $constraints;
   }

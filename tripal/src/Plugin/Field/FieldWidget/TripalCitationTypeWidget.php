@@ -24,7 +24,7 @@ class TripalCitationTypeWidget extends TripalWidgetBase {
   /**
    * {@inheritdoc}
    */
-  public function formElement(FieldItemListInterface $items, $delta, array $element, array &$form, FormStateInterface $form_state) {
+  public function formElement(FieldItemListInterface $items, $delta, array $element, array &$form, FormStateInterface $form_state): array {
 
     $value = $items[$delta]->value ?? '';
 

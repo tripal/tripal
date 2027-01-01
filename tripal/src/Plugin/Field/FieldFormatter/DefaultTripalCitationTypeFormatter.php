@@ -24,7 +24,7 @@ class DefaultTripalCitationTypeFormatter extends TripalFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultSettings() {
+  public static function defaultSettings(): array {
     $settings = parent::defaultSettings();
 
     $settings['citation_template'] = '';
@@ -35,7 +35,7 @@ class DefaultTripalCitationTypeFormatter extends TripalFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public function viewElements(FieldItemListInterface $items, $langcode) {
+  public function viewElements(FieldItemListInterface $items, $langcode): array {
 
     $elements = [];
 
@@ -171,7 +171,7 @@ class DefaultTripalCitationTypeFormatter extends TripalFormatterBase {
   public function settingsForm(
     array $form,
     FormStateInterface $form_state,
-  ) {
+  ): array {
 
     $form =
       parent::settingsForm(
@@ -194,7 +194,7 @@ class DefaultTripalCitationTypeFormatter extends TripalFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public function settingsSummary() {
+  public function settingsSummary(): array {
 
     $summary = parent::settingsSummary();
 
