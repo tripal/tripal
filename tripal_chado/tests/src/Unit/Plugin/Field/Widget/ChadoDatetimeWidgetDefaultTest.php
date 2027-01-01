@@ -144,7 +144,7 @@ class ChadoDatetimeWidgetDefaultTest extends UnitTestCase {
    */
   #[DataProvider('provideDataForTestFormElementBuild')]
   public function testFormElementBuild(array $item_values, int $expected_record_id): void {
-    $item = $this->createMock(FieldItemInterface::class);
+    $item = $this->createStub(FieldItemInterface::class);
     $item->method('getValue')->willReturn($item_values);
 
     $items = $this->createMock(FieldItemListInterface::class);

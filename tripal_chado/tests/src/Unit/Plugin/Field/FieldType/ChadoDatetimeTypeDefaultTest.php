@@ -57,7 +57,7 @@ class ChadoDatetimeTypeDefaultTest extends UnitTestCase {
    * value is a Y-m-d H:i:s timestamp string in the range [epoch, now].
    */
   public function testGenerateSampleValue(): void {
-    $field_def = $this->createMock(FieldDefinitionInterface::class);
+    $field_def = $this->createStub(FieldDefinitionInterface::class);
 
     $result = ChadoDatetimeTypeDefault::generateSampleValue($field_def);
     $after = time();
