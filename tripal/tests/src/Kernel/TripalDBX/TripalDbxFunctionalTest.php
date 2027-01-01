@@ -311,11 +311,15 @@ class TripalDbxFunctionalTest extends TripalTestKernelBase {
       ->setConstructorArgs([$dbmock])
       ->onlyMethods(['getSchemaDef'])
       ->getMock();
-    // 3. Ensure the Connection returns the schema mock as it's schema object.
+    // 3. Ensure the Connection returns the schema mock as its schema object.
     $dbmock
-      ->expects($this->any())
+      ->expects($this->atLeast(1))
       ->method('schema')
       ->willReturn($scmock);
+    // 4. We need an expectation to satisfy phpunit notices.
+    $scmock
+      ->expects($this->never())
+      ->method('getSchemaDef');
 
     // Now we actually try out cloning.
     $tripaldbx->cloneSchema($test_schema2, $test_schema, $dbmock);

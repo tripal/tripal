@@ -10,11 +10,16 @@ use Drupal\tripal\TripalVocabTerms\Interfaces\TripalIdSpaceInterface;
 use Drupal\tripal\TripalVocabTerms\TripalTerm;
 use Drupal\Tests\tripal\Kernel\TripalTestKernelBase;
 use Drupal\tripal\TripalStorage\StoragePropertyTypeBase;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Tests for Tripal Storage Base class.
+ *
+ * AllowMockObjectsWithoutExpectations is used for the
+ * TripalStorageBase mock, because it calls the real addFieldDefinition()
+ * and getFieldDefinition() methods, no expectation is appropriate.
  *
  * @group tripal
  * @group tripal-storage
@@ -22,6 +27,7 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 #[Group('tripal')]
 #[Group('tripal-storage')]
 #[RunTestsInSeparateProcesses]
+#[AllowMockObjectsWithoutExpectations]
 class TripalStorageTest extends TripalTestKernelBase {
 
   /**
@@ -62,13 +68,13 @@ class TripalStorageTest extends TripalTestKernelBase {
 
     // We need a term for property types so we will create a generic mocked one
     // here which will be pulled from the container any time a term is needed.
-    $this->mock_term = $this->createMock(TripalTerm::class);
+    $this->mock_term = $this->createStub(TripalTerm::class);
     // Create a mock ID space to return our mock term when asked.
-    $mock_idspace = $this->createMock(TripalIdSpaceInterface::class);
+    $mock_idspace = $this->createStub(TripalIdSpaceInterface::class);
     $mock_idspace->method('getTerm')
       ->willReturn($this->mock_term);
     // Create a mock Tripal ID Space service to return our mock idspace.
-    $mock_idspace_service = $this->createMock(TripalIdSpaceManager::class);
+    $mock_idspace_service = $this->createStub(TripalIdSpaceManager::class);
     $mock_idspace_service->method('loadCollection')
       ->willReturn($mock_idspace);
     $container->set('tripal.collection_plugin_manager.idspace', $mock_idspace_service);
@@ -78,9 +84,7 @@ class TripalStorageTest extends TripalTestKernelBase {
     // error_log so we want to mock TripalLogger to ensure all errors are
     // printed to the screen.
     // We only need to mock the error method. Other methods will not be mocked.
-    $mock_logger = $this->getMockBuilder(TripalLogger::class)
-      ->onlyMethods(['error'])
-      ->getMock();
+    $mock_logger = $this->createStub(TripalLogger::class);
     $mock_logger->method('error')
       ->willReturnCallback(function ($message, $context, $options) {
           print 'ERROR: ' . str_replace(array_keys($context), $context, $message);
@@ -136,7 +140,7 @@ class TripalStorageTest extends TripalTestKernelBase {
 
     // We also need a FieldConfig object for each field.
     foreach ($fields as $field_name => $placeholder) {
-      $fields[$field_name] = $this->createMock(FieldConfig::class);
+      $fields[$field_name] = $this->createStub(FieldConfig::class);
       $fields[$field_name]->method('getLabel')
         ->willReturn($field_name);
 

@@ -18,6 +18,7 @@ use Drupal\tripal\TripalStorage\DatetimeStoragePropertyType;
 use Drupal\tripal\TripalStorage\RealStoragePropertyType;
 use Drupal\tripal\TripalStorage\StoragePropertyValue;
 use Drupal\Core\TypedData\DataDefinition;
+use Drupal\Core\TypedData\DataDefinitionInterface;
 use Drupal\tripal\Entity\TripalEntityType;
 
 /**
@@ -27,6 +28,9 @@ abstract class TripalFieldItemBase extends FieldItemBase implements TripalFieldI
 
   /**
    * {@inheritdoc}
+   *
+   * @return string
+   *   The name of the main displayed property.
    */
   public static function mainDisplayPropertyName() {
     return 'value';
@@ -34,6 +38,9 @@ abstract class TripalFieldItemBase extends FieldItemBase implements TripalFieldI
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   The default field settings.
    */
   public static function defaultFieldSettings() {
     $settings = [
@@ -53,6 +60,9 @@ abstract class TripalFieldItemBase extends FieldItemBase implements TripalFieldI
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   The default field storage settings.
    */
   public static function defaultStorageSettings() {
     // We copy over the field settings for the CV term to the storage
@@ -302,6 +312,9 @@ abstract class TripalFieldItemBase extends FieldItemBase implements TripalFieldI
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   The field settings form elements.
    */
   public function fieldSettingsForm(array $form, FormStateInterface $form_state) {
     $elements = TripalFieldItemBase::buildFieldTermForm($this, $form, $form_state);
@@ -402,10 +415,13 @@ abstract class TripalFieldItemBase extends FieldItemBase implements TripalFieldI
 
   /**
    * {@inheritdoc}
+   *
+   * @return \Drupal\Core\TypedData\DataDefinitionInterface[]
+   *   An array of property definitions keyed by property name.
    */
-  public static function propertyDefinitions(FieldStorageDefinitionInterface $field_definition) {
+  public static function propertyDefinitions(FieldStorageDefinitionInterface $field_definition): array {
     $properties = [];
-    $prop_types = get_called_class()::tripalTypes($field_definition) ?? self::placeholderProperties($field_definition);
+    $prop_types = get_called_class()::tripalTypes($field_definition) ?: self::placeholderProperties($field_definition);
     foreach ($prop_types as $type) {
       if ($type instanceof IntStoragePropertyType) {
         $properties[$type->getKey()] = DataDefinition::create("integer");
@@ -441,9 +457,9 @@ abstract class TripalFieldItemBase extends FieldItemBase implements TripalFieldI
   /**
    * {@inheritdoc}
    */
-  public static function schema(FieldStorageDefinitionInterface $field_definition) {
+  public static function schema(FieldStorageDefinitionInterface $field_definition): array {
     $schema = [];
-    $prop_types = get_called_class()::tripalTypes($field_definition) ?? self::placeholderProperties($field_definition);
+    $prop_types = get_called_class()::tripalTypes($field_definition) ?: self::placeholderProperties($field_definition);
     foreach ($prop_types as $type) {
       if ($type instanceof IntStoragePropertyType) {
         $column = [
@@ -499,6 +515,9 @@ abstract class TripalFieldItemBase extends FieldItemBase implements TripalFieldI
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   The form elements for the field storage settings.
    */
   public function storageSettingsForm(array &$form, FormStateInterface $form_state, $has_data) {
     $elements = [];
@@ -688,7 +707,7 @@ abstract class TripalFieldItemBase extends FieldItemBase implements TripalFieldI
   /**
    * {@inheritdoc}
    */
-  public function tripalValuesTemplate($field_definition, $default_value = NULL) {
+  public function tripalValuesTemplate($field_definition, $default_value = NULL): array {
 
     // If we have a parent, then the field is attached to an entity. If it's just
     // an instance without a parent then the entity_id should stay null.

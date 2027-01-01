@@ -24,7 +24,7 @@ class ChadoPhylotreeVisFormatterDefault extends ChadoFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public function viewElements(FieldItemListInterface $items, $langcode) {
+  public function viewElements(FieldItemListInterface $items, $langcode): array {
     $elements = [];
 
     // Attaches the css and js for visualization as defined in
@@ -120,7 +120,7 @@ class ChadoPhylotreeVisFormatterDefault extends ChadoFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultSettings() {
+  public static function defaultSettings(): array {
     $settings = parent::defaultSettings();
     $settings['phylogram_width'] = 0;
     $settings['phylogram_height'] = 0;
@@ -297,7 +297,7 @@ class ChadoPhylotreeVisFormatterDefault extends ChadoFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public function settingsForm(array $form, FormStateInterface $form_state) {
+  public function settingsForm(array $form, FormStateInterface $form_state): array {
     $form = parent::settingsForm($form, $form_state);
 
     // The "token_string" setting is not applicable to this field.
@@ -441,7 +441,7 @@ class ChadoPhylotreeVisFormatterDefault extends ChadoFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public function settingsSummary() {
+  public function settingsSummary(): array {
     $summary = parent::settingsSummary();
     $summary[] = $this->t('Layout: @phylogram_layout',
                           ['@phylogram_layout' => ($this->getSetting('phylogram_layout') ?? 'linear')]);

@@ -48,9 +48,7 @@ class ChadoStorageDeleteValuesTest extends ChadoTestKernelBase {
 
     // We need to mock the logger to test the progress reporting.
     $container = \Drupal::getContainer();
-    $mock_logger = $this->getMockBuilder(TripalLogger::class)
-      ->onlyMethods(['warning', 'error'])
-      ->getMock();
+    $mock_logger = $this->createStub(TripalLogger::class);
     $mock_logger->method('warning')
       ->willReturnCallback(function ($message, $context, $options) {
         print str_replace(array_keys($context), $context, $message);

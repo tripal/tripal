@@ -4,6 +4,7 @@ namespace Drupal\Tests\tripal\Kernel\TripalImporter;
 
 use Drupal\Tests\tripal\Kernel\TripalTestKernelBase;
 use Drupal\Tests\user\Traits\UserCreationTrait;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
@@ -13,10 +14,14 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * Cannot test actually implemented importers as those
  * require database specific implementations.
  *
+ * Using AllowMockObjectsWithoutExpectations because using Stubs is
+ * not trivial for this test class.
+ *
  * @group TripalImporter
  */
 #[Group('tripal-importer')]
 #[RunTestsInSeparateProcesses]
+#[AllowMockObjectsWithoutExpectations]
 class TripalImporterBaseTest extends TripalTestKernelBase {
   protected $defaultTheme = 'stark';
 
@@ -689,9 +694,7 @@ class TripalImporterBaseTest extends TripalTestKernelBase {
 
     // We need to mock the logger to test the progress reporting.
     $container = \Drupal::getContainer();
-    $mock_logger = $this->getMockBuilder(\Drupal\tripal\Services\TripalLogger::class)
-      ->onlyMethods(['notice'])
-      ->getMock();
+    $mock_logger = $this->createStub(\Drupal\tripal\Services\TripalLogger::class);
     $mock_logger->method('notice')
       ->willReturnCallback(function($message, $context, $options) {
           print str_replace(array_keys($context), $context, $message);

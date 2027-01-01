@@ -77,9 +77,7 @@ class ChadoVocabTermsTest extends ChadoTestKernelBase {
     $this->chado_connection->query($create_sql);
 
     // We need to mock the logger.
-    $mock_logger = $this->getMockBuilder(TripalLogger::class)
-      ->onlyMethods(['notice', 'error'])
-      ->getMock();
+    $mock_logger = $this->createStub(TripalLogger::class);
     $mock_logger->method('notice')
       ->willReturnCallback(function ($message, $context, $options) {
         print str_replace(array_keys($context), $context, $message);

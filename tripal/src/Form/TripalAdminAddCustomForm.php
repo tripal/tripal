@@ -24,14 +24,14 @@ class TripalAdminAddCustomForm extends ConfigFormBase {
   /**
    * {@inheritdoc}
    */
-  public function getFormId() {
+  public function getFormId(): string {
     return 'tripal_admin_add_custom_form';
   }
 
   /**
    * {@inheritdoc}
    */
-  public function buildForm(array $form, FormStateInterface $form_state) {
+  public function buildForm(array $form, FormStateInterface $form_state): array {
     $config = $this->config('tripal_admin.settings');
     $username = '';
     $default_quota =  $config->get('tripal_default_file_quota') ?: pow(20, 6);

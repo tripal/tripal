@@ -58,9 +58,9 @@ class PropertyBaseClassTest extends TripalTestKernelBase {
 
     // We need a term for property types so we will create a generic mocked one
     // here which will be pulled from the container any time a term is needed.
-    $this->mock_term = $this->createMock(TripalTerm::class);
+    $this->mock_term = $this->createStub(TripalTerm::class);
     // Create a mock ID space to return our mock term when asked.
-    $this->mock_idspace = $this->createMock(TripalIdSpaceInterface::class);
+    $this->mock_idspace = $this->createStub(TripalIdSpaceInterface::class);
     $this->mock_idspace->method('getTerm')
       ->willReturnCallback(function ($accession) {
         if ($accession == 'term') {
@@ -71,7 +71,7 @@ class PropertyBaseClassTest extends TripalTestKernelBase {
         }
       });
     // Create a mock Tripal ID Space service to return our mock idspace.
-    $mock_idspace_service = $this->createMock(TripalIdSpaceManager::class);
+    $mock_idspace_service = $this->createStub(TripalIdSpaceManager::class);
     $mock_idspace_service->method('loadCollection')
       ->willReturnCallback(function ($id_space) {
         if ($id_space == 'mock') {

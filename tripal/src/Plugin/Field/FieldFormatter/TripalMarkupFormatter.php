@@ -24,7 +24,7 @@ class TripalMarkupFormatter extends TripalFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultSettings() {
+  public static function defaultSettings(): array {
     $settings = parent::defaultSettings();
 
     return $settings;
@@ -33,7 +33,7 @@ class TripalMarkupFormatter extends TripalFormatterBase {
   /**
    * {@inheritDoc}
    */
-  public function viewElements(FieldItemListInterface $items, $langcode) {
+  public function viewElements(FieldItemListInterface $items, $langcode): array {
 
     // The value is set int the field settings, so we need to get it from the
     // field definition, not the field item.

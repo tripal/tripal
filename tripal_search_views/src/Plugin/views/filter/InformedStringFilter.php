@@ -32,7 +32,7 @@ class InformedStringFilter extends StringFilter {
   /**
    * {@inheritDoc}
    */
-  public function defineOptions() {
+  public function defineOptions(): array {
     $options = parent::defineOptions();
     $options['filter_type'] = ['default' => self::TYPE_SINGLE_FILTER];
     return $options;

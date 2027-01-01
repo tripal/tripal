@@ -45,7 +45,7 @@ class ChadoDatetimeTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultStorageSettings() {
+  public static function defaultStorageSettings(): array {
     $settings = parent::defaultStorageSettings();
     $settings['storage_plugin_settings']['base_column'] = '';
     return $settings;
@@ -54,7 +54,7 @@ class ChadoDatetimeTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function generateSampleValue(FieldDefinitionInterface $field_definition) {
+  public static function generateSampleValue(FieldDefinitionInterface $field_definition): array {
     return [
       'record_id' => 0,
       'value' => date('Y-m-d H:i:s', mt_rand(0, time())),
@@ -64,13 +64,13 @@ class ChadoDatetimeTypeDefault extends ChadoFieldItemBase {
   /**
    * {@inheritdoc}
    */
-  public static function tripalTypes($field_definition) {
+  public static function tripalTypes($field_definition): array {
     $entity_type_id = $field_definition->getTargetEntityTypeId();
     $settings = $field_definition->getSetting('storage_plugin_settings');
     $base_table = $settings['base_table'];
 
     if (!$base_table) {
-      return;
+      return [];
     }
 
     $chado = \Drupal::service('tripal_chado.database');

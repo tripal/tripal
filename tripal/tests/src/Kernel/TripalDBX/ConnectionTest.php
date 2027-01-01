@@ -40,7 +40,6 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * @covers ::getExtraSchemas
  * @covers ::prefixTables
  * @covers ::setExtraSchema
- * @covers ::prefixTables
  * @covers ::clearExtraSchemas
  * @covers ::tablePrefix
  * @covers ::__toString
@@ -61,7 +60,6 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 #[CoversMethod(TripalDbxConnection::class, 'getExtraSchemas')]
 #[CoversMethod(TripalDbxConnection::class, 'prefixTables')]
 #[CoversMethod(TripalDbxConnection::class, 'setExtraSchema')]
-#[CoversMethod(TripalDbxConnection::class, 'prefixTables')]
 #[CoversMethod(TripalDbxConnection::class, 'clearExtraSchemas')]
 #[CoversMethod(TripalDbxConnection::class, 'tablePrefix')]
 #[CoversMethod(TripalDbxConnection::class, '__toString')]
@@ -339,9 +337,7 @@ class ConnectionTest extends TripalTestKernelBase {
    * Tests constructor: test schema, invalid database.
    */
   public function testConnectionConstructorTestSchemaInvalidDatabase() {
-    $mocked_mysqldb = $this->getMockBuilder(Connection::class)
-      ->disableOriginalConstructor()
-      ->getMock();
+    $mocked_mysqldb = $this->createStub(Connection::class);
     $this->expectException(ConnectionException::class);
     $this->expectExceptionMessage('PostgreSQL');
     $this->getConnectionMock('test', $mocked_mysqldb);

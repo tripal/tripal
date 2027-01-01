@@ -24,7 +24,7 @@ class DefaultTripalDatetimeTypeFormatter extends TripalFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public static function defaultSettings() {
+  public static function defaultSettings(): array {
     $settings = parent::defaultSettings();
     $settings['field_prefix'] = '';
     $settings['field_suffix'] = '';
@@ -37,7 +37,7 @@ class DefaultTripalDatetimeTypeFormatter extends TripalFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public function viewElements(FieldItemListInterface $items, $langcode) {
+  public function viewElements(FieldItemListInterface $items, $langcode): array {
     $elements = [];
 
     $field_prefix = $this->getSetting('field_prefix');
@@ -93,7 +93,7 @@ class DefaultTripalDatetimeTypeFormatter extends TripalFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public function settingsForm(array $form, FormStateInterface $form_state) {
+  public function settingsForm(array $form, FormStateInterface $form_state): array {
     $form = parent::settingsForm($form, $form_state);
 
     $form['date_format'] = [
@@ -143,7 +143,7 @@ class DefaultTripalDatetimeTypeFormatter extends TripalFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public function settingsSummary() {
+  public function settingsSummary(): array {
     $summary = parent::settingsSummary();
     $format = $this->getSetting('date_format') ?: 'Y-m-d H:i:s';
     $example = (new \DateTime('2025-01-15 10:30:00'))->format($format);

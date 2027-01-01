@@ -82,9 +82,7 @@ class ChadoMviewTest extends ChadoTestKernelBase {
     $this->installSchema('tripal_chado', ['tripal_custom_tables', 'tripal_mviews']);
 
     // Capture tripal logger errors.
-    $mock_logger = $this->getMockBuilder(TripalLogger::class)
-      ->onlyMethods(['error'])
-      ->getMock();
+    $mock_logger = $this->createStub(TripalLogger::class);
     $mock_logger->method('error')
       ->willReturnCallback(function ($message, $context, $options) {
           $this->mock_error .= str_replace(array_keys($context), $context, $message);

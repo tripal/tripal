@@ -18,7 +18,7 @@ class TripalFileQuotaCustomEdit implements FormInterface{
    *
    * @return string
    */
-  public function getFormId() {
+  public function getFormId(): string {
     return 'tripal_file_custom_quota_edit_form';
   }
 
@@ -31,7 +31,7 @@ class TripalFileQuotaCustomEdit implements FormInterface{
    *
    * @return array
    */
-  public function buildForm(array $form, FormStateInterface $form_state, $uid = NULL) {
+  public function buildForm(array $form, FormStateInterface $form_state, $uid = NULL): array {
     $quota = tripal_get_user_quota($uid);
     $default_quota = $form_state->getValue('default_quota',
       $quota->custom_quota);

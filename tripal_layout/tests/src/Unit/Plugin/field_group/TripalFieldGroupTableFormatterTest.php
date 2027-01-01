@@ -9,6 +9,7 @@ use Drupal\Core\StringTranslation\TranslationInterface;
 use Drupal\field\FieldConfigInterface;
 use Drupal\Tests\UnitTestCase;
 use Drupal\tripal_layout\Plugin\field_group\FieldGroupFormatter\TripalFieldGroupTableFormatter;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
@@ -16,10 +17,15 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 
 /**
  * Tests TripalFieldGroupTableFormatter.
+ *
+ * The moduleHandler and entityFieldManager mock services only have
+ * expectations in some cases, so use AllowMockObjectsWithoutExpectations
+ * for this class.
  */
 #[Group('tripal_layout')]
 #[CoversClass(TripalFieldGroupTableFormatter::class)]
 #[RunTestsInSeparateProcesses]
+#[AllowMockObjectsWithoutExpectations]
 class TripalFieldGroupTableFormatterTest extends UnitTestCase {
 
   /**
@@ -58,7 +64,7 @@ class TripalFieldGroupTableFormatterTest extends UnitTestCase {
     ];
 
     // Create a mock t() as settingsForm and settingsSummary calls that.
-    $translation = $this->createMock(TranslationInterface::class);
+    $translation = $this->createStub(TranslationInterface::class);
     $translation->method('translate')
       ->willReturnCallback(
         fn ($string, array $args = []) => strtr($string, $args)
@@ -607,8 +613,8 @@ class TripalFieldGroupTableFormatterTest extends UnitTestCase {
       ->method('alter')
       ->with(
         'tripal_field_group_table_rows',
-        $this->isType('array'),
-        $this->isType('array')
+        $this->isArray(),
+        $this->isArray()
       );
 
     $formatter = $this->getFormatter([], 'view');

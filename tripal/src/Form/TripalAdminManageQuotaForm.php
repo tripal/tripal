@@ -17,7 +17,7 @@ class TripalAdminManageQuotaForm extends FormBase {
   /**
    * {@inheritdoc}
    */
-  public static function create(ContainerInterface $container) {
+  public static function create(ContainerInterface $container): static {
     return new static(
       $container->get('entity_type.manager'),
     );
@@ -34,7 +34,7 @@ class TripalAdminManageQuotaForm extends FormBase {
   /**
    * {@inheritdoc}
    */
-  public function getFormId() {
+  public function getFormId(): string {
     return 'tripal_admin_manage_quota_form';
   }
 

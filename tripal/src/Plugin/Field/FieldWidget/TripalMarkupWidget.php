@@ -25,7 +25,7 @@ class TripalMarkupWidget extends TripalWidgetBase {
   /**
    * {@inheritdoc}
    */
-  public function formElement(FieldItemListInterface $items, $delta, array $element, array &$form, FormStateInterface $form_state) {
+  public function formElement(FieldItemListInterface $items, $delta, array $element, array &$form, FormStateInterface $form_state): array {
 
     // The value is set to int in the field settings, so we need to get it from
     // the field definition, not the field item.

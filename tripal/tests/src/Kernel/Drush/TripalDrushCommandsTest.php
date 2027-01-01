@@ -62,6 +62,10 @@ class TripalDrushCommandsTest extends TripalTestKernelBase {
   protected function setUp(): void {
     parent::setUp();
 
+    if (version_compare(\Drupal::VERSION, '11.5-dev', '>=')) {
+      $this->markTestSkipped('Legacy drush tests only apply to Drupal <=11.4');
+    }
+
     // Install items required for these tests.
     $this->installEntitySchema('user');
     $this->installSchema('tripal', ['tripal_jobs']);
@@ -72,8 +76,7 @@ class TripalDrushCommandsTest extends TripalTestKernelBase {
     $this->username = \Drupal::currentUser()->getAccountName();
 
     // Create a mock logger to access log output.
-    $mock_logger = $this->getMockBuilder(LoggerInterface::class)
-      ->getMock();
+    $mock_logger = $this->createStub(LoggerInterface::class);
     $mock_logger->method('notice')
       ->willReturnCallback(function ($message, $options) {
           $this->log_output .= $message . "\n";

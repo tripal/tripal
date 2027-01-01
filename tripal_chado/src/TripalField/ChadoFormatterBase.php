@@ -12,6 +12,9 @@ abstract class ChadoFormatterBase extends TripalFormatterBase {
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   Elements for the settings form.
    */
   public function settingsForm(array $form, FormStateInterface $form_state) {
     $form = parent::settingsForm($form, $form_state);
@@ -38,6 +41,9 @@ abstract class ChadoFormatterBase extends TripalFormatterBase {
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   Elements for the settings summary.
    */
   public function settingsSummary() {
     $summary = parent::settingsSummary();

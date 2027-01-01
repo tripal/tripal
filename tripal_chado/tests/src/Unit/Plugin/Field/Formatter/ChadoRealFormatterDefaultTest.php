@@ -59,10 +59,8 @@ class ChadoRealFormatterDefaultTest extends UnitTestCase {
       $item_mocks[] = $item->reveal();
     }
 
-    $field_item_list = $this->getMockBuilder(FieldItemList::class)
-      ->disableOriginalConstructor()
-      ->onlyMethods([])
-      ->getMock();
+    $reflection = new \ReflectionClass(FieldItemList::class);
+    $field_item_list = $reflection->newInstanceWithoutConstructor();
 
     (new \ReflectionProperty(ItemList::class, 'list'))
       ->setValue($field_item_list, $item_mocks);

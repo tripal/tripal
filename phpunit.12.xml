@@ -24,6 +24,7 @@
          displayDetailsOnTestsThatTriggerWarnings="true"
          displayDetailsOnTestsThatTriggerDeprecations="true"
          displayDetailsOnPhpunitDeprecations="true"
+         displayDetailsOnPhpunitNotices="true"
          displayDetailsOnSkippedTests="true"
          cacheResult="false"
          xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.5/phpunit.xsd"
@@ -62,6 +63,7 @@
       <directory>tripal/tests/src/Unit</directory>
       <directory>tripal_biodb/tests/src/Unit</directory>
       <directory>tripal_chado/tests/src/Unit</directory>
+      <directory>tripal_layout/tests/src/Unit</directory>
     </testsuite>
     <testsuite name="functional">
       <directory>tripal/tests/src/Functional</directory>

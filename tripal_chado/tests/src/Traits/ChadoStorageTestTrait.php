@@ -153,13 +153,13 @@ trait ChadoStorageTestTrait {
     // for use everywhere a term is needed. Specifically, we are using a
     // Dummy class made by the mock builder which means if any methods are
     // called on it, they will return NULL.
-    $this->mock_term = $this->createMock(\Drupal\tripal\TripalVocabTerms\TripalTerm::class);
+    $this->mock_term = $this->createStub(\Drupal\tripal\TripalVocabTerms\TripalTerm::class);
     // Create a mock ID space to return our mock term when asked.
-    $mock_idspace = $this->createMock(\Drupal\tripal\TripalVocabTerms\Interfaces\TripalIdSpaceInterface::class);
+    $mock_idspace = $this->createStub(\Drupal\tripal\TripalVocabTerms\Interfaces\TripalIdSpaceInterface::class);
     $mock_idspace->method('getTerm')
       ->willReturn($this->mock_term);
     // Create a mock Tripal ID Space service to return our mock idspace when asked.
-    $mock_idspace_service = $this->createMock(\Drupal\tripal\TripalVocabTerms\PluginManagers\TripalIdSpaceManager::class);
+    $mock_idspace_service = $this->createStub(\Drupal\tripal\TripalVocabTerms\PluginManagers\TripalIdSpaceManager::class);
     $mock_idspace_service->method('loadCollection')
       ->willReturn($mock_idspace);
     $container->set('tripal.collection_plugin_manager.idspace', $mock_idspace_service);
@@ -694,7 +694,7 @@ trait ChadoStorageTestTrait {
     foreach ($this->fields as $field_name => $field_details) {
 
       // We also need a FieldConfig object for *Values() methods.
-      $fieldConfig_mock = $this->createMock(\Drupal\field\Entity\FieldConfig::class);
+      $fieldConfig_mock = $this->createStub(\Drupal\field\Entity\FieldConfig::class);
       $fieldConfig_mock->method('getSettings')
         ->willReturn([
             'storage_plugin_id' => 'chado_storage',

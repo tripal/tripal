@@ -43,11 +43,9 @@ class TripalContentTest extends TripalTestBrowserBase {
     // Create a mock term to provide to the entity.
     $term_idspace = $random->sentences(3, TRUE);
     $term_accession = $random->sentences(3, TRUE);
-    $term = $this->createMock('\Drupal\tripal\TripalVocabTerms\TripalTerm');
-    $term->expects($this->any())
-      ->method('getIdSpace')->willReturn($term_idspace);
-    $term->expects($this->any())
-      ->method('getAccession')->willReturn($term_accession);
+    $term = $this->createStub('\Drupal\tripal\TripalVocabTerms\TripalTerm');
+    $term->method('getIdSpace')->willReturn($term_idspace);
+    $term->method('getAccession')->willReturn($term_accession);
     $values['term'] = $term;
 
     // Actually creating the type.

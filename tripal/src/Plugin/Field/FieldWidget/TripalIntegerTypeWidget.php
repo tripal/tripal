@@ -25,7 +25,7 @@ class TripalIntegerTypeWidget extends TripalWidgetBase {
   /**
    * {@inheritdoc}
    */
-  public function formElement(FieldItemListInterface $items, $delta, array $element, array &$form, FormStateInterface $form_state) {
+  public function formElement(FieldItemListInterface $items, $delta, array $element, array &$form, FormStateInterface $form_state): array {
     $element['value'] = $element + [
       '#type' => 'textfield',
       '#default_value' => $items[$delta]->value ?? '',
@@ -38,7 +38,7 @@ class TripalIntegerTypeWidget extends TripalWidgetBase {
   /**
    * {@inheritDoc}
    */
-  public function massageFormValues(array $values, array $form, FormStateInterface $form_state) {
+  public function massageFormValues(array $values, array $form, FormStateInterface $form_state): array {
 
     // Handle any empty values. We can't pass an empty string when an integer is expected.
     foreach ($values as $val_key => $value) {

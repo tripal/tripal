@@ -9,6 +9,7 @@ use Drupal\tripal\Plugin\Field\FieldType\TripalDatetimeTypeItem;
 use Drupal\tripal\TripalStorage\DatetimeStoragePropertyType;
 use Drupal\tripal\TripalVocabTerms\Interfaces\TripalIdSpaceInterface;
 use Drupal\tripal\TripalVocabTerms\PluginManagers\TripalCollectionPluginManager;
+use Drupal\tripal\TripalVocabTerms\TripalTerm;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
 use Prophecy\Argument;
@@ -59,7 +60,7 @@ class TripalDatetimeTypeItemTest extends UnitTestCase {
   public function testTripalTypesWithExplicitTerm(): void {
     $this->setUpIdspaceContainer();
 
-    $field_def = $this->createMock(FieldDefinitionInterface::class);
+    $field_def = $this->createStub(FieldDefinitionInterface::class);
     $field_def->method('getTargetEntityTypeId')->willReturn('tripal_entity');
     $field_def->method('getSettings')->willReturn([
       'termIdSpace' => 'OBO',
@@ -82,7 +83,7 @@ class TripalDatetimeTypeItemTest extends UnitTestCase {
   public function testTripalTypesFallsBackToDefaultTerm(): void {
     $this->setUpIdspaceContainer();
 
-    $field_def = $this->createMock(FieldDefinitionInterface::class);
+    $field_def = $this->createStub(FieldDefinitionInterface::class);
     $field_def->method('getTargetEntityTypeId')->willReturn('tripal_entity');
     $field_def->method('getSettings')->willReturn([
       'termIdSpace' => '',
@@ -106,8 +107,10 @@ class TripalDatetimeTypeItemTest extends UnitTestCase {
    * can be instantiated in a unit test.
    */
   private function setUpIdspaceContainer(): void {
+    $tripal_term = $this->createStub(TripalTerm::class);
+
     $idspace = $this->prophesize(TripalIdSpaceInterface::class);
-    $idspace->getTerm(Argument::any())->willReturn(new \stdClass());
+    $idspace->getTerm(Argument::any())->willReturn($tripal_term);
 
     $idspace_manager = $this->prophesize(TripalCollectionPluginManager::class);
     $idspace_manager->loadCollection(Argument::any())->willReturn($idspace->reveal());

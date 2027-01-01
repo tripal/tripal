@@ -2,6 +2,7 @@
 
 namespace Drupal\tripal_chado\Plugin\views\query;
 
+use Drupal\Core\Database\Connection;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\views\Attribute\ViewsQuery;
 use Drupal\views\Plugin\views\join\JoinPluginBase;
@@ -27,7 +28,7 @@ class TripalChadoViewsQuery extends Sql {
   /**
    * {@inheritdoc}
    */
-  public function getConnection() {
+  public function getConnection(): Connection {
     $chado_connection = \Drupal::service('tripal_chado.database');
     return $chado_connection;
   }

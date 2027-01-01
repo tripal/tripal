@@ -15,7 +15,7 @@ class PubSearchQueryForm extends FormBase {
   /**
    * {@inheritdoc}
    */
-  public function getFormId() {
+  public function getFormId(): string {
     return 'chado_new_pub_search_query_form';
   }
 

@@ -7,6 +7,7 @@ use Drupal\Core\Entity\EntityStorageInterface;
 use Drupal\Core\Field\BaseFieldDefinition;
 use Drupal\Core\Entity\ContentEntityBase;
 use Drupal\Core\Entity\EntityChangedTrait;
+use Drupal\Core\Entity\EntityConstraintViolationListInterface;
 use Drupal\Core\Entity\EntityTypeInterface;
 use Drupal\Core\Entity\EntityViewBuilder;
 use Drupal\Core\Entity\Attribute\ContentEntityType;
@@ -207,7 +208,7 @@ class TripalEntity extends ContentEntityBase implements TripalEntityInterface {
   /**
    * {@inheritdoc}
    */
-  public static function create(array $values = []) {
+  public static function create(array $values = []): static {
     $entity = parent::create($values);
 
     // Now that we have the entity created, lets initialize TripalStorage
@@ -265,6 +266,9 @@ class TripalEntity extends ContentEntityBase implements TripalEntityInterface {
 
   /**
    * {@inheritdoc}
+   *
+   * @return \Drupal\Component\Render\MarkupInterface
+   *   The sanitized entity title.
    */
   public function label() {
     $tag_string = \Drupal::config('tripal.settings')->get('tripal_entity_type.allowed_title_tags');
@@ -506,14 +510,14 @@ class TripalEntity extends ContentEntityBase implements TripalEntityInterface {
   /**
    * {@inheritdoc}
    */
-  public function getChangedTime() {
+  public function getChangedTime(): ?int {
     return $this->get('changed')->value;
   }
 
   /**
    * {@inheritdoc}
    */
-  public function setChangedTime($timestamp) {
+  public function setChangedTime($timestamp): static {
     $this->set('changed', $timestamp);
     return $this;
   }
@@ -521,21 +525,21 @@ class TripalEntity extends ContentEntityBase implements TripalEntityInterface {
   /**
    * {@inheritdoc}
    */
-  public function getOwner() {
+  public function getOwner(): ?UserInterface {
     return $this->get('uid')->entity;
   }
 
   /**
    * {@inheritdoc}
    */
-  public function getOwnerId() {
+  public function getOwnerId(): ?int {
     return $this->get('uid')->target_id;
   }
 
   /**
    * {@inheritdoc}
    */
-  public function setOwnerId($uid) {
+  public function setOwnerId($uid): static {
     $this->set('uid', $uid);
     return $this;
   }
@@ -543,7 +547,7 @@ class TripalEntity extends ContentEntityBase implements TripalEntityInterface {
   /**
    * {@inheritdoc}
    */
-  public function setOwner(UserInterface $account) {
+  public function setOwner(UserInterface $account): static {
     $this->set('uid', $account->id());
     return $this;
   }
@@ -760,8 +764,11 @@ class TripalEntity extends ContentEntityBase implements TripalEntityInterface {
 
   /**
    * {@inheritdoc}
+   *
+   * @return \Drupal\Core\Field\FieldDefinitionInterface[]
+   *   An array of base field definitions.
    */
-  public static function baseFieldDefinitions(EntityTypeInterface $entity_type) {
+  public static function baseFieldDefinitions(EntityTypeInterface $entity_type): array {
     $fields = parent::baseFieldDefinitions($entity_type);
 
     $fields['uid'] = BaseFieldDefinition::create('entity_reference')
@@ -1696,8 +1703,11 @@ class TripalEntity extends ContentEntityBase implements TripalEntityInterface {
 
   /**
    * {@inheritdoc}
+   *
+   * @return \Drupal\Core\Entity\EntityConstraintViolationListInterface
+   *   The list of entity constraint violations.
    */
-  public function validate() {
+  public function validate(): EntityConstraintViolationListInterface {
     // Let the parent class do its validations and return the violations list.
     $violations = parent::validate();
 

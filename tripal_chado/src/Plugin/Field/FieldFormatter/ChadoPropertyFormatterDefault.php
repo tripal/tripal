@@ -26,7 +26,7 @@ class ChadoPropertyFormatterDefault extends ChadoFormatterBase {
   /**
    * {@inheritdoc}
    */
-  public function viewElements(FieldItemListInterface $items, $langcode) {
+  public function viewElements(FieldItemListInterface $items, $langcode): array {
     parent::viewElements($items, $langcode);
 
     // Default filter format.

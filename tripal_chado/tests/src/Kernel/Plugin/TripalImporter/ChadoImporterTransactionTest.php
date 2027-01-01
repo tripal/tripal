@@ -85,6 +85,8 @@ class ChadoImporterTransactionTest extends ChadoTestKernelBase {
       ])
       ->onlyMethods(['form', 'formValidate', 'formSubmit', 'run', 'addAnalysis'])
       ->getMock();
+    $this->importer->expects($this->once())
+      ->method('run');
     $import_id = $this->importer->createImportJob(['schema_name' => $this->connection->getSchemaName()]);
     $this->assertIsNumeric($import_id, "We were unable to create a tripal import record during setup.");
 
